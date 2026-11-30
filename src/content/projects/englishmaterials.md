@@ -6,6 +6,8 @@ status: beta
 order: 2
 stack: [Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth, Tailwind 4]
 homepage: https://github.com/thanhdotien278/EnglishMaterials/releases
+screenshots:
+  - /screenshots/englishmaterials-home.webp
 ---
 
 EnglishMaterials thay các trang tĩnh rời rạc, mật khẩu dùng chung và bảng chấm điểm thủ công của các chương trình tiếng Anh bằng một ứng dụng web thống nhất, song ngữ Việt/Anh, có chế độ sáng và tối.

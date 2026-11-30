@@ -14,7 +14,7 @@ const statusLabel = { active: 'Đang phát triển', beta: 'Bản thử', archiv
   class="group flex flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:border-accent"
 >
   <div class="aspect-[16/9] bg-gradient-to-br from-accent/25 via-line to-card">
-    {screenshots[0] && <img src={screenshots[0]} alt={`Ảnh chụp ${title}`} loading="lazy" class="h-full w-full object-cover" />}
+    {screenshots[0] && <img src={screenshots[0]} alt={`Ảnh chụp ${title}`} loading="lazy" class="h-full w-full object-cover object-top" />}
   </div>
   <div class="flex flex-1 flex-col gap-3 p-5">
     <div class="flex items-center justify-between gap-3">

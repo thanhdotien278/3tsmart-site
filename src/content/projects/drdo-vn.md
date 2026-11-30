@@ -5,6 +5,8 @@ repo: thanhdotien278/drdo-vn
 status: beta
 order: 3
 stack: [React, Vite, Express, MongoDB, TypeScript]
+screenshots:
+  - /screenshots/drdo-vn-home.webp
 ---
 
 Storefront cho sản phẩm chăm sóc da thiên nhiên. Frontend React + Vite, backend Express + Mongoose, đăng nhập JWT với phân quyền admin, nhân viên, khách hàng.

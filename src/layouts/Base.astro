@@ -23,7 +23,10 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -33,7 +36,7 @@ const nav = [
   <body class="min-h-screen flex flex-col">
     <header class="border-b border-line">
       <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <a href="/" class="font-bold tracking-tight">3tsmart</a>
+        <a href="/" aria-label="3tsmart, trang chủ"><img src="/logo.png" alt="3tsmart" width="188" height="93" class="h-12 w-auto" /></a>
         <nav class="flex items-center gap-5 text-sm">
           {nav.map((n) => <a href={n.href} class="text-muted hover:text-fg">{n.label}</a>)}
           <a href="https://github.com/thanhdotien278" class="text-muted hover:text-fg" rel="noopener">GitHub</a>

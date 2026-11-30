@@ -5,6 +5,9 @@ repo: thanhdotien278/DocManS
 status: active
 order: 1
 stack: [NestJS, Next.js, PostgreSQL, Prisma, MinIO, Docker]
+screenshots:
+  - /screenshots/docmans-dashboard.webp
+  - /screenshots/docmans-proposals.webp
 ---
 
 DocManS gom toàn bộ quy trình quản lý nghiên cứu của một phòng quản lý khoa học vào một ứng dụng mà mỗi đơn vị tự host. Thay cho bảng tính, email và chuỗi phê duyệt giấy, hệ thống cho thấy mỗi đề xuất hay đề tài đang ở bước nào, giữ vết thẩm định đáng tin cậy và áp quy tắc truy cập nhất quán.
