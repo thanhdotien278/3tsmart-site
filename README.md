@@ -27,4 +27,9 @@ Tạo `src/content/blog/<slug>.md` (frontmatter `title, description, date`). B�
 
 ## Deploy Cloudflare Pages
 
-Build command: `npm run build` · Output directory: `dist`.
+Project Pages `3tsmart-site` nối với nhánh `main`: mỗi lần push là một lần deploy production.
+
+- Build command: `npm run build` · Output directory: `dist` · Node: xem `.node-version`.
+- Domain `3tsmart.com` gắn vào Pages; `www` chuyển 301 về apex bằng Redirect Rule (www → root).
+- Bản ghi MX/TXT/SRV của Microsoft 365 trong DNS phục vụ email, không được xóa.
+- Tùy chọn: đặt `GITHUB_TOKEN` trong Variables and Secrets của project nếu dòng thống kê sao bị rate limit lúc build.
