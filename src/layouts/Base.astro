@@ -5,8 +5,8 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'Các project mã nguồn mở và ghi chép của Thanh Do Tien.' } = Astro.props;
-const fullTitle = title ? `${title} | 3tsmart` : '3tsmart | Project mã nguồn mở của Thanh Do Tien';
+const { title, description = 'Các project và ghi chép của Thanh Do Tien.' } = Astro.props;
+const fullTitle = title ? `${title} | 3tsmart` : '3tsmart | Project của Thanh Do Tien';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const beacon = import.meta.env.PUBLIC_CF_BEACON;
 const nav = [
@@ -43,7 +43,7 @@ const nav = [
     <main class="flex-1"><slot /></main>
     <footer class="border-t border-line">
       <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
-        © {new Date().getFullYear()} Thanh Do Tien · Mã nguồn mở theo giấy phép ghi trong từng repo.
+        © {new Date().getFullYear()} Thanh Do Tien · Giấy phép ghi trong từng repo.
       </div>
     </footer>
   </body>

@@ -1,6 +1,6 @@
 # 3tsmart-site
 
-Trang cá nhân và portfolio project mã nguồn mở tại **3tsmart.com**. Astro 5 + Tailwind 4, xuất HTML tĩnh, deploy Cloudflare Pages. Thiết kế chi tiết: [docs/superpowers/specs/2026-11-30-3tsmart-site-design.md](docs/superpowers/specs/2026-11-30-3tsmart-site-design.md).
+Trang cá nhân và portfolio project tại **3tsmart.com**. Astro 5 + Tailwind 4, xuất HTML tĩnh, deploy Cloudflare Pages. Thiết kế chi tiết: [docs/superpowers/specs/2026-11-30-3tsmart-site-design.md](docs/superpowers/specs/2026-11-30-3tsmart-site-design.md).
 
 ## Chạy
 
