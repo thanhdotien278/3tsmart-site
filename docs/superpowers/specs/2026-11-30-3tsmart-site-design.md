@@ -3,7 +3,7 @@
 Ngày: 2026-11-30 · Trạng thái: đã duyệt hướng đi, đang triển khai Phase 1.
 
 ## Mục tiêu
-Trang cá nhân giới thiệu các project của Thanh Do Tien (tên hiển thị chờ xác nhận), tham khảo cách làm của sofluffy.io. Phase 1 chỉ giới thiệu; Phase 2 mới có demo chạy thật.
+Trang cá nhân giới thiệu các project của 3tsmart (tên hiển thị: 3tsmart), tham khảo cách làm của sofluffy.io. Phase 1 chỉ giới thiệu; Phase 2 mới có demo chạy thật.
 
 ## Phạm vi
 - Repo mới `thanhdotien278/3tsmart-site`, tách hẳn khỏi repo `3tsmart` (landing thiết bị điện, domain `3tsmart.org`).
