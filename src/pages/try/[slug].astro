@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+// Chỉ sinh trang cho project có demoUrl (Phase 2: điền demoUrl là có trang này).
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => Boolean(p.data.demoUrl));
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, demoUrl } = project.data;
+---
+
+<Base title={`${title} – dùng thử`} description={`Dùng thử ${title} ngay trên trình duyệt.`}>
+  <div class="mx-auto max-w-6xl px-4 py-6">
+    <div class="mb-4 flex items-center justify-between text-sm">
+      <a href={`/projects/${project.id}`} class="text-muted hover:text-fg">← {title}</a>
+      <a href={demoUrl} rel="noopener" class="text-muted hover:text-fg">Mở ở tab mới</a>
+    </div>
+    <iframe src={demoUrl} title={`Demo ${title}`} class="h-[75vh] w-full rounded-xl border border-line bg-card" loading="lazy"></iframe>
+  </div>
+</Base>

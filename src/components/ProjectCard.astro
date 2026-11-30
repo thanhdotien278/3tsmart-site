@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, tagline, stack, status, screenshots, demoUrl } = project.data;
+const statusLabel = { active: 'Đang phát triển', beta: 'Bản thử', archived: 'Lưu trữ' }[status];
+---
+
+<a
+  href={`/projects/${project.id}`}
+  class="group flex flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:border-accent"
+>
+  <div class="aspect-[16/9] bg-gradient-to-br from-accent/25 via-line to-card">
+    {screenshots[0] && <img src={screenshots[0]} alt={`Ảnh chụp ${title}`} loading="lazy" class="h-full w-full object-cover" />}
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex items-center justify-between gap-3">
+      <h3 class="text-lg font-bold">{title}</h3>
+      <span class="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs text-muted">
+        {demoUrl ? 'Có demo' : statusLabel}
+      </span>
+    </div>
+    <p class="text-sm text-muted">{tagline}</p>
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+      {stack.slice(0, 4).map((s) => <li class="rounded bg-line px-2 py-0.5 text-xs">{s}</li>)}
+    </ul>
+  </div>
+</a>

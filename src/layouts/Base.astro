@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Các project mã nguồn mở và ghi chép của Thanh Do Tien.' } = Astro.props;
+const fullTitle = title ? `${title} | 3tsmart` : '3tsmart | Project mã nguồn mở của Thanh Do Tien';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const beacon = import.meta.env.PUBLIC_CF_BEACON;
+const nav = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-line">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+        <a href="/" class="font-bold tracking-tight">3tsmart</a>
+        <nav class="flex items-center gap-5 text-sm">
+          {nav.map((n) => <a href={n.href} class="text-muted hover:text-fg">{n.label}</a>)}
+          <a href="https://github.com/thanhdotien278" class="text-muted hover:text-fg" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1"><slot /></main>
+    <footer class="border-t border-line">
+      <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
+        © {new Date().getFullYear()} Thanh Do Tien · Mã nguồn mở theo giấy phép ghi trong từng repo.
+      </div>
+    </footer>
+  </body>
+</html>

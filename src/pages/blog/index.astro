@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const fmt = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Base title="Blog" description="Ghi chép trong lúc xây dựng các project.">
+  <section class="mx-auto max-w-3xl px-4 py-14">
+    <h1 class="text-3xl font-bold tracking-tight">Blog</h1>
+    <ul class="mt-8 divide-y divide-line">
+      {posts.map((p) => (
+        <li class="py-5">
+          <a href={`/blog/${p.id}`} class="group block">
+            <h2 class="text-lg font-bold group-hover:text-accent">{p.data.title}</h2>
+            <p class="mt-1 text-sm text-muted">{p.data.description}</p>
+            <time class="mt-2 block text-xs text-muted" datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

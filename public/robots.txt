@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3tsmart.com/sitemap-index.xml
