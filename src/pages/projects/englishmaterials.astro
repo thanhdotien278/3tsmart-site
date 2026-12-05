@@ -1,0 +1,674 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getGithubStats } from '../../lib/github';
+
+const repo = 'thanhdotien278/EnglishMaterials';
+const githubUrl = `https://github.com/${repo}`;
+const releasesUrl = `${githubUrl}/releases`;
+const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
+const githubStats = await getGithubStats([repo]);
+
+const showcaseTabs = [
+  {
+    id: 'course-light',
+    label: 'Course Hub (Light)',
+    route: '/courses — Light Mode',
+    src: '/screenshots/englishmaterials-home.webp',
+    alt: 'EnglishMaterials Course Hub in Light Mode showing 6 core English programmes and public vs. login-required badges',
+    caption: 'Kho khóa học hợp nhất 6 chương trình (CK1, CH, Life Pre-Int, IELTS, Writing, Speaking) với phân quyền công khai và theo lớp.',
+  },
+  {
+    id: 'course-dark',
+    label: 'Course Hub (Dark)',
+    route: '/courses — Dark Mode',
+    src: '/screenshots/englishmaterials-course-hub-dark.webp',
+    alt: 'EnglishMaterials Course Hub in Dark Mode with high-contrast academic purple-gold palette',
+    caption: 'Chế độ Tối học thuật giữ nguyên độ tương phản cao trên toàn bộ thanh điều hướng, bộ lọc và thẻ chương trình.',
+  },
+  {
+    id: 'writing-guides',
+    label: 'Writing Guides',
+    route: '/writing/guides/vstep-writing',
+    src: '/screenshots/englishmaterials-writing-guides.webp',
+    alt: 'EnglishMaterials Writing Guides featuring interactive ClauseHighlighter color-coded rhetorical roles',
+    caption: 'Cẩm nang viết VSTEP và học thuật tích hợp ClauseHighlighter tô màu Topic Sentence, Supporting Idea, Example và Complex Clause.',
+  },
+  {
+    id: 'annotated-essay',
+    label: 'Annotated Results',
+    route: '/my-results/[submissionId]',
+    src: '/screenshots/englishmaterials-annotated-essay.webp',
+    alt: 'EnglishMaterials Student Results displaying AnnotatedEssayViewer inline error tags and Model Rewrite',
+    caption: 'Học viên xem chi tiết lỗi đánh dấu trực tiếp (VOC, COH, REG...), nhận xét tổng quan và bài viết mẫu (Model Rewrite).',
+  },
+  {
+    id: 'teacher-grading',
+    label: 'Teacher Grading',
+    route: '/teacher/grading/[submissionId]',
+    src: '/screenshots/englishmaterials-teacher-grading.webp',
+    alt: 'EnglishMaterials Teacher Split-View Grading Workspace with InlineAnnotator and Rubric scoring sliders',
+    caption: 'Giảng viên chấm bài chia đôi màn hình: bôi đen gán mã lỗi inline bên trái, chấm điểm Rubric hoặc gọi AI Pre-grade bên phải.',
+  },
+];
+
+const programmes = [
+  { code: 'CK1', level: 'B1', access: 'Theo lớp · 1/11 mở', title: 'CK1 · English B1 (Postgraduate)', desc: 'Chương trình Objective PET định hướng VSTEP: sổ tay công khai cùng chuỗi bài học Unit và đề thi thử theo lớp.' },
+  { code: 'CH', level: 'B2', access: 'Theo lớp · 1/7 mở', title: 'CH / CK2 · English B2 (Master\'s)', desc: 'Lộ trình Objective First bậc Cao học: sổ tay mở công khai, bài học từng Unit, bài ôn tập và đề thi thử.' },
+  { code: 'LIFE-PRE', level: 'A2–B1', access: 'Theo lớp · 5 tài nguyên', title: 'Life Pre-Intermediate (Undergraduate)', desc: 'Khung bài học tương tác, bài luyện từ vựng và kiểm tra định kỳ dành cho các lớp Đại học.' },
+  { code: 'IELTS', level: 'B2–C2', access: 'Mở công khai · 1/2 mở', title: 'IELTS & Advanced Resource Library', desc: 'Kho tài liệu IELTS 4 kỹ năng mở cho khách truy cập cùng các bài học học thuật Keynote C1.' },
+  { code: 'WRITING', level: 'B1–C1', access: 'Mở công khai · 5/10 mở', title: 'Writing Studio & Academic Guides', desc: 'Cẩm nang viết học thuật & VSTEP mở công khai kết hợp 5 mô-đun luyện viết bấm giờ theo lớp.' },
+  { code: 'SPEAKING', level: 'A2–B2', access: 'Theo lớp · 2 bộ ngân hàng', title: 'Speaking Bank & Oral Tests', desc: 'Ngân hàng luyện nói Sau đại học (Parts 1–3) và bộ đề thi vấn đáp 4 học phần cho lớp ghi danh.' },
+];
+
+const studentFeatures = [
+  { title: '5 chế độ phòng luyện viết bấm giờ:', desc: 'Sentence Upgrade, Academic Paragraph (khung 8 ô), VSTEP Task 1 (20 phút), Academic Essay (85 phút) và Speaking-to-Paragraph với lưu nháp tự động, tự nộp khi hết giờ và đo telemetry strict_mode.' },
+  { title: 'Cẩm nang viết & ClauseHighlighter:', desc: 'Hướng dẫn từng bước kèm bộ tô màu vai trò mệnh đề tương tác, giải thích chức năng tu từ ngay trên bài mẫu.' },
+  { title: 'AnnotatedEssayViewer & Model Rewrite:', desc: 'Duyệt từng cụm từ lỗi được đánh dấu bằng chuột hoặc bàn phím (GR, VOC, COH, SP, TR, PUNC, REG, ORG); bài viết mẫu chỉ mở khi is_released = true.' },
+  { title: 'Vòng lặp Revision (Attempt 2+) & Xuất PDF:', desc: 'Nộp lại bản sửa khi bài tập cho phép, đối chiếu chênh lệch +delta theo từng tiêu chí Rubric và xuất PDF sạch qua @media print.' },
+];
+
+const teacherFeatures = [
+  { title: 'Lớp học, Join Code & Hạn mức AI:', desc: 'Tạo lớp theo khóa học, phân công nhiều giảng viên, xoay mã Join Code bất kỳ lúc nào và cấu hình hạn mức lượt chấm AI mỗi ngày cho từng lớp.' },
+  { title: 'Nhập danh sách CSV theo giao dịch:', desc: 'Xem trước và kiểm tra hợp lệ từng dòng CSV, tự tạo hoặc liên kết tài khoản học viên kèm bảng thông tin đăng nhập UTF-8 BOM tải về được.' },
+  { title: 'Hàng đợi chấm & Split-View InlineAnnotator:', desc: 'Lọc bài nộp theo lớp, bài tập, trạng thái hoặc cờ telemetry; bôi đen gán mã lỗi, dùng điểm gợi ý từ AI làm nháp và phát hành điểm hàng loạt.' },
+  { title: 'Báo cáo lớp & Xuất CSV:', desc: 'Thống kê tỷ lệ hoàn thành, phổ điểm Rubric, trung bình từng tiêu chí, Top lỗi sai hay gặp, bảng xếp hạng Attempt 1 và xuất bảng điểm CSV.' },
+];
+
+const capabilities = [
+  { title: 'Phân quyền RBAC 4 vai trò', desc: 'Guest, Student, Teacher và Admin được kiểm tra quyền tại server layout và API route kèm Cache-Control: no-store.' },
+  { title: 'Song ngữ VI / EN & Sáng / Tối', desc: 'Chuyển ngôn ngữ giao diện tức thì không mất bản nháp đang viết, trong khi học liệu tiếng Anh luôn giữ nguyên bản.' },
+  { title: 'Better Auth & Đổi mật khẩu bắt buộc', desc: 'Đăng nhập bằng Email, Tên đăng nhập (mã học viên) hoặc Google OAuth, ép buộc đổi mật khẩu tạm từ danh sách CSV.' },
+  { title: 'Ghi danh tối đa 1 lớp / khóa', desc: 'Học viên tự nhập Join Code + mã HV tại Hồ sơ cá nhân; hệ thống ràng buộc mỗi khóa chỉ tham gia tối đa 1 lớp hoạt động.' },
+  { title: '4 bộ Rubric 10 điểm chuẩn hóa', desc: 'Seed sẵn Rubric cho Sentence Upgrade, Academic Paragraph, VSTEP Task 1 và Academic Essay kèm 8 mã lỗi chuẩn.' },
+  { title: 'Telemetry chống gian lận', desc: 'Ghi nhận chuyển tab (tabSwitches), sự kiện dán (pasteEvents) kèm tùy chọn block_paste và gắn cờ bài nộp cần xem kỹ.' },
+  { title: 'Cầu nối tài nguyên cũ', desc: 'Quản lý 37 học liệu qua 6 chương trình, tự mở khóa tài liệu dùng chung xuyên khóa và lọc nhanh theo loại bài hoặc từ khóa.' },
+  { title: 'In & Xuất PDF chuẩn học thuật', desc: 'Trang chi tiết kết quả hỗ trợ @media print gọn sạch bảng điểm Rubric, nhận xét inline và bài viết mẫu để lưu trữ.' },
+  { title: 'CI/CD & Multi-Arch Docker', desc: 'GitHub Actions kiểm thử TypeScript, Vitest, Next.js standalone build và tự động publish ảnh Docker đa kiến trúc lên GHCR.' },
+];
+
+const architecture = [
+  { title: 'Next.js 16 App Router & Better Auth', desc: 'React 19 Server và Client Components thiết kế bằng Tailwind CSS 4, bảo vệ bằng cookie phiên xác thực origin.' },
+  { title: 'PostgreSQL 16 & Drizzle ORM', desc: 'Migration SQL có kiểm soát phiên bản cho courses, classes, class_enrollments, rubrics, assignments, submissions và grades.' },
+  { title: 'Docker Standalone & AI Adapter', desc: 'Ảnh container nhẹ kèm endpoint /api/health và lớp AI trừu tượng hỗ trợ Gemini, OpenAI và Anthropic.' },
+];
+
+const contributeItems = [
+  { title: 'Báo lỗi & Good First Issues', desc: 'Mở Issue trên GitHub hoặc chọn các đầu việc gắn nhãn good first issue.', href: `${githubUrl}/issues` },
+  { title: 'Hướng dẫn đóng góp', desc: 'Xem CONTRIBUTING.md để dựng PostgreSQL cục bộ và chạy Vitest.', href: `${githubUrl}/blob/main/CONTRIBUTING.md` },
+  { title: 'Lộ trình Phase 3+', desc: 'Theo dõi ROADMAP.md cho mô-đun bài học tương tác và đề thi thử 4 kỹ năng.', href: `${githubUrl}/blob/main/ROADMAP.md` },
+  { title: 'Thảo luận cộng đồng', desc: 'Trao đổi kinh nghiệm triển khai và cải tiến Rubric trên Discussions.', href: `${githubUrl}/discussions` },
+];
+
+const quickstartTabs = [
+  {
+    id: 'docker',
+    label: 'Docker Compose (GHCR)',
+    code: `# Khởi chạy PostgreSQL 16 + ảnh EnglishMaterials dựng sẵn trên GHCR
+BETTER_AUTH_SECRET="replace-with-32-char-random-secret" \\
+  docker compose -f docker-compose.prod.yml up -d
+
+# Kiểm tra trạng thái sẵn sàng (HTTP 200)
+curl -fsS http://localhost:3500/api/health`,
+  },
+  {
+    id: 'local',
+    label: 'Local Dev',
+    code: `git clone https://github.com/thanhdotien278/EnglishMaterials.git
+cd EnglishMaterials && npm install && cp .env.example .env
+
+docker compose up -d
+npm run db:migrate && npm run db:seed -- --with-demo
+npm run dev`,
+  },
+  {
+    id: 'importer',
+    label: 'Legacy Importer',
+    code: `# Kiểm tra trước khi ghi vào PostgreSQL
+npm run legacy:import -- --dir ./path/to/legacy-html --dry-run
+
+# Chạy import chính thức (idempotent)
+npm run legacy:import -- --dir ./path/to/legacy-html`,
+  },
+];
+---
+
+<Base
+  title="EnglishMaterials"
+  description="Nền tảng học tiếng Anh, luyện viết 5 chế độ bấm giờ, chấm Rubric với đánh dấu lỗi inline, AI Pre-Grading và quản lý lớp học — mã nguồn mở MIT, tự host."
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:py-14">
+    <a
+      href="/#projects"
+      class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Tất cả project</span>
+    </a>
+
+    <!-- 1. Centered Editorial Hero + Interactive Product Screenshot Window -->
+    <section class="pt-8 pb-14 text-center sm:pt-10">
+      <div class="mx-auto max-w-3xl">
+        <div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-card text-accent shadow-xs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="rounded-full border border-line bg-card px-2.5 py-0.5 font-medium text-fg">v0.4.0</span>
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">Mã nguồn mở · MIT License</span>
+        </div>
+
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]">
+          EnglishMaterials
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-xl">
+          Nền tảng học tiếng Anh, phòng luyện viết 5 chế độ bấm giờ, chấm điểm Rubric đánh dấu lỗi inline và quản lý lớp học — tự host trên máy chủ của bạn.
+        </p>
+
+        <p class="mt-3 text-xs text-muted">
+          Mã nguồn mở theo giấy phép{' '}
+          <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+            MIT License
+          </a>.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-bg transition-opacity hover:opacity-90"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            <span>Mã nguồn trên GitHub</span>
+            {githubStats && (
+              <span class="border-l border-bg/30 pl-2 text-xs opacity-90">{githubStats.stars} ★</span>
+            )}
+          </a>
+          <a
+            href={releasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center rounded-full border border-line bg-card px-5 transition-colors hover:border-accent"
+          >
+            Tải về / Releases
+          </a>
+          <a
+            href="#quickstart"
+            class="inline-flex h-10 items-center rounded-full px-4 text-accent transition-colors hover:bg-card"
+          >
+            Triển khai Docker →
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-muted">
+          Next.js 16 · React 19 · TypeScript 5.9 · PostgreSQL 16 · Drizzle ORM · Better Auth · Song ngữ VI / EN
+        </p>
+      </div>
+
+      <!-- Interactive Multi-Screen Showcase -->
+      <div class="mt-9 space-y-3 text-left" data-em-showcase>
+        <div role="tablist" aria-label="Xem trước giao diện tiếng Anh của EnglishMaterials" class="flex flex-wrap items-center justify-center gap-1.5">
+          {showcaseTabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              data-showcase-tab
+              data-src={tab.src}
+              data-alt={tab.alt}
+              data-route={tab.route}
+              data-caption={tab.caption}
+              class:list={[
+                'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+                index === 0
+                  ? 'bg-accent text-bg'
+                  : 'border border-line bg-card text-muted hover:text-fg',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <figure class="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+          <div class="flex h-8 items-center gap-3 border-b border-line px-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+            </div>
+            <span data-showcase-route class="truncate font-mono text-[11px] font-medium text-muted">
+              {showcaseTabs[0].route}
+            </span>
+          </div>
+          <img
+            data-showcase-img
+            src={showcaseTabs[0].src}
+            alt={showcaseTabs[0].alt}
+            width="1600"
+            height="1000"
+            class="block h-auto w-full"
+          />
+          <figcaption data-showcase-caption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+            {showcaseTabs[0].caption}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. 6 Programmes & Course Hub -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Course Hub · 6 Chương trình &amp; 37 Tài nguyên</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Hợp nhất toàn bộ học liệu mở và theo lớp</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Thay thế các trang tĩnh rời rạc và mật khẩu lớp dùng chung bằng một kho học liệu tìm kiếm được theo từ khóa, loại tài nguyên và trình độ — mở khóa tài nguyên dùng chung xuyên khóa cho học viên đã ghi danh.
+        </p>
+      </div>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {programmes.map((item) => (
+          <div class="flex flex-col justify-between rounded-xl border border-line bg-card p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="shrink-0 whitespace-nowrap rounded bg-line px-2 py-0.5 font-mono font-medium text-fg">{item.code} · {item.level}</span>
+                <span class="text-muted">{item.access}</span>
+              </div>
+              <h3 class="mt-3 text-base font-bold">{item.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Student Writing, Inline Annotations & Revision Loop -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Học viên · Luyện viết &amp; Phản hồi Rubric</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Luyện viết bấm giờ, soi từng lỗi inline và sửa bài qua nhiều lần nộp</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Học viên nắm vững cấu trúc bài viết từ Writing Guides, thực hành trong phòng viết bấm giờ và theo dõi mức tiến bộ rõ ràng giữa các lần nộp.
+        </p>
+      </div>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {studentFeatures.map((item) => (
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card p-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <p class="text-xs leading-relaxed text-muted sm:text-sm">
+              <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-7 grid gap-5 lg:grid-cols-2">
+        <figure class="overflow-hidden rounded-xl border border-line bg-card">
+          <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+            /my-results/attempt-2
+          </div>
+          <img
+            src="/screenshots/englishmaterials-results-detail.webp"
+            alt="Student results detail showing Attempt 1 to Attempt 2 score progression and Rubric breakdown"
+            loading="lazy"
+            width="1600"
+            height="1000"
+            class="block h-auto w-full"
+          />
+          <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+            Attempt 1 → Attempt 2+ (+delta từng tiêu chí) và xuất PDF
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-xl border border-line bg-card">
+          <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+            /my-results/attempt-2#annotations
+          </div>
+          <img
+            src="/screenshots/englishmaterials-annotated-essay.webp"
+            alt="AnnotatedEssayViewer highlighting VOC, COH, REG errors with Teacher Feedback and Model Rewrite"
+            loading="lazy"
+            width="1600"
+            height="1000"
+            class="block h-auto w-full"
+          />
+          <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+            AnnotatedEssayViewer (8 mã lỗi chuẩn) &amp; Model Rewrite
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure class="mt-5 overflow-hidden rounded-xl border border-line bg-card">
+        <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+          /writing/guides/vstep-writing
+        </div>
+        <img
+          src="/screenshots/englishmaterials-writing-guides.webp"
+          alt="Writing Guides Center featuring interactive ClauseHighlighter color-coded rhetorical roles"
+          loading="lazy"
+          width="1600"
+          height="1000"
+          class="block h-auto w-full"
+        />
+        <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+          Writing Guides Center tích hợp ClauseHighlighter phân tích mệnh đề
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. Teacher Grading, Classes & Cohort Reports -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Giảng viên &amp; Quản trị · Vận hành lớp học</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Điều phối lớp học, chấm bài chia đôi màn hình và phân tích lỗi sai</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Giảm tải thao tác lặp lại cho giảng viên bằng Join Code xoay mã, nhập danh sách CSV một lần, AI Pre-Grading hỗ trợ nháp điểm và báo cáo chất lượng theo lớp.
+        </p>
+      </div>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {teacherFeatures.map((item) => (
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card p-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <p class="text-xs leading-relaxed text-muted sm:text-sm">
+              <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-7 space-y-5">
+        <figure class="overflow-hidden rounded-xl border border-line bg-card">
+          <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+            /teacher/grading/submission
+          </div>
+          <img
+            src="/screenshots/englishmaterials-teacher-grading.webp"
+            alt="Teacher split-view grading workspace pairing InlineAnnotator with Rubric scoring and AI Pre-grade"
+            loading="lazy"
+            width="1600"
+            height="1000"
+            class="block h-auto w-full"
+          />
+          <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+            Split-View Grading Workspace: InlineAnnotator kết hợp Rubric Scoring &amp; AI Pre-grade
+          </figcaption>
+        </figure>
+
+        <div class="grid gap-5 lg:grid-cols-2">
+          <figure class="overflow-hidden rounded-xl border border-line bg-card">
+            <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+              /teacher/classes
+            </div>
+            <img
+              src="/screenshots/englishmaterials-teacher-classes.webp"
+              alt="Class and teacher management view showing Join Codes, daily AI quotas, and CSV roster import"
+              loading="lazy"
+              width="1600"
+              height="1000"
+              class="block h-auto w-full"
+            />
+            <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+              Quản lý lớp học, Join Code xoay mã &amp; Hạn mức AI/ngày
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-xl border border-line bg-card">
+            <div class="flex h-7 items-center gap-2 border-b border-line px-3 font-mono text-[11px] text-muted">
+              /teacher/reports
+            </div>
+            <img
+              src="/screenshots/englishmaterials-teacher-reports.webp"
+              alt="Class analytics and reports showing completion rate, score distribution, and criterion averages"
+              loading="lazy"
+              width="1600"
+              height="1000"
+              class="block h-auto w-full"
+            />
+            <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+              Báo cáo lớp học: tỷ lệ nộp, phổ điểm Rubric &amp; lỗi phổ biến
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Self-Host & CLI Quick Start -->
+    <section id="quickstart" class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Tự lưu trữ &amp; Tích hợp</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Chạy trên máy chủ của bạn trong vài phút</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Triển khai bằng một lệnh Docker Compose với ảnh GHCR đa kiến trúc hoặc phát triển cục bộ trên PostgreSQL 16. Toàn bộ khóa học và Rubric được seed tự động theo chế độ idempotent.
+        </p>
+      </div>
+
+      <div class="mt-6 overflow-hidden rounded-xl border border-line bg-card" data-em-quickstart>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
+          <div role="tablist" aria-label="Lệnh triển khai EnglishMaterials" class="flex flex-wrap gap-1">
+            {quickstartTabs.map((tab, index) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? 'true' : 'false'}
+                data-qs-tab
+                data-code={tab.code}
+                class:list={[
+                  'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                  index === 0
+                    ? 'bg-accent text-bg'
+                    : 'text-muted hover:text-fg',
+                ]}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            data-qs-copy
+            aria-live="polite"
+            class="cursor-pointer rounded-md border border-line bg-bg px-2.5 py-1 text-xs font-medium text-fg transition-colors hover:border-accent"
+          >
+            Sao chép
+          </button>
+        </div>
+
+        <pre
+          class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"
+          style="background: var(--code-bg); color: var(--code-fg)"
+        ><code data-qs-code>{quickstartTabs[0].code}</code></pre>
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-line bg-card p-5">
+          <h3 class="text-sm font-bold">AI Pre-Grading phía máy chủ (Gemini · OpenAI · Anthropic)</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+            Adapter AI độc lập nhà cung cấp trả về điểm Rubric có cấu trúc và vị trí inline_annotations chuẩn UTF-16, kiểm soát bằng quota theo lớp mỗi ngày và cờ duyệt bởi giảng viên.
+          </p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <h3 class="text-sm font-bold">Legacy HTML Results Importer (CLI)</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+            Chuyển đổi các báo cáo chấm điểm HTML tĩnh trước đây vào lược đồ PostgreSQL mới bằng bộ phân tích tất định kèm cờ --dry-run kiểm tra trước khi ghi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Everything Inside v0.4.0 -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Toàn bộ năng lực trong v0.4.0</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Những gì đã sẵn sàng khi bạn cài đặt</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Mọi phân hệ đều xác thực schema bằng Zod, truy vấn an toàn qua Drizzle ORM và được phủ bởi bộ test Vitest tự động.
+        </p>
+      </div>
+
+      <div class="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((cap) => (
+          <div>
+            <h3 class="text-sm font-bold text-fg">{cap.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{cap.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 7. Architecture -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Kiến trúc hệ thống</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Cách nền tảng được xây dựng</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Kiến trúc gọn nhẹ, không khóa dữ liệu: toàn bộ học liệu, bài làm, lịch sử chấm điểm và Rubric nằm hoàn toàn trong PostgreSQL của bạn.
+        </p>
+      </div>
+
+      <div class="mt-7 grid gap-5 md:grid-cols-3">
+        {architecture.map((item) => (
+          <div class="rounded-xl border border-line bg-card p-5">
+            <h3 class="text-sm font-bold text-fg">{item.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 8. Contribute + Closing CTA -->
+    <section class="border-t border-line py-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">Cộng đồng Mã nguồn mở</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Cùng đóng góp phát triển EnglishMaterials</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Mã nguồn phát hành theo giấy phép MIT trên GitHub. Hoan nghênh báo lỗi, pull request, cải tiến Rubric và đóng góp lộ trình Phase 3+.
+        </p>
+      </div>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {contributeItems.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-xl border border-line bg-card p-4 transition-colors hover:border-accent"
+          >
+            <h3 class="text-sm font-bold text-fg group-hover:text-accent">{item.title} →</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">{item.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-t border-line pt-12 pb-2 text-center">
+      <div class="mx-auto max-w-2xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Tự triển khai hoặc xem mã nguồn ngay</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Dùng thử bản v0.4.0 qua Docker Compose hoặc xem chi tiết tài liệu kiến trúc và các bản phát hành trên GitHub.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center rounded-full bg-accent px-5 text-bg transition-opacity hover:opacity-90"
+          >
+            Xem trên GitHub
+          </a>
+          <a
+            href={releasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center rounded-full border border-line bg-card px-5 transition-colors hover:border-accent"
+          >
+            Bản phát hành v0.4.0
+          </a>
+          <a
+            href="/#projects"
+            class="inline-flex h-10 items-center rounded-full px-4 text-muted transition-colors hover:text-fg"
+          >
+            ← Tất cả project
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const showcase = document.querySelector('[data-em-showcase]');
+    if (showcase) {
+      const tabs = showcase.querySelectorAll('[data-showcase-tab]');
+      const img = showcase.querySelector('[data-showcase-img]');
+      const routeEl = showcase.querySelector('[data-showcase-route]');
+      const captionEl = showcase.querySelector('[data-showcase-caption]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((btn) => {
+            btn.setAttribute('aria-selected', 'false');
+            btn.className = 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors border border-line bg-card text-muted hover:text-fg';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors bg-accent text-bg';
+
+          if (img instanceof HTMLImageElement) {
+            img.src = tab.getAttribute('data-src') || '';
+            img.alt = tab.getAttribute('data-alt') || '';
+          }
+          if (routeEl) routeEl.textContent = tab.getAttribute('data-route') || '';
+          if (captionEl) captionEl.textContent = tab.getAttribute('data-caption') || '';
+        });
+      });
+    }
+
+    const quickstart = document.querySelector('[data-em-quickstart]');
+    if (quickstart) {
+      const qsTabs = quickstart.querySelectorAll('[data-qs-tab]');
+      const qsCode = quickstart.querySelector('[data-qs-code]');
+      const copyBtn = quickstart.querySelector('[data-qs-copy]');
+
+      qsTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          qsTabs.forEach((btn) => {
+            btn.setAttribute('aria-selected', 'false');
+            btn.className = 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors text-muted hover:text-fg';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors bg-accent text-bg';
+          if (qsCode) qsCode.textContent = tab.getAttribute('data-code') || '';
+          if (copyBtn) copyBtn.textContent = 'Sao chép';
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = qsCode?.textContent || '';
+          try {
+            await navigator.clipboard?.writeText(text);
+            copyBtn.textContent = 'Đã sao chép';
+            setTimeout(() => {
+              copyBtn.textContent = 'Sao chép';
+            }, 1800);
+          } catch {
+            copyBtn.textContent = 'Sao chép';
+          }
+        });
+      }
+    }
+  </script>
+</Base>

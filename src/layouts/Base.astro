@@ -4,10 +4,12 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
-const { title, description = 'Các project và ghi chép của 3tsmart.' } = Astro.props;
+const { title, description = 'Các project và ghi chép của 3tsmart.', ogImage } = Astro.props;
 const fullTitle = title ? `${title} | 3tsmart` : '3tsmart | Project và ghi chép';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site) : null;
 const beacon = import.meta.env.PUBLIC_CF_BEACON;
 const nav = [
   { href: '/#projects', label: 'Projects' },
@@ -31,6 +33,9 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:card" content="summary_large_image" />}
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
     {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
   </head>
   <body class="min-h-screen flex flex-col">
