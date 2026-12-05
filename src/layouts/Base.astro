@@ -3,33 +3,52 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  titleVi?: string;
   description?: string;
   ogImage?: string;
 }
-const { title, description = 'Các project và ghi chép của 3tsmart.', ogImage } = Astro.props;
-const fullTitle = title ? `${title} | 3tsmart` : '3tsmart | Project và ghi chép';
+const {
+  title,
+  titleVi,
+  description = 'Self-hosted software, CLI tools, and engineering notes by 3tsmart.',
+  ogImage,
+} = Astro.props;
+const fullTitleEn = title ? `${title} | 3tsmart` : '3tsmart | Self-hosted software & open-source tools';
+const fullTitleVi = (titleVi ?? title)
+  ? `${titleVi ?? title} | 3tsmart`
+  : '3tsmart | Phần mềm tự host & công cụ mã nguồn mở';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = ogImage ? new URL(ogImage, Astro.site) : null;
 const beacon = import.meta.env.PUBLIC_CF_BEACON;
 const nav = [
-  { href: '/#projects', label: 'Projects' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/#projects', labelEn: 'Projects', labelVi: 'Projects' },
+  { href: '/#principles', labelEn: 'Architecture', labelVi: 'Kiến trúc' },
 ];
+const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('3tsmart-lang');
+        if (saved === 'vi' || saved === 'en') {
+          document.documentElement.dataset.lang = saved;
+          document.documentElement.lang = saved;
+        }
+      } catch {}
+    </script>
+    <title>{fullTitleEn}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={fullTitleEn} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
@@ -38,21 +57,113 @@ const nav = [
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
     {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
   </head>
-  <body class="min-h-screen flex flex-col">
-    <header class="border-b border-line">
-      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <a href="/" aria-label="3tsmart, trang chủ"><img src="/logo.png" alt="3tsmart" width="188" height="93" class="h-12 w-auto" /></a>
-        <nav class="flex items-center gap-5 text-sm">
-          {nav.map((n) => <a href={n.href} class="text-muted hover:text-fg">{n.label}</a>)}
-          <a href="https://github.com/thanhdotien278" class="text-muted hover:text-fg" rel="noopener">GitHub</a>
+  <body class="min-h-screen flex flex-col bg-bg text-fg" data-title-en={fullTitleEn} data-title-vi={fullTitleVi}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+    >
+      <span data-lang-en>Skip to main content</span>
+      <span data-lang-vi>Chuyển đến nội dung chính</span>
+    </a>
+    <header class="sticky top-0 z-40 border-b border-line/80 bg-bg/80 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+        <a href="/" aria-label="3tsmart, home" class="flex items-center gap-2.5 transition-opacity hover:opacity-85">
+          <img src="/logo.png" alt="3tsmart" width="188" height="93" class="h-10 w-auto" />
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-1 sm:gap-2 text-sm">
+          {nav.map((n) => (
+            <a
+              href={n.href}
+              class="rounded-lg px-3 py-1.5 font-medium text-muted transition-colors hover:bg-line/50 hover:text-fg"
+            >
+              <span data-lang-en>{n.labelEn}</span>
+              <span data-lang-vi>{n.labelVi}</span>
+            </a>
+          ))}
+          <span
+            aria-disabled="true"
+            title="Coming soon"
+            class="cursor-not-allowed select-none rounded-lg px-3 py-1.5 font-medium text-muted/45"
+          >
+            Blog
+          </span>
+          <div
+            role="group"
+            aria-label="Language switcher"
+            class="ml-1 inline-flex items-center rounded-lg border border-line bg-card p-0.5 text-xs font-semibold"
+          >
+            <button
+              type="button"
+              data-set-lang="en"
+              aria-pressed="true"
+              class="cursor-pointer rounded-md px-2 py-1 text-muted transition-colors hover:text-fg"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-set-lang="vi"
+              aria-pressed="false"
+              class="cursor-pointer rounded-md px-2 py-1 text-muted transition-colors hover:text-fg"
+            >
+              VI
+            </button>
+          </div>
+          <a
+            href="https://github.com/thanhdotien278"
+            rel="noopener"
+            target="_blank"
+            class="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 font-medium text-fg shadow-xs transition-colors hover:border-accent/60 hover:text-accent"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <span class="hidden sm:inline">GitHub</span>
+          </a>
         </nav>
       </div>
     </header>
-    <main class="flex-1"><slot /></main>
-    <footer class="border-t border-line">
-      <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
-        © {new Date().getFullYear()} 3tsmart · Giấy phép ghi trong từng repo.
+    <main id="main-content" class="flex-1"><slot /></main>
+    <footer class="border-t border-line bg-card/40">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="space-y-1">
+          <p class="font-semibold text-fg">3tsmart</p>
+          <p data-lang-en>© {currentYear} 3tsmart · Self-hosted software & open-source tools. License specified per repo.</p>
+          <p data-lang-vi>© {currentYear} 3tsmart · Phần mềm tự host & công cụ mã nguồn mở. Giấy phép ghi trong từng repo.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="/#projects" class="transition-colors hover:text-fg">Projects</a>
+          <a href="https://gdc.3tsmart.com" rel="noopener" target="_blank" class="transition-colors hover:text-fg">GDC CLI</a>
+          <span aria-disabled="true" title="Coming soon" class="cursor-not-allowed select-none text-muted/45">Blog</span>
+          <a href="https://github.com/thanhdotien278" rel="noopener" target="_blank" class="transition-colors hover:text-fg">GitHub</a>
+        </div>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('[data-set-lang]');
+        function applyLang(lang) {
+          var next = lang === 'vi' ? 'vi' : 'en';
+          root.dataset.lang = next;
+          root.lang = next;
+          buttons.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.dataset.setLang === next ? 'true' : 'false');
+          });
+          var title = next === 'vi' ? document.body.dataset.titleVi : document.body.dataset.titleEn;
+          if (title) document.title = title;
+        }
+        applyLang(root.dataset.lang || 'en');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = btn.dataset.setLang === 'vi' ? 'vi' : 'en';
+            try {
+              localStorage.setItem('3tsmart-lang', next);
+            } catch {}
+            applyLang(next);
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

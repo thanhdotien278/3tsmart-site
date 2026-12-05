@@ -10,20 +10,40 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, tagline, repo, stack, screenshots, demoUrl, homepage } = project.data;
+const { title, tagline, taglineEn, repo, stack, screenshots, demoUrl, homepage } = project.data;
 const { Content } = await render(project);
+const hasExternalSite = Boolean(homepage && !homepage.includes('github.com'));
 ---
 
-<Base title={title} description={tagline}>
+<Base title={title} description={taglineEn ?? tagline}>
   <article class="mx-auto max-w-3xl px-4 py-14">
-    <a href="/#projects" class="text-sm text-muted hover:text-fg">← Tất cả project</a>
+    <a href="/#projects" class="text-sm text-muted hover:text-fg">
+      <span data-lang-en>← All projects</span>
+      <span data-lang-vi>← Tất cả project</span>
+    </a>
     <h1 class="mt-4 text-4xl font-bold tracking-tight">{title}</h1>
-    <p class="mt-3 text-lg text-muted">{tagline}</p>
+    <p class="mt-3 text-lg text-muted">
+      <span data-lang-en>{taglineEn ?? tagline}</span>
+      <span data-lang-vi>{tagline}</span>
+    </p>
 
     <div class="mt-6 flex flex-wrap gap-3 text-sm font-medium">
-      <a href={`https://github.com/${repo}`} rel="noopener" class="rounded-lg bg-accent px-4 py-2 text-bg hover:opacity-90">Mã nguồn trên GitHub</a>
-      {demoUrl && <a href={`/try/${project.id}`} class="rounded-lg border border-line px-4 py-2 hover:border-accent">Dùng thử</a>}
-      {homepage && <a href={homepage} rel="noopener" class="rounded-lg border border-line px-4 py-2 hover:border-accent">Tải về / Releases</a>}
+      <a href={`https://github.com/${repo}`} rel="noopener" class="rounded-lg bg-accent px-4 py-2 text-accent-fg hover:opacity-90">
+        <span data-lang-en>View on GitHub</span>
+        <span data-lang-vi>Mã nguồn trên GitHub</span>
+      </a>
+      {demoUrl && (
+        <a href={`/try/${project.id}`} class="rounded-lg border border-line px-4 py-2 hover:border-accent">
+          <span data-lang-en>Try Demo</span>
+          <span data-lang-vi>Dùng thử</span>
+        </a>
+      )}
+      {homepage && (
+        <a href={homepage} rel="noopener" class="rounded-lg border border-line px-4 py-2 hover:border-accent">
+          <span data-lang-en>{hasExternalSite ? 'Visit Website' : 'Releases'}</span>
+          <span data-lang-vi>{hasExternalSite ? 'Trang chủ' : 'Tải về / Releases'}</span>
+        </a>
+      )}
     </div>
 
     <ul class="mt-6 flex flex-wrap gap-1.5">
@@ -32,7 +52,7 @@ const { Content } = await render(project);
 
     {screenshots.length > 0 && (
       <div class="mt-8 grid gap-4">
-        {screenshots.map((src) => <img src={src} alt={`Ảnh chụp ${title}`} loading="lazy" class="rounded-xl border border-line" />)}
+        {screenshots.map((src) => <img src={src} alt={`${title} screenshot`} loading="lazy" class="rounded-xl border border-line" />)}
       </div>
     )}
 

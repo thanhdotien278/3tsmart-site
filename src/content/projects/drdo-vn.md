@@ -1,9 +1,10 @@
 ---
 title: DrDo.vn
 tagline: Website bán sản phẩm chăm sóc da thiên nhiên, có catalog, giỏ hàng và đơn hàng.
+taglineEn: Natural skincare storefront with public product catalog, shopping cart, RBAC, and order management.
 repo: thanhdotien278/drdo-vn
 status: beta
-order: 3
+order: 4
 stack: [React, Vite, Express, MongoDB, TypeScript]
 screenshots:
   - /screenshots/drdo-vn-home.webp

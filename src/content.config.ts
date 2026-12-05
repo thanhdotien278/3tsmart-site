@@ -6,6 +6,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
+    taglineEn: z.string().optional(),
     repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'dạng owner/name'),
     status: z.enum(['active', 'beta', 'archived']).default('active'),
     stack: z.array(z.string()).default([]),

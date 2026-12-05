@@ -1,6 +1,7 @@
 ---
 title: EnglishMaterials
 tagline: Nền tảng học tiếng Anh, phòng luyện viết 5 chế độ, chấm Rubric & AI Pre-Grading tự host.
+taglineEn: Self-hosted English learning platform with a 5-mode timed writing studio, inline Rubric grading, and AI pre-grading.
 repo: thanhdotien278/EnglishMaterials
 status: active
 order: 2

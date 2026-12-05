@@ -6,34 +6,242 @@ import { getGithubStats } from '../lib/github';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const stats = await getGithubStats(projects.map((p) => p.data.repo));
-const listing = projects.map((p) => p.id.padEnd(18) + '# ' + p.data.stack[0]).join('\n');
-const terminal = '$ ls projects/\n' + listing;
+const listing = projects
+  .map((p) => {
+    const label = p.data.homepage && !p.data.homepage.includes('github.com')
+      ? new URL(p.data.homepage).hostname
+      : p.data.stack[0];
+    return `${p.id.padEnd(18)} # ${label}`;
+  })
+  .join('\n');
+
+const principles = [
+  {
+    titleEn: 'Fully Self-Hosted',
+    titleVi: 'Tự host toàn phần',
+    descEn: 'Deploy cleanly on your own server with Docker, PostgreSQL, and MinIO — full ownership of your data.',
+    descVi: 'Triển khai gọn trên máy chủ riêng với Docker, PostgreSQL và MinIO — làm chủ hoàn toàn dữ liệu.',
+    icon: 'server',
+  },
+  {
+    titleEn: 'Transparent Open Source',
+    titleVi: 'Mã nguồn mở minh bạch',
+    descEn: 'Core projects are MIT-licensed, making them straightforward to audit, customize, and extend.',
+    descVi: 'Các dự án chủ lực phát hành dưới giấy phép MIT, dễ kiểm tra, tùy biến và mở rộng theo nhu cầu.',
+    icon: 'code',
+  },
+  {
+    titleEn: 'Least-Privilege Security',
+    titleVi: 'Bảo mật & tối giản quyền',
+    descEn: 'Local-only tokens (0600), fine-grained RBAC, and zero hidden telemetry or cloud lock-in.',
+    descVi: 'Token lưu cục bộ (0600), phân quyền RBAC chi tiết, không telemetry ẩn hay khóa chặt vào đám mây.',
+    icon: 'shield',
+  },
+  {
+    titleEn: 'Pragmatic Stack',
+    titleVi: 'Công nghệ thực dụng',
+    descEn: 'Built on TypeScript, Next.js, NestJS, Node.js, and Astro — balanced for speed and maintainability.',
+    descVi: 'Xây dựng trên TypeScript, Next.js, NestJS, Node.js và Astro — cân bằng giữa hiệu năng và độ bền.',
+    icon: 'layers',
+  },
+] as const;
 ---
 
 <Base>
-  <section class="mx-auto grid max-w-5xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-    <div>
-      <h1 class="text-4xl font-bold leading-tight tracking-tight md:text-5xl">Phần mềm tự host được.</h1>
-      <p class="mt-5 text-lg text-muted">
-        Các project do 3tsmart xây dựng: quản lý nghiên cứu khoa học, học tiếng Anh, thương mại điện tử.
-      </p>
-      <div class="mt-7 flex flex-wrap items-center gap-4">
-        <a href="#projects" class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg hover:opacity-90">Xem project</a>
+  <section class="relative overflow-hidden border-b border-line/70">
+    <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-12 md:py-24">
+      <div class="md:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-line bg-card/90 px-3 py-1 text-xs font-medium text-muted shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span data-lang-en>Open Source · Self-Hosted · CLI & Web</span>
+          <span data-lang-vi>Mã nguồn mở · Tự host · CLI & Web</span>
+        </div>
+        <h1 class="mt-5 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+          <span data-lang-en>Self-hosted software. <span class="text-accent">Lean</span> and data-owned.</span>
+          <span data-lang-vi>Phần mềm tự host. <span class="text-accent">Gọn nhẹ</span> và làm chủ dữ liệu.</span>
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg" data-lang-en>
+          Open-source products crafted by 3tsmart: scientific research management, English learning,
+          the <a href="https://gdc.3tsmart.com" target="_blank" rel="noopener" class="font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-accent">gdc.3tsmart.com</a> CLI, and e-commerce.
+        </p>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg" data-lang-vi>
+          Các sản phẩm mã nguồn mở do 3tsmart xây dựng: quản lý nghiên cứu khoa học, học tiếng Anh,
+          công cụ CLI <a href="https://gdc.3tsmart.com" target="_blank" rel="noopener" class="font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-accent">gdc.3tsmart.com</a> và thương mại điện tử.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg shadow-xs transition hover:opacity-90"
+          >
+            <span data-lang-en>Explore Projects</span>
+            <span data-lang-vi>Khám phá Projects</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href="https://gdc.3tsmart.com"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent/60 hover:text-accent"
+          >
+            <span>GDC Storage Check</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         {stats && (
-          <p class="text-sm text-muted">{stats.projects} project · {stats.stars} sao trên GitHub</p>
+          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+              <span data-lang-en>{stats.projects} public projects</span>
+              <span data-lang-vi>{stats.projects} dự án công khai</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              <span data-lang-en>{stats.stars} GitHub stars</span>
+              <span data-lang-vi>{stats.stars} sao trên GitHub</span>
+            </span>
+            <span>Docker & Node.js CLI</span>
+          </div>
         )}
       </div>
+
+      <div class="md:col-span-6">
+        <div
+          class="overflow-hidden rounded-2xl border shadow-xl"
+          style="background: var(--code-bg); border-color: var(--code-border); color: var(--code-fg)"
+        >
+          <div class="flex items-center justify-between border-b px-4 py-3 text-xs" style="border-color: var(--code-border)">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-red-500/85"></span>
+              <span class="h-3 w-3 rounded-full bg-amber-400/85"></span>
+              <span class="h-3 w-3 rounded-full bg-emerald-500/85"></span>
+            </div>
+            <span class="font-mono text-[11px] opacity-65">zsh — ~/3tsmart</span>
+            <span class="w-10"></span>
+          </div>
+          <pre
+            class="overflow-x-auto p-5 font-mono text-[13px] leading-7"
+            aria-label="Project listing"
+          ><code><span class="text-emerald-400">$ ls -1 projects/</span>
+{listing}
+
+<span class="text-emerald-400">$ gdc check --sort free</span>
+<span class="opacity-80">Totals: 4/4 accounts · Used 6.41 TB · Free 626.6 GB+</span></code></pre>
+        </div>
+      </div>
     </div>
-    <pre
-      class="overflow-x-auto rounded-xl p-5 text-sm leading-7"
-      style="background: var(--code-bg); color: var(--code-fg)"
-      aria-label="Danh sách project"><code>{terminal}</code></pre>
   </section>
 
-  <section id="projects" class="mx-auto max-w-5xl px-4 pb-20">
-    <h2 class="text-2xl font-bold">Projects</h2>
-    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-accent">
+          <span data-lang-en>Products & Tools</span>
+          <span data-lang-vi>Sản phẩm & Công cụ</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Featured Projects</span>
+          <span data-lang-vi>Projects nổi bật</span>
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-muted">
+        <span data-lang-en>Each project solves a real operational problem — from internal management platforms to lightweight CLI tools.</span>
+        <span data-lang-vi>Mỗi dự án giải quyết một bài toán thực tế — từ hệ thống quản lý nội bộ đến công cụ dòng lệnh gọn nhẹ.</span>
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
       {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="principles" class="border-t border-line/70 bg-card/35">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-accent">
+          <span data-lang-en>Architecture & Philosophy</span>
+          <span data-lang-vi>Kiến trúc & Triết lý</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Built for long-term operation</span>
+          <span data-lang-vi>Thiết kế cho vận hành lâu dài</span>
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+          <span data-lang-en>Minimal dependencies, clear documentation, and ready to run reliably on your own infrastructure.</span>
+          <span data-lang-vi>Ít phụ thuộc rườm rà, tài liệu rõ ràng và sẵn sàng chạy ổn định trên hạ tầng của chính bạn.</span>
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((item) => (
+          <div class="rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent/40">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-bg text-accent">
+              {item.icon === 'server' && (
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                </svg>
+              )}
+              {item.icon === 'code' && (
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              )}
+              {item.icon === 'shield' && (
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              )}
+              {item.icon === 'layers' && (
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              )}
+            </div>
+            <h3 class="mt-4 text-base font-bold tracking-tight">
+              <span data-lang-en>{item.titleEn}</span>
+              <span data-lang-vi>{item.titleVi}</span>
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              <span data-lang-en>{item.descEn}</span>
+              <span data-lang-vi>{item.descVi}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-card p-8 sm:flex-row sm:items-center sm:p-10">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
+          <span data-lang-en>Ready to self-host or inspect the code?</span>
+          <span data-lang-vi>Muốn tự triển khai hoặc xem mã nguồn?</span>
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+          <span data-lang-en>All repositories, Docker guides, and technical docs are publicly available.</span>
+          <span data-lang-vi>Toàn bộ repo, hướng dẫn Docker và tài liệu kỹ thuật đều được công khai.</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="https://github.com/thanhdotien278"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition hover:opacity-90"
+        >
+          <span data-lang-en>Open GitHub</span>
+          <span data-lang-vi>Mở GitHub</span>
+        </a>
+        <span
+          aria-disabled="true"
+          title="Coming soon"
+          class="inline-flex cursor-not-allowed select-none items-center rounded-xl border border-line/60 bg-bg/60 px-5 py-2.5 text-sm font-semibold text-muted/50"
+        >
+          <span data-lang-en>Blog (Soon)</span>
+          <span data-lang-vi>Blog (Sắp mở)</span>
+        </span>
+      </div>
     </div>
   </section>
 </Base>

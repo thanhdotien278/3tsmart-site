@@ -1,6 +1,7 @@
 ---
 title: DocManS
 tagline: Nền tảng quản lý nghiên cứu khoa học mã nguồn mở, tự host cho học viện, trường đại học và viện nghiên cứu.
+taglineEn: Open-source, self-hosted scientific research management platform for academies, universities, and research institutes.
 repo: thanhdotien278/DocManS
 status: active
 order: 1

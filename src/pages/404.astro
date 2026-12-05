@@ -2,10 +2,16 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Không tìm thấy trang">
+<Base title="Page not found" titleVi="Không tìm thấy trang">
   <section class="mx-auto max-w-3xl px-4 py-24 text-center">
     <h1 class="text-4xl font-bold">404</h1>
-    <p class="mt-3 text-muted">Trang này không tồn tại.</p>
-    <a href="/" class="mt-6 inline-block text-accent underline underline-offset-4">Về trang chủ</a>
+    <p class="mt-3 text-muted">
+      <span data-lang-en>This page does not exist.</span>
+      <span data-lang-vi>Trang này không tồn tại.</span>
+    </p>
+    <a href="/" class="mt-6 inline-block text-accent underline underline-offset-4">
+      <span data-lang-en>Back to home</span>
+      <span data-lang-vi>Về trang chủ</span>
+    </a>
   </section>
 </Base>

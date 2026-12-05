@@ -3,29 +3,94 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  featured?: boolean;
 }
-const { project } = Astro.props;
-const { title, tagline, stack, status, screenshots, demoUrl } = project.data;
-const statusLabel = { active: 'Đang phát triển', beta: 'Bản thử', archived: 'Lưu trữ' }[status];
+const { project, featured = false } = Astro.props;
+const { title, tagline, taglineEn, stack, status, screenshots, demoUrl, homepage } = project.data;
+const statusLabelEn = { active: 'Active', beta: 'Beta', archived: 'Archived' }[status];
+const statusLabelVi = { active: 'Đang phát triển', beta: 'Bản thử', archived: 'Lưu trữ' }[status];
+const hasExternalSite = Boolean(homepage && !homepage.includes('github.com'));
+const externalHost = hasExternalSite && homepage ? new URL(homepage).hostname : null;
 ---
 
 <a
   href={`/projects/${project.id}`}
-  class="group flex flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:border-accent"
+  class:list={[
+    'group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-lg',
+    featured && 'md:col-span-2 lg:col-span-1',
+  ]}
 >
-  <div class="aspect-[16/9] bg-gradient-to-br from-accent/25 via-line to-card">
-    {screenshots[0] && <img src={screenshots[0]} alt={`Ảnh chụp ${title}`} loading="lazy" class="h-full w-full object-cover object-top" />}
+  <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-line/40 to-card">
+    {screenshots[0] ? (
+      <img
+        src={screenshots[0]}
+        alt={`${title} screenshot`}
+        loading="lazy"
+        class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    ) : (
+      <div class="flex h-full w-full flex-col justify-between p-4 font-mono text-xs" style="background: var(--code-bg); color: var(--code-fg)">
+        <div class="flex items-center justify-between text-[11px] opacity-70">
+          <div class="flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+          </div>
+          <span>{externalHost ?? project.id}</span>
+        </div>
+        <div class="space-y-1 text-[11px] leading-relaxed">
+          <p class="text-emerald-400">$ gdc check --sort free</p>
+          <p class="opacity-85">personal  2.00 TB  [███████░░░] 71.0%</p>
+          <p class="opacity-85">work      200 GB   [████████░░] 84.3%</p>
+          <p class="text-amber-300">Totals: 2/2 accounts · Free 626.2 GB</p>
+        </div>
+      </div>
+    )}
+    {(demoUrl || externalHost) && (
+      <span class="absolute right-3 top-3 rounded-full border border-line/80 bg-bg/90 px-2.5 py-0.5 text-[11px] font-medium text-fg backdrop-blur-sm">
+        {demoUrl ? (
+          <>
+            <span data-lang-en>Live Demo</span>
+            <span data-lang-vi>Có demo</span>
+          </>
+        ) : (
+          externalHost
+        )}
+      </span>
+    )}
   </div>
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <div class="flex items-center justify-between gap-3">
-      <h3 class="text-lg font-bold">{title}</h3>
-      <span class="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs text-muted">
-        {demoUrl ? 'Có demo' : statusLabel}
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="text-lg font-bold tracking-tight transition-colors group-hover:text-accent">{title}</h3>
+      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-2.5 py-0.5 text-xs font-medium text-muted">
+        <span
+          class:list={[
+            'h-1.5 w-1.5 rounded-full',
+            status === 'active' && 'bg-emerald-500',
+            status === 'beta' && 'bg-amber-500',
+            status === 'archived' && 'bg-zinc-400',
+          ]}
+        ></span>
+        <span data-lang-en>{statusLabelEn}</span>
+        <span data-lang-vi>{statusLabelVi}</span>
       </span>
     </div>
-    <p class="text-sm text-muted">{tagline}</p>
-    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
-      {stack.slice(0, 4).map((s) => <li class="rounded bg-line px-2 py-0.5 text-xs">{s}</li>)}
-    </ul>
+    <p class="text-sm leading-relaxed text-muted">
+      <span data-lang-en>{taglineEn ?? tagline}</span>
+      <span data-lang-vi>{tagline}</span>
+    </p>
+    <div class="mt-auto flex items-end justify-between gap-3 pt-3">
+      <ul class="flex flex-wrap gap-1.5">
+        {stack.slice(0, 4).map((s) => (
+          <li class="rounded-md border border-line/70 bg-bg px-2 py-0.5 font-mono text-[11px] text-muted">{s}</li>
+        ))}
+      </ul>
+      <span
+        class="shrink-0 text-sm font-medium text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+        aria-hidden="true"
+      >
+        →
+      </span>
+    </div>
   </div>
 </a>
