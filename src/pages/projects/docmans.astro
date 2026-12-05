@@ -386,7 +386,7 @@ const communityLinks = [
                     alt={tab.alt}
                     width="1440"
                     height="900"
-                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    loading="eager"
                     decoding="async"
                     class="dm-screen-img"
                   />
@@ -922,6 +922,7 @@ const communityLinks = [
   .dm-wrap {
     max-width: 1120px;
     margin-inline: auto;
+    min-width: 0;
   }
 
   .dm-hero {
