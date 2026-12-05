@@ -1,0 +1,798 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const repoUrl = 'https://github.com/thanhdotien278/Google-Drive-Storage-checking';
+const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
+const siteUrl = 'https://gdc.3tsmart.com';
+
+const heroTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc</span>
+<span class="t-head">Alias     Email                   Purpose   Plan / Status                  Used     Free      Total      Usage</span>
+<span class="t-sep">────────  ──────────────────────  ────────  ─────────────────────────────  ───────  ────────  ─────────  ────────────────────────</span>
+personal  alex.dev@gmail.com      Personal  Google One / AI Pro (2 TB)     1.42 TB  594.8 GB   2.00 TB   <span class="t-ok">[███████░░░] 71.0%</span>
+work      team.ops@gmail.com      Work      Google AI Plus (200 GB)        168.6 GB  31.4 GB   200 GB   <span class="t-warn">[████████░░] 84.3% ⚠</span>
+archive   backup.vault@gmail.com  Backup    <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>      14.6 GB   410 MB    15 GB   <span class="t-crit">[██████████] 97.3% ❗</span>
+studio    media@studio.org        Studio    Unlimited / Workspace          4.81 TB        -  Unlimited   <span class="t-cyan">Unlimited</span>
+
+<span class="t-tot">Totals: 4/4 accounts | Used: 6.41 TB | Free: 626.6 GB+ | Capacity: 2.21 TB+Unlimited</span>`;
+
+const detailsTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --details</span>
+<span class="t-head">Alias     Email             Plan / Status                Used      Free     Total   Usage                 Drive     Gmail+Photos  Trash</span>
+<span class="t-sep">────────  ────────────────  ───────────────────────────  ────────  ───────  ──────  ────────────────────  ────────  ────────────  ───────</span>
+personal  alex@gmail.com    Google One / AI Pro (2 TB)   1.42 TB   594.8 GB 2.00 TB <span class="t-ok">[███████░░░] 71.0%</span>   1.18 TB   229.4 GB      16.2 GB
+work      ops@acme.io       Google AI Plus (200 GB)      168.6 GB  31.4 GB  200 GB  <span class="t-warn">[████████░░] 84.3% ⚠</span> 94.2 GB   68.9 GB       5.5 GB
+archive   vault@gmail.com   <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>    14.6 GB   410 MB   15 GB   <span class="t-crit">[██████████] 97.3% ❗</span>11.9 GB   2.4 GB        310 MB
+
+<span class="t-tot">Totals: 3/3 accounts | Used: 1.60 TB | Free: 626.6 GB | Capacity: 2.21 TB</span>`;
+
+const sortTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --sort free --si</span>
+<span class="t-head">Alias     Email                   Purpose   Plan / Status                 Used      Free      Total    Usage</span>
+<span class="t-sep">────────  ──────────────────────  ────────  ────────────────────────────  ────────  ────────  ───────  ──────────────────────</span>
+personal  alex.dev@gmail.com      Personal  Google One / AI Pro (2 TB)    1.56 TB   638.7 GB  2.20 TB  <span class="t-ok">[███████░░░] 71.0%</span>
+work      team.ops@gmail.com      Work      Google AI Plus (200 GB)       181.0 GB  33.7 GB   215 GB   <span class="t-warn">[████████░░] 84.3% ⚠</span>
+archive   backup.vault@gmail.com  Backup    <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>     15.7 GB   430 MB    16 GB    <span class="t-crit">[██████████] 97.3% ❗</span>
+
+<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --account work -d</span>
+<span class="t-head">Alias  Email               Purpose  Plan / Status            Used      Free     Total   Usage                 Drive    Gmail+Photos  Trash</span>
+<span class="t-sep">─────  ──────────────────  ───────  ───────────────────────  ────────  ───────  ──────  ────────────────────  ───────  ────────────  ──────</span>
+work   team.ops@gmail.com  Work     Google AI Plus (200 GB)  168.6 GB  31.4 GB  200 GB  <span class="t-warn">[████████░░] 84.3% ⚠</span>  94.2 GB  68.9 GB       5.5 GB`;
+
+const exportTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --account personal --json</span>
+{
+  <span class="t-cyan">"checkedAt"</span>: "2026-12-05T13:45:00.000Z",
+  <span class="t-cyan">"accounts"</span>: [
+    {
+      <span class="t-cyan">"ok"</span>: true,
+      <span class="t-cyan">"alias"</span>: "personal",
+      <span class="t-cyan">"email"</span>: "alex.dev@gmail.com",
+      <span class="t-cyan">"purpose"</span>: "Personal",
+      <span class="t-cyan">"quota"</span>: {
+        <span class="t-cyan">"limitBytes"</span>: 2199023255552,
+        <span class="t-cyan">"usageBytes"</span>: 1561306713292,
+        <span class="t-cyan">"freeBytes"</span>: 637716542260,
+        <span class="t-cyan">"usagePercent"</span>: 71.0,
+        <span class="t-cyan">"status"</span>: <span class="t-ok">"ok"</span>
+      },
+      <span class="t-cyan">"plan"</span>: { <span class="t-cyan">"inferredPlan"</span>: "Google One / AI Pro (2 TB)", <span class="t-cyan">"change"</span>: "unchanged" }
+    }
+  ]
+}
+
+<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --csv</span>
+alias,email,purpose,plan,status,used_bytes,free_bytes,limit_bytes,usage_percent,used_human,free_human,limit_human,drive_bytes,other_bytes,trash_bytes,error
+personal,alex.dev@gmail.com,Personal,Google One / AI Pro (2 TB),ok,1561306713292,637716542260,2199023255552,71.00,1.42 TB,594.8 GB,2.00 TB,1297416683520,246316187648,17573842124,`;
+
+const manageTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc add personal --purpose "Personal" --plan "AI Pro" --expires 2027-01-15</span>
+Đang mở trình duyệt để xác thực Google (scope: drive.file)...
+<span class="t-ok">Đã thêm tài khoản [personal] (alex.dev@gmail.com) — AI Pro (2.00 TB), đã dùng 1.42 TB / 2.00 TB.</span>
+
+<span class="t-prompt">~ %</span> <span class="t-cmd">gdc tag work --plan "AI Pro" --purpose "Team Assets" --expires 2027-03-01</span>
+Đã cập nhật thông tin cho [work] (team.ops@gmail.com).
+
+<span class="t-prompt">~ %</span> <span class="t-cmd">gdc list</span>
+<span class="t-head">Alias     Email                   Purpose      Plan Tag  Expires</span>
+<span class="t-sep">────────  ──────────────────────  ───────────  ────────  ──────────</span>
+personal  alex.dev@gmail.com      Personal     AI Pro    2027-01-15
+work      team.ops@gmail.com      Team Assets  AI Pro    2027-03-01
+archive   backup.vault@gmail.com  Backup       (auto)    -
+
+<span class="t-prompt">~ %</span> <span class="t-cmd">gdc remove archive</span>
+Đã xóa tài khoản [archive] (backup.vault@gmail.com).`;
+---
+
+<Base
+  title="GDC Storage Check — Multi-Account Google Drive Quota CLI"
+  titleVi="GDC Storage Check — CLI kiểm tra dung lượng Google Drive đa tài khoản"
+  description="Open-source CLI to check Google Drive storage usage, free capacity, and plan tiers across multiple Google accounts in parallel from your terminal."
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14" data-gdc-page>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+      >
+        <span aria-hidden="true">←</span>
+        <span data-lang-en>All projects</span>
+        <span data-lang-vi>Tất cả project</span>
+      </a>
+      <a
+        href={siteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-accent/60 hover:text-accent"
+      >
+        <span>gdc.3tsmart.com</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <!-- 1. Hero -->
+    <section class="pt-10 pb-14 text-center" aria-labelledby="hero-title">
+      <div class="mx-auto max-w-3xl">
+        <svg class="mx-auto block h-[58px] w-[58px]" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+          <rect width="58" height="58" rx="14" fill="#141417" />
+          <rect x="0.75" y="0.75" width="56.5" height="56.5" rx="13.25" stroke="rgba(255,255,255,0.14)" />
+          <path d="M16 21.5L24 29L16 36.5" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28.5 36.5H42" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="41.5" cy="19.5" r="3.5" fill="#0a84ff" />
+        </svg>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="rounded-full border border-line bg-card px-2.5 py-0.5 font-mono font-medium text-fg">v1.0.0</span>
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">MIT License</span>
+        </div>
+
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]" id="hero-title">
+          GDC Storage Check
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-xl">
+          Check Google Drive storage usage, free space, and plan tier status across all your Google accounts in parallel — right from your terminal, signing in once per account.
+        </p>
+
+        <p class="mt-3 text-sm text-muted">
+          Open source under the{' '}
+          <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+            MIT License
+          </a>{' '}
+          · Node.js &ge; 20 · Zero-Config Shared OAuth Broker.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+          <a
+            href="#install"
+            class="inline-flex h-11 items-center rounded-full bg-accent px-6 font-semibold text-accent-fg transition-opacity hover:opacity-90"
+          >
+            Install &amp; Quick Start
+          </a>
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card px-5 font-semibold text-fg transition-colors hover:border-accent/60 hover:text-accent"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            <span>View on GitHub</span>
+          </a>
+          <a
+            href={siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-11 items-center rounded-full px-4 font-medium text-accent transition-colors hover:bg-card"
+          >
+            Live Broker &amp; Docs ↗
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-muted">
+          Official Google Drive API v3 · Non-sensitive <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">drive.file</code> scope · Local-only tokens (<code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">0600</code>)
+        </p>
+      </div>
+
+      <div class="mt-9 rounded-2xl border border-line bg-card/70 p-4 text-left shadow-xs sm:p-6">
+        <figure class="gdc-term" aria-label="Terminal screenshot showing gdc checking four Google Drive accounts in parallel">
+          <div class="gdc-term-bar" aria-hidden="true">
+            <span class="gdc-lights"><i></i><i></i><i></i></span>
+            <span class="gdc-term-title">zsh — gdc check</span>
+          </div>
+          <pre class="gdc-term-body" tabindex="0" set:html={heroTermHtml} />
+        </figure>
+        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]">
+          <span>
+            Parallel quota check via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">Promise.allSettled</code> with automatic tier inference &amp; downgrade alerts.
+          </span>
+          <span>
+            Command named <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc</code> to avoid zsh <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gds</code> alias conflict.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Commands -->
+    <section class="border-t border-line py-14" id="commands" aria-labelledby="commands-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="commands-title">See every command in action</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Explore terminal snapshots from daily workflows: inspecting per-service breakdown, sorting by free capacity, exporting JSON/CSV for scripts, and managing account tokens.
+        </p>
+      </div>
+
+      <div class="mt-7 rounded-2xl border border-line bg-card/70 p-4 sm:p-6">
+        <div class="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Terminal command screenshots">
+          <button
+            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
+            type="button"
+            role="tab"
+            id="tab-details"
+            aria-selected="true"
+            aria-controls="panel-details"
+          >
+            gdc check --details
+          </button>
+          <button
+            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
+            type="button"
+            role="tab"
+            id="tab-sort"
+            aria-selected="false"
+            aria-controls="panel-sort"
+            tabindex="-1"
+          >
+            gdc check --sort free
+          </button>
+          <button
+            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
+            type="button"
+            role="tab"
+            id="tab-export"
+            aria-selected="false"
+            aria-controls="panel-export"
+            tabindex="-1"
+          >
+            --json &amp; --csv
+          </button>
+          <button
+            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
+            type="button"
+            role="tab"
+            id="tab-manage"
+            aria-selected="false"
+            aria-controls="panel-manage"
+            tabindex="-1"
+          >
+            add · tag · list · remove
+          </button>
+        </div>
+
+        <div class="gdc-tab-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
+          <figure class="gdc-term" aria-label="Terminal screenshot of gdc check --details">
+            <div class="gdc-term-bar" aria-hidden="true">
+              <span class="gdc-lights"><i></i><i></i><i></i></span>
+              <span class="gdc-term-title">zsh — gdc check --details</span>
+            </div>
+            <pre class="gdc-term-body gdc-term-wide" tabindex="0" set:html={detailsTermHtml} />
+          </figure>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+            <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--details</code> (<code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-d</code>) splits total usage into <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and recoverable <strong class="text-fg">Trash</strong> space.
+          </p>
+        </div>
+
+        <div class="gdc-tab-panel" id="panel-sort" role="tabpanel" aria-labelledby="tab-sort" hidden>
+          <figure class="gdc-term" aria-label="Terminal screenshot of sorting, filtering, and SI units">
+            <div class="gdc-term-bar" aria-hidden="true">
+              <span class="gdc-lights"><i></i><i></i><i></i></span>
+              <span class="gdc-term-title">zsh — gdc check --sort free --si</span>
+            </div>
+            <pre class="gdc-term-body" tabindex="0" set:html={sortTermHtml} />
+          </figure>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+            Sort by <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">free</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">used</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">percent</code>, or <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">alias</code>. Filter one account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-a/--account</code> or switch to decimal SI units (1000) via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--si</code>.
+          </p>
+        </div>
+
+        <div class="gdc-tab-panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+          <figure class="gdc-term" aria-label="Terminal screenshot of JSON and CSV export outputs">
+            <div class="gdc-term-bar" aria-hidden="true">
+              <span class="gdc-lights"><i></i><i></i><i></i></span>
+              <span class="gdc-term-title">zsh — gdc check --json | --csv</span>
+            </div>
+            <pre class="gdc-term-body" tabindex="0" set:html={exportTermHtml} />
+          </figure>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+            Pipe <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--json</code> into <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">jq</code> or cron alerts, or export <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--csv</code> directly into spreadsheets and monitoring dashboards.
+          </p>
+        </div>
+
+        <div class="gdc-tab-panel" id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
+          <figure class="gdc-term" aria-label="Terminal screenshot of add, tag, list, and remove commands">
+            <div class="gdc-term-bar" aria-hidden="true">
+              <span class="gdc-lights"><i></i><i></i><i></i></span>
+              <span class="gdc-term-title">zsh — gdc add · tag · list · remove</span>
+            </div>
+            <pre class="gdc-term-body" tabindex="0" set:html={manageTermHtml} />
+          </figure>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+            Authenticate once per account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc add</code>, manage metadata offline via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc tag</code> &amp; <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc list</code>, and revoke tokens cleanly with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc remove</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-7 max-w-3xl overflow-x-auto rounded-2xl border border-line bg-card shadow-xs">
+        <table class="w-full border-collapse text-left text-sm" aria-label="CLI command reference">
+          <thead>
+            <tr class="border-b border-line bg-bg/60 text-xs font-semibold uppercase tracking-wider text-muted">
+              <th class="px-4 py-3">Command</th>
+              <th class="px-4 py-3">Key Flags</th>
+              <th class="px-4 py-3">What It Does</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc</code> / <code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc check</code></td>
+              <td class="px-4 py-3 align-top text-xs leading-relaxed">
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-a</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-d</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--sort</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--si</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--json</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--csv</code>
+              </td>
+              <td class="px-4 py-3 align-top text-muted">Checks all saved accounts in parallel, renders colored usage bars, warnings, and totals.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc add [alias]</code></td>
+              <td class="px-4 py-3 align-top text-xs leading-relaxed">
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--purpose</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--plan</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>
+              </td>
+              <td class="px-4 py-3 align-top text-muted">Runs 1-time browser OAuth (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) and saves the refresh token locally.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc tag &lt;alias&gt;</code></td>
+              <td class="px-4 py-3 align-top text-xs leading-relaxed">
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--plan</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--purpose</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--clear-plan</code>
+              </td>
+              <td class="px-4 py-3 align-top text-muted">Updates plan label, purpose note, or renewal date, or restores automatic tier inference.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc list</code></td>
+              <td class="px-4 py-3 align-top text-muted">—</td>
+              <td class="px-4 py-3 align-top text-muted">Lists saved aliases, emails, purposes, plan tags, and expiration dates completely offline.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code></td>
+              <td class="px-4 py-3 align-top text-xs leading-relaxed">
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--no-revoke</code>
+              </td>
+              <td class="px-4 py-3 align-top text-muted">Deletes an account from local storage and revokes its refresh token at Google by default.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc init</code></td>
+              <td class="px-4 py-3 align-top text-xs leading-relaxed">
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-b/--broker</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-f/--file</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-id</code>{' '}
+                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-secret</code>
+              </td>
+              <td class="px-4 py-3 align-top text-muted">Optional: point to a self-hosted Cloudflare Worker broker or load BYO Google Cloud credentials.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm">
+        Environment variables: <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_CONFIG_DIR</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">~/.config/gdc</code>), <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_BROKER_URL</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">https://gdc.3tsmart.com</code>), and <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">NO_COLOR</code>.
+      </p>
+    </section>
+
+    <!-- 3. Features -->
+    <section class="border-t border-line py-14" id="features" aria-labelledby="features-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="features-title">Built for people managing multiple Google accounts</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Every capability is focused on speed, clear quota visibility, and strict adherence to Google OAuth policies.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-7 grid max-w-3xl gap-x-8 sm:grid-cols-2">
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5L4.5 11h5.5l-1.5 6.5 7-8.5H10l1.5-6.5z"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Parallel Multi-Account Checks</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Queries every configured Google account concurrently with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Promise.allSettled</code>. One revoked or offline account never blocks the rest of your report.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="10" r="3.5"/><path d="M11 10h7M15.5 10v2.5M18 10v2"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Zero-Config OAuth (Sign In Once)</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Connects out of the box to the shared stateless broker at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code> using OAuth 2.0 Loopback (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">127.0.0.1</code>) + PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>). No Google Cloud Project needed.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5l4.5-4.5 3.5 3.5L17 7.5"/><path d="M13 7.5h4v4"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Plan Inference &amp; Downgrade Alerts</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Automatically recognizes tiers from <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">15 GB</code> to <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">30 TB</code> and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Unlimited</code>, pairs with custom <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> tags, and flags <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬇ was ...</code> or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬆ was ...</code> if live capacity changes.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8.5h14M8.5 8.5V16"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Per-Service Breakdown &amp; Thresholds</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Color-coded progress bars alert you at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">80%</code> (warning) and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">95%</code> (critical). Pass <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--details</code> to inspect <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and <strong class="text-fg">Trash</strong> usage separately.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M6 10h8M8 14h4"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Sorting, Filtering &amp; SI Units</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Sort accounts by <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">free</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">used</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">percent</code>, or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">alias</code>, target one account via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">-a/--account</code>, toggle decimal <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">1000</code> units with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--si</code>, or disable ANSI colors with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">NO_COLOR</code>.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6L3.5 10 7 14M13 6l3.5 4-3.5 4M11 4.5l-2 11"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Script-Ready JSON &amp; CSV Export</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Emit structured <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--json</code> payloads (with raw bytes, percentages, and plan change flags) or RFC-compliant <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--csv</code> rows for cron jobs, shell scripts, and spreadsheets.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h6.5l5.5 5.5-6 6L4.5 10.5V4.5z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Account Tagging &amp; Offline List</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Annotate each account with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--purpose</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code>, and renewal date <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--expires</code>. Review saved metadata offline with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc list</code>, or unlink cleanly via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove</code>.
+          </p>
+        </div>
+
+        <div class="border-t border-line py-5">
+          <div class="flex items-center gap-2.5">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="5" rx="1.5"/><rect x="3.5" y="11" width="13" height="5" rx="1.5"/><circle cx="6.5" cy="6.5" r="0.8"/><circle cx="6.5" cy="13.5" r="0.8"/></svg>
+            <h3 class="text-base font-semibold tracking-tight">Portable Config, Self-Host &amp; BYO</h3>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Copy a single <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">~/.config/gdc/store.json</code> file when moving machines without re-authenticating, or switch to a self-hosted Worker (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>) or BYO OAuth client (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--file</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Security -->
+    <section class="border-t border-line py-14" id="security" aria-labelledby="security-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="security-title">Minimal Permission &amp; Zero-Storage Architecture</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Designed to be verifiable and compliant with the Google API Services User Data Policy. No web scraping, no browser cookie extraction, and no server-side token storage.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-7 grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="OAuth 2.0 PKCE authentication flow">
+        <div class="rounded-2xl border border-line bg-card p-4">
+          <span class="block font-mono text-[11.5px] font-semibold text-accent">01 · CLI</span>
+          <h3 class="mt-2 text-sm font-semibold">Loopback + PKCE</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc add</code> starts a temporary <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">127.0.0.1</code> listener and generates an <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">S256</code> code verifier.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-line bg-card p-4">
+          <span class="block font-mono text-[11.5px] font-semibold text-accent">02 · GOOGLE</span>
+          <h3 class="mt-2 text-sm font-semibold">Official Consent</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+            You sign in on Google and approve only the non-sensitive <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.file</code> scope.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-line bg-card p-4">
+          <span class="block font-mono text-[11.5px] font-semibold text-accent">03 · BROKER</span>
+          <h3 class="mt-2 text-sm font-semibold">Stateless Relay</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc.3tsmart.com</code> exchanges or refreshes tokens in memory with zero database or token logs.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-line bg-card p-4">
+          <span class="block font-mono text-[11.5px] font-semibold text-accent">04 · LOCAL</span>
+          <h3 class="mt-2 text-sm font-semibold">Quota Read-Only</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+            Tokens stay in <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">~/.config/gdc/store.json</code> (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">0600</code>) to call <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.about.get</code> directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-7 grid max-w-3xl gap-x-7 sm:grid-cols-3">
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">Least-privilege scope</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Requests only <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">https://www.googleapis.com/auth/drive.file</code> solely to call <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">GET /drive/v3/about?fields=user,storageQuota</code>. Cannot list, read, download, or alter existing personal Drive files.
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">Zero-retention broker</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Hosted on Cloudflare Workers at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Relays PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) exchanges to <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> without storing codes, tokens, or emails.
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">Owner-only local file</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Credentials live strictly on your machine with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0700</code> directory and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0600</code> file permissions. Run <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code> anytime to revoke access at Google.
+          </p>
+        </div>
+      </div>
+
+      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted">
+        Read the{' '}
+        <a href={`${siteUrl}/privacy`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Privacy Policy</a>,
+        inspect the{' '}
+        <a href={`${siteUrl}/faq`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">bilingual Security FAQ (EN / VI)</a>,
+        or check{' '}
+        <a href={`${siteUrl}/health`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Broker Health</a>.
+      </p>
+    </section>
+
+    <!-- 5. Install & Quick Start -->
+    <section class="border-t border-line py-14" id="install" aria-labelledby="install-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="install-title">Get started in 30 seconds</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          Requires <strong class="text-fg">Node.js &ge; 20</strong>. Clone the repository, link the <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">gdc</code> binary, and connect your first Google account.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-7 grid max-w-3xl gap-4">
+        <div class="overflow-hidden rounded-2xl border border-line bg-card">
+          <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
+            <span>1 · Build &amp; link from source</span>
+            <span class="inline-flex items-center gap-2">
+              <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
+              <button
+                class="copy-btn inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-xs font-medium text-fg transition-colors hover:border-accent/60"
+                type="button"
+                data-copy="copy-install"
+                aria-label="Copy installation commands"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                  <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </span>
+          </div>
+          <pre id="copy-install" class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"><code>git clone https://github.com/thanhdotien278/Google-Drive-Storage-checking.git
+cd Google-Drive-Storage-checking
+npm install &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-line bg-card">
+          <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
+            <span>2 · Add accounts &amp; check storage</span>
+            <span class="inline-flex items-center gap-2">
+              <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
+              <button
+                class="copy-btn inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-xs font-medium text-fg transition-colors hover:border-accent/60"
+                type="button"
+                data-copy="copy-usage"
+                aria-label="Copy usage commands"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                  <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </span>
+          </div>
+          <pre id="copy-usage" class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"><code>gdc add personal --purpose "Personal" --plan "AI Pro"
+gdc check --details</code></pre>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-7 grid max-w-3xl gap-x-8 sm:grid-cols-2">
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Audit the source code</a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">100% TypeScript CLI and Cloudflare Worker broker, MIT-licensed with Vitest coverage.</p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Report a bug or idea</a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">Open a GitHub issue for new plan tiers, table options, or OAuth edge cases.</p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={`${repoUrl}/blob/main/broker/README.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Self-host the OAuth broker</a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Deploy your own Cloudflare Worker in minutes and point CLI via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={`${siteUrl}/faq#vi`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Hướng dẫn &amp; FAQ Tiếng Việt</a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Xem giải đáp bảo mật song ngữ và tài liệu đầy đủ tại{' '}
+            <a href={`${repoUrl}/blob/main/README.vi.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">README.vi.md</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <style is:global>
+    [data-gdc-page] .gdc-term {
+      margin: 0;
+      background: #141417;
+      color: #e8e8ed;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+    }
+
+    [data-gdc-page] .gdc-term-bar {
+      height: 36px;
+      background: #222227;
+      color: #a1a1aa;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    [data-gdc-page] .gdc-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: none;
+    }
+
+    [data-gdc-page] .gdc-lights i {
+      display: block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    [data-gdc-page] .gdc-lights i:nth-child(1) { background: #ff5f57; }
+    [data-gdc-page] .gdc-lights i:nth-child(2) { background: #febc2e; }
+    [data-gdc-page] .gdc-lights i:nth-child(3) { background: #28c840; }
+
+    [data-gdc-page] .gdc-term-title {
+      flex: 1;
+      text-align: center;
+      margin-right: 48px;
+      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #a1a1aa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-gdc-page] .gdc-term-body {
+      margin: 0;
+      padding: 18px 20px 20px;
+      overflow-x: auto;
+      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: #e8e8ed;
+      tab-size: 2;
+    }
+
+    [data-gdc-page] .gdc-term-body.gdc-term-wide {
+      font-size: 11.5px;
+    }
+
+    [data-gdc-page] .gdc-term-body:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: -2px;
+    }
+
+    [data-gdc-page] .t-prompt { color: #94a3b8; user-select: none; }
+    [data-gdc-page] .t-cmd,
+    [data-gdc-page] .t-head,
+    [data-gdc-page] .t-tot { color: #ffffff; font-weight: 600; }
+    [data-gdc-page] .t-sep { color: #52525b; }
+    [data-gdc-page] .t-ok { color: #4ade80; }
+    [data-gdc-page] .t-warn { color: #fbbf24; }
+    [data-gdc-page] .t-crit { color: #f87171; }
+    [data-gdc-page] .t-cyan { color: #38bdf8; }
+
+    [data-gdc-page] .gdc-tab[aria-selected='true'] {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    [data-gdc-page] .gdc-tab-panel[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      [data-gdc-page] .gdc-term-body,
+      [data-gdc-page] .gdc-term-body.gdc-term-wide {
+        padding: 14px;
+        font-size: 11.5px;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('[data-gdc-page]');
+      if (!root) return;
+
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab, focusTab) {
+        var targetId = tab.getAttribute('aria-controls');
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+          item.setAttribute('aria-selected', selected ? 'true' : 'false');
+          item.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== targetId;
+        });
+        if (focusTab) tab.focus();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (event) {
+          var nextIndex = null;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
+      });
+
+      var copyButtons = Array.prototype.slice.call(root.querySelectorAll('.copy-btn[data-copy]'));
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var source = document.getElementById(btn.getAttribute('data-copy') || '');
+          if (!source) return;
+          var text = source.textContent || '';
+          var header = btn.parentElement;
+          var status = header ? header.querySelector('.copy-status') : null;
+          var label = btn.querySelector('span');
+
+          function markCopied() {
+            if (status) status.textContent = 'Copied';
+            if (label) label.textContent = 'Copied';
+            setTimeout(function () {
+              if (status) status.textContent = '';
+              if (label) label.textContent = 'Copy';
+            }, 1800);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied, function () {});
+          }
+        });
+      });
+    })();
+  </script>
+</Base>
