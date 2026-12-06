@@ -16,6 +16,7 @@ const showcaseTabs = [
     src: '/screenshots/englishmaterials-home.webp',
     alt: 'EnglishMaterials Course Hub in Light Mode showing 6 core English programmes and public vs. login-required badges',
     caption: 'Kho khóa học hợp nhất 6 chương trình (CK1, CH, Life Pre-Int, IELTS, Writing, Speaking) với phân quyền công khai và theo lớp.',
+    captionEn: 'Unified course hub combining 6 programmes (CK1, CH, Life Pre-Int, IELTS, Writing, Speaking) with public vs. class-gated access.',
   },
   {
     id: 'course-dark',
@@ -24,6 +25,7 @@ const showcaseTabs = [
     src: '/screenshots/englishmaterials-course-hub-dark.webp',
     alt: 'EnglishMaterials Course Hub in Dark Mode with high-contrast academic purple-gold palette',
     caption: 'Chế độ Tối học thuật giữ nguyên độ tương phản cao trên toàn bộ thanh điều hướng, bộ lọc và thẻ chương trình.',
+    captionEn: 'Academic Dark Mode preserves high contrast across navigation bars, filters, and programme cards.',
   },
   {
     id: 'writing-guides',
@@ -32,6 +34,7 @@ const showcaseTabs = [
     src: '/screenshots/englishmaterials-writing-guides.webp',
     alt: 'EnglishMaterials Writing Guides featuring interactive ClauseHighlighter color-coded rhetorical roles',
     caption: 'Cẩm nang viết VSTEP và học thuật tích hợp ClauseHighlighter tô màu Topic Sentence, Supporting Idea, Example và Complex Clause.',
+    captionEn: 'VSTEP and academic writing guides featuring interactive ClauseHighlighter highlighting Topic Sentence, Supporting Idea, Example, and Complex Clause.',
   },
   {
     id: 'annotated-essay',
@@ -40,6 +43,7 @@ const showcaseTabs = [
     src: '/screenshots/englishmaterials-annotated-essay.webp',
     alt: 'EnglishMaterials Student Results displaying AnnotatedEssayViewer inline error tags and Model Rewrite',
     caption: 'Học viên xem chi tiết lỗi đánh dấu trực tiếp (VOC, COH, REG...), nhận xét tổng quan và bài viết mẫu (Model Rewrite).',
+    captionEn: 'Students review inline error tags (VOC, COH, REG...), overall feedback, and the released Model Rewrite.',
   },
   {
     id: 'teacher-grading',
@@ -48,66 +52,236 @@ const showcaseTabs = [
     src: '/screenshots/englishmaterials-teacher-grading.webp',
     alt: 'EnglishMaterials Teacher Split-View Grading Workspace with InlineAnnotator and Rubric scoring sliders',
     caption: 'Giảng viên chấm bài chia đôi màn hình: bôi đen gán mã lỗi inline bên trái, chấm điểm Rubric hoặc gọi AI Pre-grade bên phải.',
+    captionEn: 'Split-view teacher grading workspace: highlight text on the left to attach inline error codes, score Rubric sliders or run AI Pre-grade on the right.',
   },
 ];
 
 const programmes = [
-  { code: 'CK1', level: 'B1', access: 'Theo lớp · 1/11 mở', title: 'CK1 · English B1 (Postgraduate)', desc: 'Chương trình Objective PET định hướng VSTEP: sổ tay công khai cùng chuỗi bài học Unit và đề thi thử theo lớp.' },
-  { code: 'CH', level: 'B2', access: 'Theo lớp · 1/7 mở', title: 'CH / CK2 · English B2 (Master\'s)', desc: 'Lộ trình Objective First bậc Cao học: sổ tay mở công khai, bài học từng Unit, bài ôn tập và đề thi thử.' },
-  { code: 'LIFE-PRE', level: 'A2–B1', access: 'Theo lớp · 5 tài nguyên', title: 'Life Pre-Intermediate (Undergraduate)', desc: 'Khung bài học tương tác, bài luyện từ vựng và kiểm tra định kỳ dành cho các lớp Đại học.' },
-  { code: 'IELTS', level: 'B2–C2', access: 'Mở công khai · 1/2 mở', title: 'IELTS & Advanced Resource Library', desc: 'Kho tài liệu IELTS 4 kỹ năng mở cho khách truy cập cùng các bài học học thuật Keynote C1.' },
-  { code: 'WRITING', level: 'B1–C1', access: 'Mở công khai · 5/10 mở', title: 'Writing Studio & Academic Guides', desc: 'Cẩm nang viết học thuật & VSTEP mở công khai kết hợp 5 mô-đun luyện viết bấm giờ theo lớp.' },
-  { code: 'SPEAKING', level: 'A2–B2', access: 'Theo lớp · 2 bộ ngân hàng', title: 'Speaking Bank & Oral Tests', desc: 'Ngân hàng luyện nói Sau đại học (Parts 1–3) và bộ đề thi vấn đáp 4 học phần cho lớp ghi danh.' },
+  {
+    code: 'CK1',
+    level: 'B1',
+    access: 'Theo lớp · 1/11 mở',
+    accessEn: 'Class-gated · 1/11 open',
+    title: 'CK1 · English B1 (Postgraduate)',
+    desc: 'Chương trình Objective PET định hướng VSTEP: sổ tay công khai cùng chuỗi bài học Unit và đề thi thử theo lớp.',
+    descEn: 'VSTEP-oriented Objective PET track: public study handbook paired with class-gated Unit lessons and mock exams.',
+  },
+  {
+    code: 'CH',
+    level: 'B2',
+    access: 'Theo lớp · 1/7 mở',
+    accessEn: 'Class-gated · 1/7 open',
+    title: 'CH / CK2 · English B2 (Master\'s)',
+    desc: 'Lộ trình Objective First bậc Cao học: sổ tay mở công khai, bài học từng Unit, bài ôn tập và đề thi thử.',
+    descEn: 'Graduate Objective First track: open study handbook, Unit-by-Unit lessons, review packs, and practice tests.',
+  },
+  {
+    code: 'LIFE-PRE',
+    level: 'A2–B1',
+    access: 'Theo lớp · 5 tài nguyên',
+    accessEn: 'Class-gated · 5 resources',
+    title: 'Life Pre-Intermediate (Undergraduate)',
+    desc: 'Khung bài học tương tác, bài luyện từ vựng và kiểm tra định kỳ dành cho các lớp Đại học.',
+    descEn: 'Interactive lesson units, vocabulary drills, and periodic assessments tailored for undergraduate classes.',
+  },
+  {
+    code: 'IELTS',
+    level: 'B2–C2',
+    access: 'Mở công khai · 1/2 mở',
+    accessEn: 'Public · 1/2 open',
+    title: 'IELTS & Advanced Resource Library',
+    desc: 'Kho tài liệu IELTS 4 kỹ năng mở cho khách truy cập cùng các bài học học thuật Keynote C1.',
+    descEn: 'Open 4-skill IELTS resource library for guests alongside Keynote C1 academic modules.',
+  },
+  {
+    code: 'WRITING',
+    level: 'B1–C1',
+    access: 'Mở công khai · 5/10 mở',
+    accessEn: 'Public · 5/10 open',
+    title: 'Writing Studio & Academic Guides',
+    desc: 'Cẩm nang viết học thuật & VSTEP mở công khai kết hợp 5 mô-đun luyện viết bấm giờ theo lớp.',
+    descEn: 'Open academic & VSTEP writing guides combined with 5 class-gated timed writing studio modes.',
+  },
+  {
+    code: 'SPEAKING',
+    level: 'A2–B2',
+    access: 'Theo lớp · 2 bộ ngân hàng',
+    accessEn: 'Class-gated · 2 banks',
+    title: 'Speaking Bank & Oral Tests',
+    desc: 'Ngân hàng luyện nói Sau đại học (Parts 1–3) và bộ đề thi vấn đáp 4 học phần cho lớp ghi danh.',
+    descEn: 'Postgraduate speaking practice bank (Parts 1–3) and 4-module oral test prompts for enrolled cohorts.',
+  },
 ];
 
 const studentFeatures = [
-  { title: '5 chế độ phòng luyện viết bấm giờ:', desc: 'Sentence Upgrade, Academic Paragraph (khung 8 ô), VSTEP Task 1 (20 phút), Academic Essay (85 phút) và Speaking-to-Paragraph với lưu nháp tự động, tự nộp khi hết giờ và đo telemetry strict_mode.' },
-  { title: 'Cẩm nang viết & ClauseHighlighter:', desc: 'Hướng dẫn từng bước kèm bộ tô màu vai trò mệnh đề tương tác, giải thích chức năng tu từ ngay trên bài mẫu.' },
-  { title: 'AnnotatedEssayViewer & Model Rewrite:', desc: 'Duyệt từng cụm từ lỗi được đánh dấu bằng chuột hoặc bàn phím (GR, VOC, COH, SP, TR, PUNC, REG, ORG); bài viết mẫu chỉ mở khi is_released = true.' },
-  { title: 'Vòng lặp Revision (Attempt 2+) & Xuất PDF:', desc: 'Nộp lại bản sửa khi bài tập cho phép, đối chiếu chênh lệch +delta theo từng tiêu chí Rubric và xuất PDF sạch qua @media print.' },
+  {
+    title: '5 chế độ phòng luyện viết bấm giờ:',
+    titleEn: '5 timed writing studio modes:',
+    desc: 'Sentence Upgrade, Academic Paragraph (khung 8 ô), VSTEP Task 1 (20 phút), Academic Essay (85 phút) và Speaking-to-Paragraph với lưu nháp tự động, tự nộp khi hết giờ và đo telemetry strict_mode.',
+    descEn: 'Sentence Upgrade, Academic Paragraph (8-slot frame), VSTEP Task 1 (20 min), Academic Essay (85 min), and Speaking-to-Paragraph with autosave, auto-submit on timeout, and strict_mode telemetry.',
+  },
+  {
+    title: 'Cẩm nang viết & ClauseHighlighter:',
+    titleEn: 'Writing Guides & ClauseHighlighter:',
+    desc: 'Hướng dẫn từng bước kèm bộ tô màu vai trò mệnh đề tương tác, giải thích chức năng tu từ ngay trên bài mẫu.',
+    descEn: 'Step-by-step guides paired with an interactive clause-role highlighter explaining rhetorical functions directly on model essays.',
+  },
+  {
+    title: 'AnnotatedEssayViewer & Model Rewrite:',
+    titleEn: 'AnnotatedEssayViewer & Model Rewrite:',
+    desc: 'Duyệt từng cụm từ lỗi được đánh dấu bằng chuột hoặc bàn phím (GR, VOC, COH, SP, TR, PUNC, REG, ORG); bài viết mẫu chỉ mở khi is_released = true.',
+    descEn: 'Navigate highlighted error spans via mouse or keyboard (GR, VOC, COH, SP, TR, PUNC, REG, ORG); model rewrites unlock only when is_released = true.',
+  },
+  {
+    title: 'Vòng lặp Revision (Attempt 2+) & Xuất PDF:',
+    titleEn: 'Revision Loop (Attempt 2+) & PDF Export:',
+    desc: 'Nộp lại bản sửa khi bài tập cho phép, đối chiếu chênh lệch +delta theo từng tiêu chí Rubric và xuất PDF sạch qua @media print.',
+    descEn: 'Resubmit revised drafts when allowed, compare +delta gains per Rubric criterion, and export clean PDFs via @media print.',
+  },
 ];
 
 const teacherFeatures = [
-  { title: 'Lớp học, Join Code & Hạn mức AI:', desc: 'Tạo lớp theo khóa học, phân công nhiều giảng viên, xoay mã Join Code bất kỳ lúc nào và cấu hình hạn mức lượt chấm AI mỗi ngày cho từng lớp.' },
-  { title: 'Nhập danh sách CSV theo giao dịch:', desc: 'Xem trước và kiểm tra hợp lệ từng dòng CSV, tự tạo hoặc liên kết tài khoản học viên kèm bảng thông tin đăng nhập UTF-8 BOM tải về được.' },
-  { title: 'Hàng đợi chấm & Split-View InlineAnnotator:', desc: 'Lọc bài nộp theo lớp, bài tập, trạng thái hoặc cờ telemetry; bôi đen gán mã lỗi, dùng điểm gợi ý từ AI làm nháp và phát hành điểm hàng loạt.' },
-  { title: 'Báo cáo lớp & Xuất CSV:', desc: 'Thống kê tỷ lệ hoàn thành, phổ điểm Rubric, trung bình từng tiêu chí, Top lỗi sai hay gặp, bảng xếp hạng Attempt 1 và xuất bảng điểm CSV.' },
+  {
+    title: 'Lớp học, Join Code & Hạn mức AI:',
+    titleEn: 'Classes, Join Codes & AI Quotas:',
+    desc: 'Tạo lớp theo khóa học, phân công nhiều giảng viên, xoay mã Join Code bất kỳ lúc nào và cấu hình hạn mức lượt chấm AI mỗi ngày cho từng lớp.',
+    descEn: 'Create classes per course, assign multiple teachers, rotate Join Codes anytime, and set daily per-class AI pre-grading limits.',
+  },
+  {
+    title: 'Nhập danh sách CSV theo giao dịch:',
+    titleEn: 'Transactional CSV Roster Import:',
+    desc: 'Xem trước và kiểm tra hợp lệ từng dòng CSV, tự tạo hoặc liên kết tài khoản học viên kèm bảng thông tin đăng nhập UTF-8 BOM tải về được.',
+    descEn: 'Preview and validate every CSV row, auto-create or link student accounts, and download UTF-8 BOM credential sheets.',
+  },
+  {
+    title: 'Hàng đợi chấm & Split-View InlineAnnotator:',
+    titleEn: 'Grading Queue & Split-View InlineAnnotator:',
+    desc: 'Lọc bài nộp theo lớp, bài tập, trạng thái hoặc cờ telemetry; bôi đen gán mã lỗi, dùng điểm gợi ý từ AI làm nháp và phát hành điểm hàng loạt.',
+    descEn: 'Filter submissions by class, assignment, status, or telemetry flags; highlight inline error codes, use AI drafts as starting points, and bulk-release grades.',
+  },
+  {
+    title: 'Báo cáo lớp & Xuất CSV:',
+    titleEn: 'Class Reports & CSV Export:',
+    desc: 'Thống kê tỷ lệ hoàn thành, phổ điểm Rubric, trung bình từng tiêu chí, Top lỗi sai hay gặp, bảng xếp hạng Attempt 1 và xuất bảng điểm CSV.',
+    descEn: 'Track completion rates, Rubric score distributions, criterion averages, top recurring errors, Attempt 1 leaderboards, and CSV gradebooks.',
+  },
 ];
 
 const capabilities = [
-  { title: 'Phân quyền RBAC 4 vai trò', desc: 'Guest, Student, Teacher và Admin được kiểm tra quyền tại server layout và API route kèm Cache-Control: no-store.' },
-  { title: 'Song ngữ VI / EN & Sáng / Tối', desc: 'Chuyển ngôn ngữ giao diện tức thì không mất bản nháp đang viết, trong khi học liệu tiếng Anh luôn giữ nguyên bản.' },
-  { title: 'Better Auth & Đổi mật khẩu bắt buộc', desc: 'Đăng nhập bằng Email, Tên đăng nhập (mã học viên) hoặc Google OAuth, ép buộc đổi mật khẩu tạm từ danh sách CSV.' },
-  { title: 'Ghi danh tối đa 1 lớp / khóa', desc: 'Học viên tự nhập Join Code + mã HV tại Hồ sơ cá nhân; hệ thống ràng buộc mỗi khóa chỉ tham gia tối đa 1 lớp hoạt động.' },
-  { title: '4 bộ Rubric 10 điểm chuẩn hóa', desc: 'Seed sẵn Rubric cho Sentence Upgrade, Academic Paragraph, VSTEP Task 1 và Academic Essay kèm 8 mã lỗi chuẩn.' },
-  { title: 'Telemetry chống gian lận', desc: 'Ghi nhận chuyển tab (tabSwitches), sự kiện dán (pasteEvents) kèm tùy chọn block_paste và gắn cờ bài nộp cần xem kỹ.' },
-  { title: 'Cầu nối tài nguyên cũ', desc: 'Quản lý 37 học liệu qua 6 chương trình, tự mở khóa tài liệu dùng chung xuyên khóa và lọc nhanh theo loại bài hoặc từ khóa.' },
-  { title: 'In & Xuất PDF chuẩn học thuật', desc: 'Trang chi tiết kết quả hỗ trợ @media print gọn sạch bảng điểm Rubric, nhận xét inline và bài viết mẫu để lưu trữ.' },
-  { title: 'CI/CD & Multi-Arch Docker', desc: 'GitHub Actions kiểm thử TypeScript, Vitest, Next.js standalone build và tự động publish ảnh Docker đa kiến trúc lên GHCR.' },
+  {
+    title: 'Phân quyền RBAC 4 vai trò',
+    titleEn: '4-Role RBAC',
+    desc: 'Guest, Student, Teacher và Admin được kiểm tra quyền tại server layout và API route kèm Cache-Control: no-store.',
+    descEn: 'Guest, Student, Teacher, and Admin roles enforced at server layouts and API routes with Cache-Control: no-store.',
+  },
+  {
+    title: 'Song ngữ VI / EN & Sáng / Tối',
+    titleEn: 'Bilingual VI / EN & Light / Dark',
+    desc: 'Chuyển ngôn ngữ giao diện tức thì không mất bản nháp đang viết, trong khi học liệu tiếng Anh luôn giữ nguyên bản.',
+    descEn: 'Switch UI language instantaneously without losing active essay drafts, while English study materials stay authentic.',
+  },
+  {
+    title: 'Better Auth & Đổi mật khẩu bắt buộc',
+    titleEn: 'Better Auth & Forced Password Change',
+    desc: 'Đăng nhập bằng Email, Tên đăng nhập (mã học viên) hoặc Google OAuth, ép buộc đổi mật khẩu tạm từ danh sách CSV.',
+    descEn: 'Sign in with Email, Username (student ID), or Google OAuth, enforcing temporary password rotation for CSV-imported rosters.',
+  },
+  {
+    title: 'Ghi danh tối đa 1 lớp / khóa',
+    titleEn: 'One Active Class per Course',
+    desc: 'Học viên tự nhập Join Code + mã HV tại Hồ sơ cá nhân; hệ thống ràng buộc mỗi khóa chỉ tham gia tối đa 1 lớp hoạt động.',
+    descEn: 'Students enroll via Join Code and student ID in their profile; constrained to at most one active class per course.',
+  },
+  {
+    title: '4 bộ Rubric 10 điểm chuẩn hóa',
+    titleEn: '4 Standardized 10-Point Rubrics',
+    desc: 'Seed sẵn Rubric cho Sentence Upgrade, Academic Paragraph, VSTEP Task 1 và Academic Essay kèm 8 mã lỗi chuẩn.',
+    descEn: 'Pre-seeded 10-point Rubrics for Sentence Upgrade, Academic Paragraph, VSTEP Task 1, and Academic Essay with 8 error codes.',
+  },
+  {
+    title: 'Telemetry chống gian lận',
+    titleEn: 'Anti-Cheating Telemetry',
+    desc: 'Ghi nhận chuyển tab (tabSwitches), sự kiện dán (pasteEvents) kèm tùy chọn block_paste và gắn cờ bài nộp cần xem kỹ.',
+    descEn: 'Logs tab switches and paste events with optional block_paste enforcement and flags suspicious submissions for review.',
+  },
+  {
+    title: 'Cầu nối tài nguyên cũ',
+    titleEn: 'Legacy Resource Bridge',
+    desc: 'Quản lý 37 học liệu qua 6 chương trình, tự mở khóa tài liệu dùng chung xuyên khóa và lọc nhanh theo loại bài hoặc từ khóa.',
+    descEn: 'Manages 37 resources across 6 programmes, unlocks shared cross-course materials, and filters quickly by type or keyword.',
+  },
+  {
+    title: 'In & Xuất PDF chuẩn học thuật',
+    titleEn: 'Academic Print & PDF Export',
+    desc: 'Trang chi tiết kết quả hỗ trợ @media print gọn sạch bảng điểm Rubric, nhận xét inline và bài viết mẫu để lưu trữ.',
+    descEn: 'Result pages use clean @media print stylesheets to export Rubric breakdowns, inline annotations, and model rewrites to PDF.',
+  },
+  {
+    title: 'CI/CD & Multi-Arch Docker',
+    titleEn: 'CI/CD & Multi-Arch Docker',
+    desc: 'GitHub Actions kiểm thử TypeScript, Vitest, Next.js standalone build và tự động publish ảnh Docker đa kiến trúc lên GHCR.',
+    descEn: 'GitHub Actions runs TypeScript checks, Vitest, Next.js standalone builds, and publishes multi-arch Docker images to GHCR.',
+  },
 ];
 
 const architecture = [
-  { title: 'Next.js 16 App Router & Better Auth', desc: 'React 19 Server và Client Components thiết kế bằng Tailwind CSS 4, bảo vệ bằng cookie phiên xác thực origin.' },
-  { title: 'PostgreSQL 16 & Drizzle ORM', desc: 'Migration SQL có kiểm soát phiên bản cho courses, classes, class_enrollments, rubrics, assignments, submissions và grades.' },
-  { title: 'Docker Standalone & AI Adapter', desc: 'Ảnh container nhẹ kèm endpoint /api/health và lớp AI trừu tượng hỗ trợ Gemini, OpenAI và Anthropic.' },
+  {
+    title: 'Next.js 16 App Router & Better Auth',
+    desc: 'React 19 Server và Client Components thiết kế bằng Tailwind CSS 4, bảo vệ bằng cookie phiên xác thực origin.',
+    descEn: 'React 19 Server and Client Components styled with Tailwind CSS 4, secured with origin-validated session cookies.',
+  },
+  {
+    title: 'PostgreSQL 16 & Drizzle ORM',
+    desc: 'Migration SQL có kiểm soát phiên bản cho courses, classes, class_enrollments, rubrics, assignments, submissions và grades.',
+    descEn: 'Versioned SQL migrations covering courses, classes, class_enrollments, rubrics, assignments, submissions, and grades.',
+  },
+  {
+    title: 'Docker Standalone & AI Adapter',
+    desc: 'Ảnh container nhẹ kèm endpoint /api/health và lớp AI trừu tượng hỗ trợ Gemini, OpenAI và Anthropic.',
+    descEn: 'Lightweight standalone container image with /api/health probe and a unified AI adapter for Gemini, OpenAI, and Anthropic.',
+  },
 ];
 
 const contributeItems = [
-  { title: 'Báo lỗi & Good First Issues', desc: 'Mở Issue trên GitHub hoặc chọn các đầu việc gắn nhãn good first issue.', href: `${githubUrl}/issues` },
-  { title: 'Hướng dẫn đóng góp', desc: 'Xem CONTRIBUTING.md để dựng PostgreSQL cục bộ và chạy Vitest.', href: `${githubUrl}/blob/main/CONTRIBUTING.md` },
-  { title: 'Lộ trình Phase 3+', desc: 'Theo dõi ROADMAP.md cho mô-đun bài học tương tác và đề thi thử 4 kỹ năng.', href: `${githubUrl}/blob/main/ROADMAP.md` },
-  { title: 'Thảo luận cộng đồng', desc: 'Trao đổi kinh nghiệm triển khai và cải tiến Rubric trên Discussions.', href: `${githubUrl}/discussions` },
+  {
+    title: 'Báo lỗi & Good First Issues',
+    titleEn: 'Bug Reports & Good First Issues',
+    desc: 'Mở Issue trên GitHub hoặc chọn các đầu việc gắn nhãn good first issue.',
+    descEn: 'Open a GitHub Issue or pick up starter tasks labeled good first issue.',
+    href: `${githubUrl}/issues`,
+  },
+  {
+    title: 'Hướng dẫn đóng góp',
+    titleEn: 'Contributing Guide',
+    desc: 'Xem CONTRIBUTING.md để dựng PostgreSQL cục bộ và chạy Vitest.',
+    descEn: 'Read CONTRIBUTING.md to spin up local PostgreSQL and run Vitest suites.',
+    href: `${githubUrl}/blob/main/CONTRIBUTING.md`,
+  },
+  {
+    title: 'Lộ trình Phase 3+',
+    titleEn: 'Phase 3+ Roadmap',
+    desc: 'Theo dõi ROADMAP.md cho mô-đun bài học tương tác và đề thi thử 4 kỹ năng.',
+    descEn: 'Follow ROADMAP.md for interactive lesson modules and 4-skill mock exam workflows.',
+    href: `${githubUrl}/blob/main/ROADMAP.md`,
+  },
+  {
+    title: 'Thảo luận cộng đồng',
+    titleEn: 'Community Discussions',
+    desc: 'Trao đổi kinh nghiệm triển khai và cải tiến Rubric trên Discussions.',
+    descEn: 'Share deployment lessons and Rubric improvements in GitHub Discussions.',
+    href: `${githubUrl}/discussions`,
+  },
 ];
 
 const quickstartTabs = [
   {
     id: 'docker',
     label: 'Docker Compose (GHCR)',
-    code: `# Khởi chạy PostgreSQL 16 + ảnh EnglishMaterials dựng sẵn trên GHCR
+    code: `# Start PostgreSQL 16 + pre-built EnglishMaterials image from GHCR
 BETTER_AUTH_SECRET="replace-with-32-char-random-secret" \\
   docker compose -f docker-compose.prod.yml up -d
 
-# Kiểm tra trạng thái sẵn sàng (HTTP 200)
+# Check readiness (HTTP 200)
 curl -fsS http://localhost:3500/api/health`,
   },
   {
@@ -123,10 +297,10 @@ npm run dev`,
   {
     id: 'importer',
     label: 'Legacy Importer',
-    code: `# Kiểm tra trước khi ghi vào PostgreSQL
+    code: `# Dry-run validation before writing to PostgreSQL
 npm run legacy:import -- --dir ./path/to/legacy-html --dry-run
 
-# Chạy import chính thức (idempotent)
+# Run official idempotent import
 npm run legacy:import -- --dir ./path/to/legacy-html`,
   },
 ];
@@ -134,7 +308,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
 
 <Base
   title="EnglishMaterials"
-  description="Nền tảng học tiếng Anh, luyện viết 5 chế độ bấm giờ, chấm Rubric với đánh dấu lỗi inline, AI Pre-Grading và quản lý lớp học — mã nguồn mở MIT, tự host."
+  titleVi="EnglishMaterials"
+  description="Self-hosted English learning platform with a 5-mode timed writing studio, inline Rubric grading, AI pre-grading, and class management — MIT open source."
 >
   <article class="mx-auto max-w-5xl px-4 py-10 sm:py-14">
     <a
@@ -142,7 +317,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
       class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
     >
       <span aria-hidden="true">←</span>
-      <span>Tất cả project</span>
+      <span data-lang-en>All projects</span>
+      <span data-lang-vi>Tất cả project</span>
     </a>
 
     <!-- 1. Centered Editorial Hero + Interactive Product Screenshot Window -->
@@ -157,7 +333,10 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
 
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="rounded-full border border-line bg-card px-2.5 py-0.5 font-medium text-fg">v0.4.0</span>
-          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">Mã nguồn mở · MIT License</span>
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">
+            <span data-lang-en>Open Source · MIT License</span>
+            <span data-lang-vi>Mã nguồn mở · MIT License</span>
+          </span>
         </div>
 
         <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]">
@@ -165,11 +344,17 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
         </h1>
 
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-xl">
-          Nền tảng học tiếng Anh, phòng luyện viết 5 chế độ bấm giờ, chấm điểm Rubric đánh dấu lỗi inline và quản lý lớp học — tự host trên máy chủ của bạn.
+          <span data-lang-en>
+            Self-hosted English learning platform with a 5-mode timed writing studio, inline Rubric grading, AI pre-grading, and class management — running on your own server.
+          </span>
+          <span data-lang-vi>
+            Nền tảng học tiếng Anh, phòng luyện viết 5 chế độ bấm giờ, chấm điểm Rubric đánh dấu lỗi inline và quản lý lớp học — tự host trên máy chủ của bạn.
+          </span>
         </p>
 
         <p class="mt-3 text-xs text-muted">
-          Mã nguồn mở theo giấy phép{' '}
+          <span data-lang-en>Open source under the </span>
+          <span data-lang-vi>Mã nguồn mở theo giấy phép </span>
           <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
             MIT License
           </a>.
@@ -180,14 +365,15 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-bg transition-opacity hover:opacity-90"
+            class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-accent-fg transition-opacity hover:opacity-90"
           >
             <svg viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
             </svg>
-            <span>Mã nguồn trên GitHub</span>
+            <span data-lang-en>View on GitHub</span>
+            <span data-lang-vi>Mã nguồn trên GitHub</span>
             {githubStats && (
-              <span class="border-l border-bg/30 pl-2 text-xs opacity-90">{githubStats.stars} ★</span>
+              <span class="border-l border-accent-fg/30 pl-2 text-xs opacity-90">{githubStats.stars} ★</span>
             )}
           </a>
           <a
@@ -196,24 +382,28 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             rel="noopener noreferrer"
             class="inline-flex h-10 items-center rounded-full border border-line bg-card px-5 transition-colors hover:border-accent"
           >
-            Tải về / Releases
+            <span data-lang-en>Releases</span>
+            <span data-lang-vi>Tải về / Releases</span>
           </a>
           <a
             href="#quickstart"
             class="inline-flex h-10 items-center rounded-full px-4 text-accent transition-colors hover:bg-card"
           >
-            Triển khai Docker →
+            <span data-lang-en>Docker Quickstart →</span>
+            <span data-lang-vi>Triển khai Docker →</span>
           </a>
         </div>
 
         <p class="mt-4 text-xs text-muted">
-          Next.js 16 · React 19 · TypeScript 5.9 · PostgreSQL 16 · Drizzle ORM · Better Auth · Song ngữ VI / EN
+          Next.js 16 · React 19 · TypeScript 5.9 · PostgreSQL 16 · Drizzle ORM · Better Auth ·{' '}
+          <span data-lang-en>Bilingual VI / EN</span>
+          <span data-lang-vi>Song ngữ VI / EN</span>
         </p>
       </div>
 
       <!-- Interactive Multi-Screen Showcase -->
       <div class="mt-9 space-y-3 text-left" data-em-showcase>
-        <div role="tablist" aria-label="Xem trước giao diện tiếng Anh của EnglishMaterials" class="flex flex-wrap items-center justify-center gap-1.5">
+        <div role="tablist" aria-label="EnglishMaterials English interface previews" class="flex flex-wrap items-center justify-center gap-1.5">
           {showcaseTabs.map((tab, index) => (
             <button
               type="button"
@@ -223,11 +413,12 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
               data-src={tab.src}
               data-alt={tab.alt}
               data-route={tab.route}
-              data-caption={tab.caption}
+              data-caption-en={tab.captionEn}
+              data-caption-vi={tab.caption}
               class:list={[
                 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                 index === 0
-                  ? 'bg-accent text-bg'
+                  ? 'bg-accent text-accent-fg'
                   : 'border border-line bg-card text-muted hover:text-fg',
               ]}
             >
@@ -255,8 +446,9 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             height="1000"
             class="block h-auto w-full"
           />
-          <figcaption data-showcase-caption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-            {showcaseTabs[0].caption}
+          <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
+            <span data-lang-en data-showcase-caption-en>{showcaseTabs[0].captionEn}</span>
+            <span data-lang-vi data-showcase-caption-vi>{showcaseTabs[0].caption}</span>
           </figcaption>
         </figure>
       </div>
@@ -265,9 +457,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 2. 6 Programmes & Course Hub -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Course Hub · 6 Chương trình &amp; 37 Tài nguyên</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Hợp nhất toàn bộ học liệu mở và theo lớp</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Course Hub · 6 Programmes &amp; 37 Resources</span>
+          <span data-lang-vi>Course Hub · 6 Chương trình &amp; 37 Tài nguyên</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Unify all open and class-gated learning materials</span>
+          <span data-lang-vi>Hợp nhất toàn bộ học liệu mở và theo lớp</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Replaces scattered static pages and shared class passwords with a searchable resource hub filtered by keyword, resource type, and proficiency level — unlocking cross-course materials for enrolled students.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Thay thế các trang tĩnh rời rạc và mật khẩu lớp dùng chung bằng một kho học liệu tìm kiếm được theo từ khóa, loại tài nguyên và trình độ — mở khóa tài nguyên dùng chung xuyên khóa cho học viên đã ghi danh.
         </p>
       </div>
@@ -278,10 +479,16 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="shrink-0 whitespace-nowrap rounded bg-line px-2 py-0.5 font-mono font-medium text-fg">{item.code} · {item.level}</span>
-                <span class="text-muted">{item.access}</span>
+                <span class="text-muted">
+                  <span data-lang-en>{item.accessEn}</span>
+                  <span data-lang-vi>{item.access}</span>
+                </span>
               </div>
               <h3 class="mt-3 text-base font-bold">{item.title}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{item.desc}</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                <span data-lang-en>{item.descEn}</span>
+                <span data-lang-vi>{item.desc}</span>
+              </p>
             </div>
           </div>
         ))}
@@ -291,9 +498,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 3. Student Writing, Inline Annotations & Revision Loop -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Học viên · Luyện viết &amp; Phản hồi Rubric</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Luyện viết bấm giờ, soi từng lỗi inline và sửa bài qua nhiều lần nộp</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Students · Writing Studio &amp; Rubric Feedback</span>
+          <span data-lang-vi>Học viên · Luyện viết &amp; Phản hồi Rubric</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Timed writing practice, inline error annotations, and multi-attempt revisions</span>
+          <span data-lang-vi>Luyện viết bấm giờ, soi từng lỗi inline và sửa bài qua nhiều lần nộp</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Students master essay structure through Writing Guides, practice inside timed writing modes, and track measurable progress across revision attempts.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Học viên nắm vững cấu trúc bài viết từ Writing Guides, thực hành trong phòng viết bấm giờ và theo dõi mức tiến bộ rõ ràng giữa các lần nộp.
         </p>
       </div>
@@ -306,7 +522,12 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
             <p class="text-xs leading-relaxed text-muted sm:text-sm">
-              <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+              <span data-lang-en>
+                <strong class="font-semibold text-fg">{item.titleEn}</strong> {item.descEn}
+              </span>
+              <span data-lang-vi>
+                <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+              </span>
             </p>
           </li>
         ))}
@@ -326,7 +547,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             class="block h-auto w-full"
           />
           <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-            Attempt 1 → Attempt 2+ (+delta từng tiêu chí) và xuất PDF
+            <span data-lang-en>Attempt 1 → Attempt 2+ (+delta per criterion) &amp; PDF export</span>
+            <span data-lang-vi>Attempt 1 → Attempt 2+ (+delta từng tiêu chí) và xuất PDF</span>
           </figcaption>
         </figure>
 
@@ -343,7 +565,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             class="block h-auto w-full"
           />
           <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-            AnnotatedEssayViewer (8 mã lỗi chuẩn) &amp; Model Rewrite
+            <span data-lang-en>AnnotatedEssayViewer (8 standard error codes) &amp; Model Rewrite</span>
+            <span data-lang-vi>AnnotatedEssayViewer (8 mã lỗi chuẩn) &amp; Model Rewrite</span>
           </figcaption>
         </figure>
       </div>
@@ -361,7 +584,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
           class="block h-auto w-full"
         />
         <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-          Writing Guides Center tích hợp ClauseHighlighter phân tích mệnh đề
+          <span data-lang-en>Writing Guides Center with interactive ClauseHighlighter</span>
+          <span data-lang-vi>Writing Guides Center tích hợp ClauseHighlighter phân tích mệnh đề</span>
         </figcaption>
       </figure>
     </section>
@@ -369,9 +593,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 4. Teacher Grading, Classes & Cohort Reports -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Giảng viên &amp; Quản trị · Vận hành lớp học</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Điều phối lớp học, chấm bài chia đôi màn hình và phân tích lỗi sai</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Teachers &amp; Admins · Class Operations</span>
+          <span data-lang-vi>Giảng viên &amp; Quản trị · Vận hành lớp học</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Cohort management, split-view grading, and error analytics</span>
+          <span data-lang-vi>Điều phối lớp học, chấm bài chia đôi màn hình và phân tích lỗi sai</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Eliminate repetitive grading chores with rotatable Join Codes, one-shot CSV roster imports, AI pre-grading drafts, and cohort performance reports.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Giảm tải thao tác lặp lại cho giảng viên bằng Join Code xoay mã, nhập danh sách CSV một lần, AI Pre-Grading hỗ trợ nháp điểm và báo cáo chất lượng theo lớp.
         </p>
       </div>
@@ -384,7 +617,12 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
             <p class="text-xs leading-relaxed text-muted sm:text-sm">
-              <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+              <span data-lang-en>
+                <strong class="font-semibold text-fg">{item.titleEn}</strong> {item.descEn}
+              </span>
+              <span data-lang-vi>
+                <strong class="font-semibold text-fg">{item.title}</strong> {item.desc}
+              </span>
             </p>
           </li>
         ))}
@@ -404,7 +642,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             class="block h-auto w-full"
           />
           <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-            Split-View Grading Workspace: InlineAnnotator kết hợp Rubric Scoring &amp; AI Pre-grade
+            <span data-lang-en>Split-View Grading Workspace: InlineAnnotator paired with Rubric Scoring &amp; AI Pre-grade</span>
+            <span data-lang-vi>Split-View Grading Workspace: InlineAnnotator kết hợp Rubric Scoring &amp; AI Pre-grade</span>
           </figcaption>
         </figure>
 
@@ -422,7 +661,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
               class="block h-auto w-full"
             />
             <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-              Quản lý lớp học, Join Code xoay mã &amp; Hạn mức AI/ngày
+              <span data-lang-en>Class management, rotatable Join Codes &amp; daily AI quotas</span>
+              <span data-lang-vi>Quản lý lớp học, Join Code xoay mã &amp; Hạn mức AI/ngày</span>
             </figcaption>
           </figure>
 
@@ -439,7 +679,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
               class="block h-auto w-full"
             />
             <figcaption class="border-t border-line px-4 py-2.5 text-xs text-muted">
-              Báo cáo lớp học: tỷ lệ nộp, phổ điểm Rubric &amp; lỗi phổ biến
+              <span data-lang-en>Class reports: completion rate, Rubric distribution &amp; common errors</span>
+              <span data-lang-vi>Báo cáo lớp học: tỷ lệ nộp, phổ điểm Rubric &amp; lỗi phổ biến</span>
             </figcaption>
           </figure>
         </div>
@@ -449,16 +690,25 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 5. Self-Host & CLI Quick Start -->
     <section id="quickstart" class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Tự lưu trữ &amp; Tích hợp</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Chạy trên máy chủ của bạn trong vài phút</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Self-Hosting &amp; Integration</span>
+          <span data-lang-vi>Tự lưu trữ &amp; Tích hợp</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Running on your own server in minutes</span>
+          <span data-lang-vi>Chạy trên máy chủ của bạn trong vài phút</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Deploy with a single Docker Compose command using multi-arch GHCR images or run locally on PostgreSQL 16. All courses and Rubrics seed idempotently on startup.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Triển khai bằng một lệnh Docker Compose với ảnh GHCR đa kiến trúc hoặc phát triển cục bộ trên PostgreSQL 16. Toàn bộ khóa học và Rubric được seed tự động theo chế độ idempotent.
         </p>
       </div>
 
       <div class="mt-6 overflow-hidden rounded-xl border border-line bg-card" data-em-quickstart>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
-          <div role="tablist" aria-label="Lệnh triển khai EnglishMaterials" class="flex flex-wrap gap-1">
+          <div role="tablist" aria-label="EnglishMaterials deployment commands" class="flex flex-wrap gap-1">
             {quickstartTabs.map((tab, index) => (
               <button
                 type="button"
@@ -469,7 +719,7 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
                 class:list={[
                   'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                   index === 0
-                    ? 'bg-accent text-bg'
+                    ? 'bg-accent text-accent-fg'
                     : 'text-muted hover:text-fg',
                 ]}
               >
@@ -484,7 +734,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             aria-live="polite"
             class="cursor-pointer rounded-md border border-line bg-bg px-2.5 py-1 text-xs font-medium text-fg transition-colors hover:border-accent"
           >
-            Sao chép
+            <span data-lang-en data-qs-copy-en>Copy</span>
+            <span data-lang-vi data-qs-copy-vi>Sao chép</span>
           </button>
         </div>
 
@@ -496,14 +747,23 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
 
       <div class="mt-5 grid gap-4 md:grid-cols-2">
         <div class="rounded-xl border border-line bg-card p-5">
-          <h3 class="text-sm font-bold">AI Pre-Grading phía máy chủ (Gemini · OpenAI · Anthropic)</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+          <h3 class="text-sm font-bold">
+            <span data-lang-en>Server-Side AI Pre-Grading (Gemini · OpenAI · Anthropic)</span>
+            <span data-lang-vi>AI Pre-Grading phía máy chủ (Gemini · OpenAI · Anthropic)</span>
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm" data-lang-en>
+            Provider-agnostic AI adapter returns structured Rubric scores and UTF-16 inline_annotations spans, gated by daily per-class quotas and teacher release flags.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm" data-lang-vi>
             Adapter AI độc lập nhà cung cấp trả về điểm Rubric có cấu trúc và vị trí inline_annotations chuẩn UTF-16, kiểm soát bằng quota theo lớp mỗi ngày và cờ duyệt bởi giảng viên.
           </p>
         </div>
         <div class="rounded-xl border border-line bg-card p-5">
           <h3 class="text-sm font-bold">Legacy HTML Results Importer (CLI)</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm" data-lang-en>
+            Migrates legacy static HTML grading reports into PostgreSQL using a deterministic parser with a --dry-run preview mode before writing.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm" data-lang-vi>
             Chuyển đổi các báo cáo chấm điểm HTML tĩnh trước đây vào lược đồ PostgreSQL mới bằng bộ phân tích tất định kèm cờ --dry-run kiểm tra trước khi ghi.
           </p>
         </div>
@@ -513,9 +773,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 6. Everything Inside v0.4.0 -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Toàn bộ năng lực trong v0.4.0</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Những gì đã sẵn sàng khi bạn cài đặt</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Everything Inside v0.4.0</span>
+          <span data-lang-vi>Toàn bộ năng lực trong v0.4.0</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Ready out of the box when you deploy</span>
+          <span data-lang-vi>Những gì đã sẵn sàng khi bạn cài đặt</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Every module validates payloads with Zod, queries safely via Drizzle ORM, and is backed by automated Vitest coverage.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Mọi phân hệ đều xác thực schema bằng Zod, truy vấn an toàn qua Drizzle ORM và được phủ bởi bộ test Vitest tự động.
         </p>
       </div>
@@ -523,8 +792,14 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
       <div class="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.map((cap) => (
           <div>
-            <h3 class="text-sm font-bold text-fg">{cap.title}</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{cap.desc}</p>
+            <h3 class="text-sm font-bold text-fg">
+              <span data-lang-en>{cap.titleEn}</span>
+              <span data-lang-vi>{cap.title}</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+              <span data-lang-en>{cap.descEn}</span>
+              <span data-lang-vi>{cap.desc}</span>
+            </p>
           </div>
         ))}
       </div>
@@ -533,9 +808,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 7. Architecture -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Kiến trúc hệ thống</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Cách nền tảng được xây dựng</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>System Architecture</span>
+          <span data-lang-vi>Kiến trúc hệ thống</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>How the platform is built</span>
+          <span data-lang-vi>Cách nền tảng được xây dựng</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Lean architecture with zero lock-in: all learning materials, student submissions, grading histories, and Rubrics live inside your own PostgreSQL instance.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Kiến trúc gọn nhẹ, không khóa dữ liệu: toàn bộ học liệu, bài làm, lịch sử chấm điểm và Rubric nằm hoàn toàn trong PostgreSQL của bạn.
         </p>
       </div>
@@ -544,7 +828,10 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
         {architecture.map((item) => (
           <div class="rounded-xl border border-line bg-card p-5">
             <h3 class="text-sm font-bold text-fg">{item.title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{item.desc}</p>
+            <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+              <span data-lang-en>{item.descEn}</span>
+              <span data-lang-vi>{item.desc}</span>
+            </p>
           </div>
         ))}
       </div>
@@ -553,9 +840,18 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
     <!-- 8. Contribute + Closing CTA -->
     <section class="border-t border-line py-12">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-accent">Cộng đồng Mã nguồn mở</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Cùng đóng góp phát triển EnglishMaterials</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent">
+          <span data-lang-en>Open-Source Community</span>
+          <span data-lang-vi>Cộng đồng Mã nguồn mở</span>
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Contribute to EnglishMaterials</span>
+          <span data-lang-vi>Cùng đóng góp phát triển EnglishMaterials</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Released under the MIT License on GitHub. Bug reports, pull requests, Rubric refinements, and Phase 3+ roadmap contributions are welcome.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Mã nguồn phát hành theo giấy phép MIT trên GitHub. Hoan nghênh báo lỗi, pull request, cải tiến Rubric và đóng góp lộ trình Phase 3+.
         </p>
       </div>
@@ -568,8 +864,14 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             rel="noopener noreferrer"
             class="group rounded-xl border border-line bg-card p-4 transition-colors hover:border-accent"
           >
-            <h3 class="text-sm font-bold text-fg group-hover:text-accent">{item.title} →</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-muted">{item.desc}</p>
+            <h3 class="text-sm font-bold text-fg group-hover:text-accent">
+              <span data-lang-en>{item.titleEn} →</span>
+              <span data-lang-vi>{item.title} →</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">
+              <span data-lang-en>{item.descEn}</span>
+              <span data-lang-vi>{item.desc}</span>
+            </p>
           </a>
         ))}
       </div>
@@ -577,8 +879,14 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
 
     <section class="border-t border-line pt-12 pb-2 text-center">
       <div class="mx-auto max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Tự triển khai hoặc xem mã nguồn ngay</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+          <span data-lang-en>Self-host or inspect the source code today</span>
+          <span data-lang-vi>Tự triển khai hoặc xem mã nguồn ngay</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
+          Try v0.4.0 with Docker Compose or explore architecture documentation and releases on GitHub.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
           Dùng thử bản v0.4.0 qua Docker Compose hoặc xem chi tiết tài liệu kiến trúc và các bản phát hành trên GitHub.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
@@ -586,9 +894,10 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-10 items-center rounded-full bg-accent px-5 text-bg transition-opacity hover:opacity-90"
+            class="inline-flex h-10 items-center rounded-full bg-accent px-5 text-accent-fg transition-opacity hover:opacity-90"
           >
-            Xem trên GitHub
+            <span data-lang-en>View on GitHub</span>
+            <span data-lang-vi>Xem trên GitHub</span>
           </a>
           <a
             href={releasesUrl}
@@ -596,13 +905,15 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             rel="noopener noreferrer"
             class="inline-flex h-10 items-center rounded-full border border-line bg-card px-5 transition-colors hover:border-accent"
           >
-            Bản phát hành v0.4.0
+            <span data-lang-en>Release v0.4.0</span>
+            <span data-lang-vi>Bản phát hành v0.4.0</span>
           </a>
           <a
             href="/#projects"
             class="inline-flex h-10 items-center rounded-full px-4 text-muted transition-colors hover:text-fg"
           >
-            ← Tất cả project
+            <span data-lang-en>← All projects</span>
+            <span data-lang-vi>← Tất cả project</span>
           </a>
         </div>
       </div>
@@ -615,7 +926,8 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
       const tabs = showcase.querySelectorAll('[data-showcase-tab]');
       const img = showcase.querySelector('[data-showcase-img]');
       const routeEl = showcase.querySelector('[data-showcase-route]');
-      const captionEl = showcase.querySelector('[data-showcase-caption]');
+      const captionEnEl = showcase.querySelector('[data-showcase-caption-en]');
+      const captionViEl = showcase.querySelector('[data-showcase-caption-vi]');
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -624,14 +936,15 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             btn.className = 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors border border-line bg-card text-muted hover:text-fg';
           });
           tab.setAttribute('aria-selected', 'true');
-          tab.className = 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors bg-accent text-bg';
+          tab.className = 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors bg-accent text-accent-fg';
 
           if (img instanceof HTMLImageElement) {
             img.src = tab.getAttribute('data-src') || '';
             img.alt = tab.getAttribute('data-alt') || '';
           }
           if (routeEl) routeEl.textContent = tab.getAttribute('data-route') || '';
-          if (captionEl) captionEl.textContent = tab.getAttribute('data-caption') || '';
+          if (captionEnEl) captionEnEl.textContent = tab.getAttribute('data-caption-en') || '';
+          if (captionViEl) captionViEl.textContent = tab.getAttribute('data-caption-vi') || '';
         });
       });
     }
@@ -641,6 +954,13 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
       const qsTabs = quickstart.querySelectorAll('[data-qs-tab]');
       const qsCode = quickstart.querySelector('[data-qs-code]');
       const copyBtn = quickstart.querySelector('[data-qs-copy]');
+      const copyEn = quickstart.querySelector('[data-qs-copy-en]');
+      const copyVi = quickstart.querySelector('[data-qs-copy-vi]');
+
+      const resetCopyLabel = () => {
+        if (copyEn) copyEn.textContent = 'Copy';
+        if (copyVi) copyVi.textContent = 'Sao chép';
+      };
 
       qsTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -649,9 +969,9 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
             btn.className = 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors text-muted hover:text-fg';
           });
           tab.setAttribute('aria-selected', 'true');
-          tab.className = 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors bg-accent text-bg';
+          tab.className = 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors bg-accent text-accent-fg';
           if (qsCode) qsCode.textContent = tab.getAttribute('data-code') || '';
-          if (copyBtn) copyBtn.textContent = 'Sao chép';
+          resetCopyLabel();
         });
       });
 
@@ -660,12 +980,11 @@ npm run legacy:import -- --dir ./path/to/legacy-html`,
           const text = qsCode?.textContent || '';
           try {
             await navigator.clipboard?.writeText(text);
-            copyBtn.textContent = 'Đã sao chép';
-            setTimeout(() => {
-              copyBtn.textContent = 'Sao chép';
-            }, 1800);
+            if (copyEn) copyEn.textContent = 'Copied';
+            if (copyVi) copyVi.textContent = 'Đã sao chép';
+            setTimeout(resetCopyLabel, 1800);
           } catch {
-            copyBtn.textContent = 'Sao chép';
+            resetCopyLabel();
           }
         });
       }

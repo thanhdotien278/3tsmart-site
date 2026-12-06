@@ -8,6 +8,9 @@ const repo = entry?.data.repo ?? 'thanhdotien278/DocManS';
 const tagline =
   entry?.data.tagline ??
   'Nền tảng quản lý nghiên cứu khoa học mã nguồn mở, tự host cho học viện, trường đại học và viện nghiên cứu.';
+const taglineEn =
+  entry?.data.taglineEn ??
+  'Open-source, self-hosted scientific research management platform for academies, universities, and research institutes.';
 const repoUrl = `https://github.com/${repo}`;
 const releasesUrl = `${repoUrl}/releases`;
 const repoMeta = await getRepoMeta(repo);
@@ -21,6 +24,8 @@ const showcaseTabs = [
     alt: 'DocManS English dashboard showing KPI cards, 7-dimension filters, weekly project health trend, and Excel export buttons',
     caption:
       'Tổng quan KPI (đề tài, chậm tiến độ, kinh phí cấp và giải ngân, đề xuất, sản phẩm nghiệm thu), bộ lọc 7 chiều, biểu đồ xu hướng sức khỏe tiến độ hàng tuần và xuất Excel.',
+    captionEn:
+      'KPI overview (projects, overdue items, allocated vs. disbursed funding, proposals, deliverables), 7-dimension filters, weekly progress health trend chart, and Excel export.',
   },
   {
     id: 'proposals',
@@ -30,6 +35,8 @@ const showcaseTabs = [
     alt: 'DocManS English proposals list filtered by keyword, status, review tasks, and responsible officer',
     caption:
       'Quản lý danh sách đề xuất theo đợt tiếp nhận, lọc từ khóa, trạng thái và chuyên viên phụ trách; theo dõi khối lượng phân công và kinh phí đề xuất.',
+    captionEn:
+      'Manage proposal lists by intake call, filter by keyword, status, and responsible officer; track reviewer workloads and requested budgets.',
   },
   {
     id: 'detail',
@@ -39,6 +46,8 @@ const showcaseTabs = [
     alt: 'DocManS English proposal dossier showing locked submitted versions, status timeline, and link to approved project',
     caption:
       'Hồ sơ chi tiết đề xuất với các phiên bản nộp đã khóa, lịch sử thay đổi trạng thái minh bạch và liên kết mở thẳng đề tài được phê duyệt.',
+    captionEn:
+      'Detailed proposal dossier with locked submitted versions, transparent status timeline, and direct link to the approved research project.',
   },
   {
     id: 'reports',
@@ -48,6 +57,8 @@ const showcaseTabs = [
     alt: 'DocManS English funding status report showing totals, breakdown by host unit, and allocation by proposal status',
     caption:
       '4 nhóm báo cáo tổng hợp (Kinh phí, Tiến độ thực hiện, Công tác KH&CN, Hội nghị khoa học), phân tích theo đơn vị chủ trì, xuất Excel và in PDF.',
+    captionEn:
+      '4 consolidated report groups (Funding, Execution Progress, S&T Activities, Scientific Conferences), breakdown by host unit, Excel export, and PDF print.',
   },
 ];
 
@@ -55,79 +66,139 @@ const coreFeatures = [
   {
     id: 'proposals',
     title: 'Vòng đời đề xuất',
+    titleEn: 'Proposal Lifecycle',
     subtitle: 'Proposal Lifecycle',
+    subtitleEn: 'Intake & Readiness',
     summary:
       'Quản lý trọn vẹn từ lúc mở đợt tiếp nhận cho đến khi hồ sơ đủ điều kiện đưa ra hội đồng.',
+    summaryEn:
+      'Manage the full path from opening an intake call to delivering a council-ready dossier.',
     bullets: [
       'Mở đợt tiếp nhận theo năm học, cấp quản lý và khung thời gian nộp.',
       'Soạn bản nháp trực tuyến kèm kiểm tra điều kiện hợp lệ (readiness checks).',
       'Yêu cầu bổ sung và nộp lại nhiều vòng có lưu vết lý do chỉnh sửa.',
       'Khóa phiên bản tệp đính kèm và theo dõi dòng thời gian xử lý.',
     ],
+    bulletsEn: [
+      'Open intake calls by academic year, management level, and submission window.',
+      'Draft proposals online with automated eligibility and readiness checks.',
+      'Support multi-round revision requests and resubmissions with full edit reason trails.',
+      'Lock submitted attachment versions and track every state transition on a timeline.',
+    ],
   },
   {
     id: 'reviews',
     title: 'Thẩm định, hội đồng & phê duyệt',
+    titleEn: 'Reviews, Councils & Approvals',
     subtitle: 'Reviews, Councils & Approvals',
+    subtitleEn: 'Peer Review & 4-Tier Sign-Off',
     summary:
       'Chuẩn hóa quy trình đánh giá độc lập và trình ký nhiều cấp trên một luồng thống nhất.',
+    summaryEn:
+      'Standardize independent peer evaluation and multi-level sign-off in one unified workflow.',
     bullets: [
       'Kiểm tra tính đầy đủ hồ sơ trước khi chuyển bước phản biện.',
       'Mời và phân công chuyên gia phản biện nội bộ lẫn bên ngoài (external reviewers).',
       'Thành lập và vận hành hội đồng đánh giá đề xuất theo từng đợt.',
       'Chuỗi trình duyệt 4 cấp: Chuyên viên → Trưởng ban → Trưởng phòng → Ban Giám đốc kèm quyết định đề tài & kinh phí.',
     ],
+    bulletsEn: [
+      'Verify dossier completeness before routing proposals to peer review.',
+      'Invite and assign both internal and external independent reviewers.',
+      'Establish and run proposal evaluation councils for each intake cycle.',
+      '4-tier approval chain: RM Specialist → RM Division Lead → RM Dept. Head → Board of Directors, with project and funding decisions.',
+    ],
   },
   {
     id: 'projects',
     title: 'Quản lý thực hiện đề tài',
+    titleEn: 'Project Execution & IRB',
     subtitle: 'Project Tracking & IRB',
+    subtitleEn: 'Tracking, Ethics & Funding',
     summary:
       'Giám sát tiến độ, đạo đức nghiên cứu, giải ngân và nghiệm thu thanh lý sau khi đề tài được duyệt.',
+    summaryEn:
+      'Monitor progress, research ethics, fund disbursement, acceptance, and closure after approval.',
     bullets: [
       'Theo dõi mốc tiến độ (milestones), báo cáo định kỳ, biểu đồ Gantt và cảnh báo quá hạn.',
       'Xử lý yêu cầu điều chỉnh nội dung, nhân sự và gia hạn thời gian thực hiện.',
       'Quản lý hồ sơ đạo đức nghiên cứu (IRB / Ethics), hồ sơ & hội đồng nghiệm thu.',
       'Theo dõi kinh phí (cấp phát, giải ngân, quyết toán có kiểm tra ràng buộc), thanh lý và đóng đề tài.',
     ],
+    bulletsEn: [
+      'Track milestones, periodic progress reports, Gantt timelines, and overdue alerts.',
+      'Process scope, personnel change requests, and timeline extensions.',
+      'Manage IRB / research ethics dossiers, deliverables, and acceptance councils.',
+      'Track funding (allocation, disbursement, and settlement with invariant checks), liquidation, and project closure.',
+    ],
   },
   {
     id: 'student',
     title: 'Nghiên cứu khoa học sinh viên',
+    titleEn: 'Student Research',
     subtitle: 'Student Research',
+    subtitleEn: 'Annual Student Cycles',
     summary:
       'Phân hệ tách biệt cho hoạt động NCKH sinh viên theo từng năm học, giảm tải thao tác thủ công.',
+    summaryEn:
+      'Dedicated module for annual student research cycles, eliminating manual coordination overhead.',
     bullets: [
       'Cán bộ quản lý khoa học mở và điều phối đợt NCKH sinh viên thường niên.',
       'Sinh viên tự đăng ký tài khoản 2 bước và lập nhóm nghiên cứu dưới một nhóm trưởng.',
       'Nộp hồ sơ và tài liệu chuyên môn trực tuyến theo đúng hạn chót từng giai đoạn.',
       'Tổng hợp điểm đánh giá và xét khen thưởng cuối đợt.',
     ],
+    bulletsEn: [
+      'Research officers open and coordinate annual student research cycles.',
+      'Students self-register in 2 steps and form research teams under a team leader.',
+      'Submit proposals and research deliverables online against stage deadlines.',
+      'Aggregate evaluation scores and manage end-of-cycle awards.',
+    ],
   },
   {
     id: 'conferences',
     title: 'Hội nghị khoa học & Lý lịch khoa học',
+    titleEn: 'Conferences & Scientific CV',
     subtitle: 'Conferences & Scientific CV',
+    subtitleEn: 'Academic Events & Profiles',
     summary:
       'Kết nối quản lý sự kiện học thuật với hồ sơ năng lực của từng giảng viên, nghiên cứu viên.',
+    summaryEn:
+      'Connect academic conference operations with each researcher’s verified publication profile.',
     bullets: [
       'Quản lý vòng đời hội nghị: gửi lời mời, nhận bài có phiên bản, xếp chương trình, kỷ yếu và thống kê.',
       'Trang My Conferences giúp nhà nghiên cứu theo dõi lời mời và bài tham gia.',
       'Lý lịch khoa học đầy đủ quá trình đào tạo, công tác, kinh nghiệm và công trình công bố.',
       'Hỗ trợ lịch sử chỉnh sửa và xuất mẫu in lý lịch khoa học song ngữ Việt / Anh.',
     ],
+    bulletsEn: [
+      'Manage the full conference lifecycle: invitations, versioned paper submissions, schedules, proceedings, and statistics.',
+      'My Conferences workspace helps researchers track invitations and accepted papers.',
+      'Complete scientific CV covering education, career history, expertise, and publications.',
+      'Maintains edit history and exports printable bilingual Vietnamese / English CV templates.',
+    ],
   },
   {
     id: 'analytics',
     title: 'Dashboard, Báo cáo & Biểu mẫu',
+    titleEn: 'Dashboard, Reports & Forms',
     subtitle: 'Analytics, Reports & Forms',
+    subtitleEn: 'KPIs, Exports & Templates',
     summary:
       'Tổng hợp số liệu theo thời gian thực và chuẩn hóa văn bản biểu mẫu dùng chung toàn đơn vị.',
+    summaryEn:
+      'Aggregate real-time institutional metrics and standardize shared administrative forms.',
     bullets: [
       'Dashboard KPI có drill-down theo 7 chiều lọc (năm, đơn vị, cấp, lĩnh vực, tính chất, cán bộ, sức khỏe).',
       '4 bộ báo cáo chuyên đề xuất thẳng tệp Excel (.xlsx) hoặc in PDF.',
       'Thư viện văn bản, quy định và biểu mẫu hành chính nội bộ.',
       'Thông báo tức thời trong ứng dụng và gửi email HTML cho tài khoản, OTP, quyết định.',
+    ],
+    bulletsEn: [
+      'KPI dashboard with drill-down across 7 filter dimensions (year, unit, level, field, category, officer, health).',
+      '4 thematic report suites with one-click Excel (.xlsx) export and PDF printing.',
+      'Central library of regulations, guidelines, and internal administrative forms.',
+      'Real-time in-app notifications and HTML email alerts for accounts, OTPs, and decisions.',
     ],
   },
 ];
@@ -136,71 +207,148 @@ const extraCapabilities = [
   {
     id: 'bilingual',
     title: 'Giao diện song ngữ VI / EN',
+    titleEn: 'Bilingual VI / EN UI',
     description:
       'Chuyển đổi trực tiếp giữa tiếng Việt và tiếng Anh ngay trên thanh điều hướng và màn hình đăng nhập.',
+    descriptionEn:
+      'Switch seamlessly between Vietnamese and English directly from the navigation bar and sign-in screen.',
   },
   {
     id: 'branding',
     title: 'Tùy biến thương hiệu đơn vị',
+    titleEn: 'Institution White-Labeling',
     description:
       'Cấu hình tên học viện, viết tắt mã văn bản và tên phòng QLKH qua biến môi trường INSTITUTION_* không cần sửa code.',
+    descriptionEn:
+      'Configure institution name, document code prefix, and research office name via INSTITUTION_* environment variables with no code changes.',
   },
   {
     id: 'minio',
     title: 'Lưu trữ tệp S3 qua MinIO',
+    titleEn: 'S3 File Storage via MinIO',
     description:
       'Luồng upload kiểm tra phần mở rộng, giới hạn dung lượng, MIME type và chữ ký tệp trước khi lưu trữ.',
+    descriptionEn:
+      'Upload pipeline validates file extensions, size limits, MIME types, and magic-byte signatures before storage.',
   },
   {
     id: 'security',
     title: 'Bảo mật sẵn cho production',
+    titleEn: 'Production-Ready Security',
     description:
       'Session cookie tiền tố __Host-, CSRF token ký số, CSP nonce theo request và tùy chọn Email OTP 2 bước cho lãnh đạo.',
+    descriptionEn:
+      '__Host- prefixed session cookies, signed CSRF tokens, per-request CSP nonces, and optional 2-step Email OTP for leadership.',
   },
   {
     id: 'audit',
     title: 'Nhật ký kiểm toán (Audit Log)',
+    titleEn: 'Comprehensive Audit Log',
     description:
       'Ghi vết đầy đủ sự kiện đăng nhập, thay đổi dữ liệu và lịch sử quyết định phục vụ đối soát.',
+    descriptionEn:
+      'Records full trails of sign-ins, data mutations, and approval decisions for compliance and reconciliation.',
   },
   {
     id: 'admin',
     title: 'Quản trị danh mục & tài khoản',
+    titleEn: 'Catalog & Account Administration',
     description:
       'Tự đăng ký qua email, khôi phục mật khẩu, quản lý đơn vị, học hàm, học vị, lĩnh vực và cấu hình hệ thống.',
+    descriptionEn:
+      'Email self-registration, password recovery, and management of units, academic titles, degrees, fields, and system settings.',
   },
 ];
 
 const roleGroups = [
   {
     group: 'Ban Giám đốc',
+    groupEn: 'Board of Directors',
     roles: [
-      { title: 'Giám đốc', note: 'Phê duyệt đề tài, kinh phí, thanh lý & ký hội đồng' },
-      { title: 'PGĐ phụ trách Khoa học', note: 'Ký thành lập hội đồng, chứng nhận IRB, gia hạn & điều chỉnh' },
-      { title: 'PGĐ Theo dõi', note: 'Theo dõi tổng quan hoạt động nghiên cứu toàn đơn vị' },
+      {
+        title: 'Giám đốc',
+        titleEn: 'Director',
+        note: 'Phê duyệt đề tài, kinh phí, thanh lý & ký hội đồng',
+        noteEn: 'Final approval of projects, funding, liquidation & council charters',
+      },
+      {
+        title: 'PGĐ phụ trách Khoa học',
+        titleEn: 'Vice Director (Research)',
+        note: 'Ký thành lập hội đồng, chứng nhận IRB, gia hạn & điều chỉnh',
+        noteEn: 'Signs council formations, IRB certificates, extensions & amendments',
+      },
+      {
+        title: 'PGĐ Theo dõi',
+        titleEn: 'Vice Director (Oversight)',
+        note: 'Theo dõi tổng quan hoạt động nghiên cứu toàn đơn vị',
+        noteEn: 'Institution-wide visibility across all research activities',
+      },
     ],
   },
   {
     group: 'Phòng Quản lý Khoa học',
+    groupEn: 'Research Management Office',
     roles: [
-      { title: 'Trưởng phòng QLKH', note: 'Điều phối toàn phòng, duyệt trình lãnh đạo' },
-      { title: 'Phó phòng QLKH', note: 'Hỗ trợ điều phối và theo dõi hồ sơ được phân công' },
-      { title: 'Trưởng ban QLKH', note: 'Thẩm định bước trung gian trong chuỗi trình duyệt' },
-      { title: 'Chuyên viên QLKH', note: 'Kiểm tra hợp lệ, phân công phản biện, theo dõi tiến độ' },
+      {
+        title: 'Trưởng phòng QLKH',
+        titleEn: 'RM Department Head',
+        note: 'Điều phối toàn phòng, duyệt trình lãnh đạo',
+        noteEn: 'Coordinates the entire office and endorses dossiers to leadership',
+      },
+      {
+        title: 'Phó phòng QLKH',
+        titleEn: 'RM Deputy Head',
+        note: 'Hỗ trợ điều phối và theo dõi hồ sơ được phân công',
+        noteEn: 'Supports coordination and monitors assigned dossiers',
+      },
+      {
+        title: 'Trưởng ban QLKH',
+        titleEn: 'RM Division Lead',
+        note: 'Thẩm định bước trung gian trong chuỗi trình duyệt',
+        noteEn: 'Mid-tier review in the proposal approval chain',
+      },
+      {
+        title: 'Chuyên viên QLKH',
+        titleEn: 'RM Specialist',
+        note: 'Kiểm tra hợp lệ, phân công phản biện, theo dõi tiến độ',
+        noteEn: 'Checks readiness, assigns reviewers, and tracks project progress',
+      },
     ],
   },
   {
     group: 'Nhà nghiên cứu',
+    groupEn: 'Researchers',
     roles: [
-      { title: 'Nhà nghiên cứu nội bộ', note: 'Chủ nhiệm đề tài, thành viên, phản biện nội bộ, lý lịch KH' },
-      { title: 'Nhà nghiên cứu bên ngoài', note: 'Phản biện độc lập, thành viên hội đồng được mời' },
+      {
+        title: 'Nhà nghiên cứu nội bộ',
+        titleEn: 'Internal Researcher',
+        note: 'Chủ nhiệm đề tài, thành viên, phản biện nội bộ, lý lịch KH',
+        noteEn: 'Principal investigator, team member, internal reviewer, scientific CV',
+      },
+      {
+        title: 'Nhà nghiên cứu bên ngoài',
+        titleEn: 'External Researcher',
+        note: 'Phản biện độc lập, thành viên hội đồng được mời',
+        noteEn: 'Independent peer reviewer and invited council member',
+      },
     ],
   },
   {
     group: 'Sinh viên & Quản trị',
+    groupEn: 'Students & Admin',
     roles: [
-      { title: 'Sinh viên (STUDENT_USER)', note: 'Phân hệ NCKH sinh viên: đăng ký, lập nhóm, nộp bài' },
-      { title: 'Quản trị hệ thống', note: 'Quản lý tài khoản, đơn vị, danh mục, cấu hình — tách biệt nghiệp vụ' },
+      {
+        title: 'Sinh viên (STUDENT_USER)',
+        titleEn: 'Student (STUDENT_USER)',
+        note: 'Phân hệ NCKH sinh viên: đăng ký, lập nhóm, nộp bài',
+        noteEn: 'Student research module: registration, team formation, submissions',
+      },
+      {
+        title: 'Quản trị hệ thống',
+        titleEn: 'System Administrator',
+        note: 'Quản lý tài khoản, đơn vị, danh mục, cấu hình — tách biệt nghiệp vụ',
+        noteEn: 'Manages accounts, units, catalogs, and config — isolated from domain approvals',
+      },
     ],
   },
 ];
@@ -211,21 +359,54 @@ const architectureColumns = [
     tag: 'Frontend Web',
     description:
       'Ứng dụng web TypeScript kiến trúc App Router, hỗ trợ chuyển đổi ngôn ngữ VI / EN và giao tiếp API qua HTTP.',
-    points: ['Giao diện theo vai trò & phạm vi hồ sơ', 'Biểu đồ tiến độ, Gantt và bộ lọc đa chiều', 'In lý lịch khoa học & báo cáo PDF/Excel'],
+    descriptionEn:
+      'TypeScript web app on App Router with built-in VI / EN language switching and HTTP API integration.',
+    points: [
+      'Giao diện theo vai trò & phạm vi hồ sơ',
+      'Biểu đồ tiến độ, Gantt và bộ lọc đa chiều',
+      'In lý lịch khoa học & báo cáo PDF/Excel',
+    ],
+    pointsEn: [
+      'Role- and record-scoped user interfaces',
+      'Progress charts, Gantt timelines, and multi-dimensional filters',
+      'Printable scientific CVs and PDF/Excel reports',
+    ],
   },
   {
     title: 'NestJS 11 & PostgreSQL 16',
     tag: 'API & Prisma ORM',
     description:
       'Backend NestJS xử lý xác thực, kiểm tra 83 mã quyền, ràng buộc chuyển trạng thái và ghi nhật ký kiểm toán trước khi chạm CSDL.',
-    points: ['Kiểm tra quyền theo vai trò, đơn vị & quan hệ hồ sơ', 'Kiểm tra bất biến giải ngân & quyết toán kinh phí', 'Healthcheck /api/v1/health & /health/ready'],
+    descriptionEn:
+      'NestJS backend enforcing authentication, 83 permission codes, state-transition guards, and audit logging before touching the database.',
+    points: [
+      'Kiểm tra quyền theo vai trò, đơn vị & quan hệ hồ sơ',
+      'Kiểm tra bất biến giải ngân & quyết toán kinh phí',
+      'Healthcheck /api/v1/health & /health/ready',
+    ],
+    pointsEn: [
+      'Authorization by role, unit, and record relationship',
+      'Invariant checks on funding disbursement & settlement',
+      'Health checks at /api/v1/health & /health/ready',
+    ],
   },
   {
     title: 'MinIO, Nginx & Docker',
     tag: 'Storage & Ops',
     description:
       'Lưu trữ tệp trên S3-compatible MinIO, đóng gói sẵn Docker Compose và image phát hành trên GitHub Container Registry (GHCR).',
-    points: ['Reverse proxy Nginx với TLS & CSP headers', 'Script sao lưu, khôi phục & khởi tạo MinIO quyền tối thiểu', 'Image linux/amd64: docmans-api & docmans-web'],
+    descriptionEn:
+      'S3-compatible file storage on MinIO, packaged with Docker Compose and pre-built images on GitHub Container Registry (GHCR).',
+    points: [
+      'Reverse proxy Nginx với TLS & CSP headers',
+      'Script sao lưu, khôi phục & khởi tạo MinIO quyền tối thiểu',
+      'Image linux/amd64: docmans-api & docmans-web',
+    ],
+    pointsEn: [
+      'Nginx reverse proxy with TLS & CSP headers',
+      'Backup, restore & least-privilege MinIO bootstrap scripts',
+      'linux/amd64 images: docmans-api & docmans-web',
+    ],
   },
 ];
 
@@ -251,37 +432,52 @@ docker compose -f docker-compose.prod.yml -f docker-compose.ghcr.yml up -d --no-
 const communityLinks = [
   {
     title: 'Báo lỗi & đề xuất tính năng',
+    titleEn: 'Bug Reports & Feature Requests',
     description: 'Mở issue trên GitHub kèm bước tái hiện hoặc nhu cầu quy trình tại đơn vị của bạn.',
+    descriptionEn: 'Open a GitHub issue with reproduction steps or workflow needs from your institution.',
     href: `${repoUrl}/issues`,
     cta: 'Mở GitHub Issues',
+    ctaEn: 'Open GitHub Issues',
   },
   {
     title: 'Đóng góp mã nguồn & dịch thuật',
+    titleEn: 'Code & Translation Contributions',
     description: 'Xem hướng dẫn cài đặt môi trường dev, quy chuẩn kiểm tra và quy trình gửi pull request.',
+    descriptionEn: 'Read the local dev setup guide, verification standards, and pull request workflow.',
     href: `${repoUrl}/blob/main/CONTRIBUTING.md`,
     cta: 'Đọc CONTRIBUTING.md',
+    ctaEn: 'Read CONTRIBUTING.md',
   },
   {
     title: 'Thích ứng cho trường / viện',
+    titleEn: 'Adapting for Your Institution',
     description: 'Tài liệu cấu hình tên đơn vị, danh mục, biểu mẫu và triển khai thực tế cho tổ chức mới.',
+    descriptionEn: 'Documentation on configuring institution names, catalogs, forms, and production deployment.',
     href: `${repoUrl}/blob/main/docs/adapting-docmans.md`,
     cta: 'Xem Adapting Guide',
+    ctaEn: 'View Adapting Guide',
   },
   {
     title: 'Thảo luận & Lộ trình phát triển',
+    titleEn: 'Discussions & Roadmap',
     description: 'Trao đổi kiến trúc tích hợp và theo dõi các hạng mục sắp ra mắt trong ROADMAP.md.',
+    descriptionEn: 'Discuss integration architecture and track upcoming milestones in ROADMAP.md.',
     href: `${repoUrl}/discussions`,
     cta: 'Tham gia Discussions',
+    ctaEn: 'Join Discussions',
   },
 ];
 ---
 
-<Base title="DocManS" description={tagline} ogImage="/screenshots/docmans-dashboard.webp">
+<Base title="DocManS" titleVi="DocManS" description={taglineEn} ogImage="/screenshots/docmans-dashboard.webp">
   <div class="docmans-page">
     <!-- 1. Breadcrumb & Hero -->
     <section class="dm-gutter dm-hero" aria-labelledby="docmans-hero-title">
       <div class="dm-wrap">
-        <a href="/#projects" class="dm-back">← Tất cả project</a>
+        <a href="/#projects" class="dm-back">
+          <span data-lang-en>← All projects</span>
+          <span data-lang-vi>← Tất cả project</span>
+        </a>
 
         <div class="dm-intro">
           <div class="dm-brand-mark" aria-hidden="true">
@@ -307,26 +503,40 @@ const communityLinks = [
 
           <h1 class="dm-display" id="docmans-hero-title">DocManS</h1>
 
-          <p class="dm-lede">{tagline}</p>
+          <p class="dm-lede">
+            <span data-lang-en>{taglineEn}</span>
+            <span data-lang-vi>{tagline}</span>
+          </p>
 
-          <p class="dm-sublede">
+          <p class="dm-sublede" data-lang-en>
+            Unifies the entire lifecycle — from proposal intake, peer review, and evaluation councils to milestone tracking,
+            IRB ethics dossiers, funding, conferences, and final acceptance — in one cohesive system.
+          </p>
+          <p class="dm-sublede" data-lang-vi>
             Gom toàn bộ quy trình từ gọi đề xuất, phản biện, hội đồng, theo dõi tiến độ, hồ sơ đạo đức (IRB), kinh phí,
             hội nghị đến nghiệm thu vào một hệ thống thống nhất.
           </p>
 
           <div class="dm-actions">
-            <a href="#deploy" class="dm-btn dm-btn-primary">Triển khai với Docker</a>
+            <a href="#deploy" class="dm-btn dm-btn-primary">
+              <span data-lang-en>Deploy with Docker</span>
+              <span data-lang-vi>Triển khai với Docker</span>
+            </a>
             <a href={repoUrl} rel="noopener noreferrer" class="dm-btn dm-btn-quiet">
               <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
               </svg>
-              <span>Mã nguồn trên GitHub</span>
+              <span data-lang-en>View on GitHub</span>
+              <span data-lang-vi>Mã nguồn trên GitHub</span>
               {repoMeta !== null && <span class="dm-stars">{repoMeta.stars}</span>}
             </a>
             <a href={releasesUrl} rel="noopener noreferrer" class="dm-btn dm-btn-outline">Releases</a>
           </div>
 
-          <p class="dm-fine">
+          <p class="dm-fine" data-lang-en>
+            Fully open-source under the MIT License · Built-in Vietnamese / English UI · Data stays on your own infrastructure.
+          </p>
+          <p class="dm-fine" data-lang-vi>
             Mã nguồn mở hoàn toàn theo giấy phép MIT · Giao diện song ngữ Việt / Anh tích hợp sẵn · Dữ liệu lưu trên hạ tầng của đơn vị.
           </p>
         </div>
@@ -334,7 +544,7 @@ const communityLinks = [
         <!-- 2. Interactive English-UI Showcase -->
         <div class="dm-showcase-panel">
           <div class="dm-tablist-wrap">
-            <div class="dm-tablist" role="tablist" aria-label="Màn hình giao diện tiếng Anh của DocManS">
+            <div class="dm-tablist" role="tablist" aria-label="DocManS English interface screenshots">
               {showcaseTabs.map((tab, idx) => (
                 <button
                   type="button"
@@ -362,11 +572,12 @@ const communityLinks = [
               <div class="dm-url" data-showcase-url>{showcaseTabs[0].url}</div>
               <div class="dm-bar-right">
                 <span class="dm-lang-tag">English UI</span>
-                <button type="button" class="dm-zoom-btn" data-zoom-open aria-label="Phóng to ảnh chụp màn hình">
+                <button type="button" class="dm-zoom-btn" data-zoom-open aria-label="Expand screenshot">
                   <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                     <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5l-4.75 4.75M3.5 16.5l4.75-4.75" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                  <span>Phóng to</span>
+                  <span data-lang-en>Zoom</span>
+                  <span data-lang-vi>Phóng to</span>
                 </button>
               </div>
             </div>
@@ -396,8 +607,14 @@ const communityLinks = [
           </div>
 
           <div class="dm-showcase-meta">
-            <p class="dm-caption" data-showcase-caption>{showcaseTabs[0].caption}</p>
-            <p class="dm-fine dm-seed-note">
+            <p class="dm-caption">
+              <span data-lang-en data-showcase-caption-en>{showcaseTabs[0].captionEn}</span>
+              <span data-lang-vi data-showcase-caption-vi>{showcaseTabs[0].caption}</span>
+            </p>
+            <p class="dm-fine dm-seed-note" data-lang-en>
+              Screenshots capture the built-in English (EN) interface with demo seed data (account <code>rmhead</code>). Sample project titles and unit names retain Vietnamese text from the original seed dataset.
+            </p>
+            <p class="dm-fine dm-seed-note" data-lang-vi>
               Ảnh chụp giao diện tiếng Anh (EN) tích hợp sẵn với dữ liệu mẫu (tài khoản <code>rmhead</code>). Một số tên đề tài và đơn vị mẫu giữ tiếng Việt từ bộ seed gốc.
             </p>
           </div>
@@ -409,9 +626,18 @@ const communityLinks = [
     <section id="features" class="dm-gutter dm-sec" aria-labelledby="features-title">
       <div class="dm-wrap">
         <div class="dm-sec-head">
-          <p class="dm-eyebrow">Tính năng đầy đủ</p>
-          <h2 class="dm-h2" id="features-title">Bao phủ toàn bộ quy trình quản lý khoa học</h2>
-          <p class="dm-sec-desc">
+          <p class="dm-eyebrow">
+            <span data-lang-en>Complete Capabilities</span>
+            <span data-lang-vi>Tính năng đầy đủ</span>
+          </p>
+          <h2 class="dm-h2" id="features-title">
+            <span data-lang-en>Covers the entire research management lifecycle</span>
+            <span data-lang-vi>Bao phủ toàn bộ quy trình quản lý khoa học</span>
+          </h2>
+          <p class="dm-sec-desc" data-lang-en>
+            Instead of stitching together spreadsheets, emails, and Word templates, every department collaborates on a single dossier from initial proposal to project closure.
+          </p>
+          <p class="dm-sec-desc" data-lang-vi>
             Thay vì ghép nối bảng tính, email và mẫu Word rời rạc, mỗi bộ phận làm việc trên cùng một hồ sơ xuyên suốt từ đề xuất ban đầu đến thanh lý.
           </p>
         </div>
@@ -461,12 +687,26 @@ const communityLinks = [
                   )}
                 </div>
                 <div>
-                  <h3 class="dm-h3">{feat.title}</h3>
-                  <p class="dm-feat-en">{feat.subtitle}</p>
+                  <h3 class="dm-h3">
+                    <span data-lang-en>{feat.titleEn}</span>
+                    <span data-lang-vi>{feat.title}</span>
+                  </h3>
+                  <p class="dm-feat-en">
+                    <span data-lang-en>{feat.subtitleEn}</span>
+                    <span data-lang-vi>{feat.subtitle}</span>
+                  </p>
                 </div>
               </div>
-              <p class="dm-feat-summary">{feat.summary}</p>
-              <ul class="dm-feat-list">
+              <p class="dm-feat-summary">
+                <span data-lang-en>{feat.summaryEn}</span>
+                <span data-lang-vi>{feat.summary}</span>
+              </p>
+              <ul class="dm-feat-list" data-lang-en>
+                {feat.bulletsEn.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <ul class="dm-feat-list" data-lang-vi>
                 {feat.bullets.map((b) => (
                   <li>{b}</li>
                 ))}
@@ -481,9 +721,18 @@ const communityLinks = [
     <section class="dm-gutter dm-sec" aria-labelledby="also-title">
       <div class="dm-wrap">
         <div class="dm-sec-head">
-          <p class="dm-eyebrow">Vận hành thực tế</p>
-          <h2 class="dm-h2" id="also-title">Còn có trong DocManS</h2>
-          <p class="dm-sec-desc">
+          <p class="dm-eyebrow">
+            <span data-lang-en>Built for Operations</span>
+            <span data-lang-vi>Vận hành thực tế</span>
+          </p>
+          <h2 class="dm-h2" id="also-title">
+            <span data-lang-en>Also in DocManS</span>
+            <span data-lang-vi>Còn có trong DocManS</span>
+          </h2>
+          <p class="dm-sec-desc" data-lang-en>
+            Foundational capabilities that keep deployments reliable when running standalone at a university or research institute.
+          </p>
+          <p class="dm-sec-desc" data-lang-vi>
             Những thành phần nền tảng giúp hệ thống chạy ổn định khi triển khai độc lập tại trường đại học hay viện nghiên cứu.
           </p>
         </div>
@@ -532,9 +781,15 @@ const communityLinks = [
                     </svg>
                   )}
                 </span>
-                <h3 class="dm-also-title">{item.title}</h3>
+                <h3 class="dm-also-title">
+                  <span data-lang-en>{item.titleEn}</span>
+                  <span data-lang-vi>{item.title}</span>
+                </h3>
               </div>
-              <p class="dm-also-desc">{item.description}</p>
+              <p class="dm-also-desc">
+                <span data-lang-en>{item.descriptionEn}</span>
+                <span data-lang-vi>{item.description}</span>
+              </p>
             </div>
           ))}
         </div>
@@ -545,9 +800,18 @@ const communityLinks = [
     <section class="dm-gutter dm-sec" aria-labelledby="how-title">
       <div class="dm-wrap">
         <div class="dm-sec-head">
-          <p class="dm-eyebrow">Phân quyền & Kiến trúc</p>
-          <h2 class="dm-h2" id="how-title">Cách DocManS vận hành</h2>
-          <p class="dm-sec-desc">
+          <p class="dm-eyebrow">
+            <span data-lang-en>Permissions &amp; Architecture</span>
+            <span data-lang-vi>Phân quyền &amp; Kiến trúc</span>
+          </p>
+          <h2 class="dm-h2" id="how-title">
+            <span data-lang-en>How DocManS runs</span>
+            <span data-lang-vi>Cách DocManS vận hành</span>
+          </h2>
+          <p class="dm-sec-desc" data-lang-en>
+            Record-aware authorization model: system roles are only the first gate — every action is also scoped by unit, ownership, assignment, and workflow state.
+          </p>
+          <p class="dm-sec-desc" data-lang-vi>
             Mô hình ủy quyền theo hồ sơ (record-aware): vai trò hệ thống chỉ là lớp đầu tiên — mọi thao tác đều bị ràng buộc bởi đơn vị, quyền sở hữu, phân công và trạng thái quy trình.
           </p>
         </div>
@@ -555,8 +819,14 @@ const communityLinks = [
         <div class="dm-panel-box">
           <div class="dm-rbac-head">
             <div>
-              <h3 class="dm-h3">11 vai trò · 83 mã quyền kiểm tra tại API</h3>
-              <p class="dm-muted-sm">
+              <h3 class="dm-h3">
+                <span data-lang-en>11 roles · 83 API-enforced permission codes</span>
+                <span data-lang-vi>11 vai trò · 83 mã quyền kiểm tra tại API</span>
+              </h3>
+              <p class="dm-muted-sm" data-lang-en>
+                Standard proposal approval chain: <strong>RM Specialist → RM Division Lead → RM Dept. Head → Board of Directors</strong>. Only the Director signs final project, funding, and liquidation approvals.
+              </p>
+              <p class="dm-muted-sm" data-lang-vi>
                 Chuỗi trình duyệt chuẩn cho đề xuất: <strong>Chuyên viên QLKH → Trưởng ban QLKH → Trưởng phòng QLKH → Ban Giám đốc</strong>. Chỉ Giám đốc phê duyệt đề tài, kinh phí và thanh lý.
               </p>
             </div>
@@ -565,29 +835,51 @@ const communityLinks = [
               rel="noopener noreferrer"
               class="dm-text-link"
             >
-              Xem ma trận phân quyền →
+              <span data-lang-en>View permission matrix →</span>
+              <span data-lang-vi>Xem ma trận phân quyền →</span>
             </a>
           </div>
 
-          <div class="dm-flow-bar" aria-label="Chuỗi phê duyệt 4 cấp">
-            <span class="dm-flow-step">1. Chuyên viên QLKH</span>
+          <div class="dm-flow-bar" aria-label="4-tier approval chain">
+            <span class="dm-flow-step">
+              <span data-lang-en>1. RM Specialist</span>
+              <span data-lang-vi>1. Chuyên viên QLKH</span>
+            </span>
             <span class="dm-flow-arrow" aria-hidden="true">→</span>
-            <span class="dm-flow-step">2. Trưởng ban QLKH</span>
+            <span class="dm-flow-step">
+              <span data-lang-en>2. RM Division Lead</span>
+              <span data-lang-vi>2. Trưởng ban QLKH</span>
+            </span>
             <span class="dm-flow-arrow" aria-hidden="true">→</span>
-            <span class="dm-flow-step">3. Trưởng phòng QLKH</span>
+            <span class="dm-flow-step">
+              <span data-lang-en>3. RM Dept. Head</span>
+              <span data-lang-vi>3. Trưởng phòng QLKH</span>
+            </span>
             <span class="dm-flow-arrow" aria-hidden="true">→</span>
-            <span class="dm-flow-step is-final">4. Giám đốc (Phê duyệt)</span>
+            <span class="dm-flow-step is-final">
+              <span data-lang-en>4. Director (Final Approval)</span>
+              <span data-lang-vi>4. Giám đốc (Phê duyệt)</span>
+            </span>
           </div>
 
           <div class="dm-role-grid">
             {roleGroups.map((rg) => (
               <div class="dm-role-col">
-                <h4 class="dm-role-group">{rg.group}</h4>
+                <h4 class="dm-role-group">
+                  <span data-lang-en>{rg.groupEn}</span>
+                  <span data-lang-vi>{rg.group}</span>
+                </h4>
                 <ul class="dm-role-list">
                   {rg.roles.map((r) => (
                     <li>
-                      <span class="dm-role-name">{r.title}</span>
-                      <span class="dm-role-note">{r.note}</span>
+                      <span class="dm-role-name">
+                        <span data-lang-en>{r.titleEn}</span>
+                        <span data-lang-vi>{r.title}</span>
+                      </span>
+                      <span class="dm-role-note">
+                        <span data-lang-en>{r.noteEn}</span>
+                        <span data-lang-vi>{r.note}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -601,8 +893,16 @@ const communityLinks = [
             <div class="dm-arch-card">
               <span class="dm-arch-tag">{col.tag}</span>
               <h3 class="dm-h3">{col.title}</h3>
-              <p class="dm-arch-desc">{col.description}</p>
-              <ul class="dm-arch-list">
+              <p class="dm-arch-desc">
+                <span data-lang-en>{col.descriptionEn}</span>
+                <span data-lang-vi>{col.description}</span>
+              </p>
+              <ul class="dm-arch-list" data-lang-en>
+                {col.pointsEn.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+              <ul class="dm-arch-list" data-lang-vi>
                 {col.points.map((pt) => (
                   <li>{pt}</li>
                 ))}
@@ -617,16 +917,25 @@ const communityLinks = [
     <section id="deploy" class="dm-gutter dm-sec" aria-labelledby="deploy-title">
       <div class="dm-wrap">
         <div class="dm-sec-head">
-          <p class="dm-eyebrow">Tự triển khai</p>
-          <h2 class="dm-h2" id="deploy-title">Khởi chạy trong vài phút với Docker</h2>
-          <p class="dm-sec-desc">
+          <p class="dm-eyebrow">
+            <span data-lang-en>Self-Hosting</span>
+            <span data-lang-vi>Tự triển khai</span>
+          </p>
+          <h2 class="dm-h2" id="deploy-title">
+            <span data-lang-en>Up and running in minutes with Docker</span>
+            <span data-lang-vi>Khởi chạy trong vài phút với Docker</span>
+          </h2>
+          <p class="dm-sec-desc" data-lang-en>
+            Run the entire PostgreSQL, MinIO, NestJS API, Next.js Web, and Nginx stack on your own server — or pull pre-built images from GitHub Container Registry.
+          </p>
+          <p class="dm-sec-desc" data-lang-vi>
             Chạy toàn bộ PostgreSQL, MinIO, NestJS API, Next.js Web và Nginx trên máy chủ của bạn — hoặc kéo image dựng sẵn từ GitHub Container Registry.
           </p>
         </div>
 
         <div class="dm-term-wrap">
           <div class="dm-term-controls">
-            <div class="dm-term-tabs" role="tablist" aria-label="Phương thức triển khai Docker">
+            <div class="dm-term-tabs" role="tablist" aria-label="Docker deployment methods">
               {deployTabs.map((dt, idx) => (
                 <button
                   type="button"
@@ -644,7 +953,8 @@ const communityLinks = [
                 <rect x="7" y="7" width="9.5" height="9.5" rx="2" />
                 <path d="M13 7V5a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 4 5v6A1.5 1.5 0 0 0 5.5 12.5H7" />
               </svg>
-              <span data-copy-label>Sao chép</span>
+              <span data-lang-en data-copy-label-en>Copy</span>
+              <span data-lang-vi data-copy-label-vi>Sao chép</span>
             </button>
             <span class="sr-only" aria-live="polite" data-copy-status></span>
           </div>
@@ -674,7 +984,10 @@ const communityLinks = [
             </div>
           </div>
 
-          <p class="dm-fine dm-deploy-note">
+          <p class="dm-fine dm-deploy-note" data-lang-en>
+            Local environments automatically seed demo accounts for all 11 roles (<code>rmhead</code>, <code>director</code>, <code>pi1</code>, <code>ex1</code>, <code>sv01</code>, <code>admin</code> · dev password <code>1234</code>). For development use only.
+          </p>
+          <p class="dm-fine dm-deploy-note" data-lang-vi>
             Môi trường local tự seed tài khoản thử nghiệm đủ 11 vai trò (<code>rmhead</code>, <code>director</code>, <code>pi1</code>, <code>ex1</code>, <code>sv01</code>, <code>admin</code> · mật khẩu dev <code>1234</code>). Chỉ dùng trong môi trường phát triển.
           </p>
         </div>
@@ -685,9 +998,18 @@ const communityLinks = [
     <section class="dm-gutter dm-sec" aria-labelledby="contrib-title">
       <div class="dm-wrap">
         <div class="dm-sec-head">
-          <p class="dm-eyebrow">Mã nguồn mở · MIT License</p>
-          <h2 class="dm-h2" id="contrib-title">Cùng xây dựng DocManS</h2>
-          <p class="dm-sec-desc">
+          <p class="dm-eyebrow">
+            <span data-lang-en>Open Source · MIT License</span>
+            <span data-lang-vi>Mã nguồn mở · MIT License</span>
+          </p>
+          <h2 class="dm-h2" id="contrib-title">
+            <span data-lang-en>Build DocManS together</span>
+            <span data-lang-vi>Cùng xây dựng DocManS</span>
+          </h2>
+          <p class="dm-sec-desc" data-lang-en>
+            DocManS aims to serve as a shared open platform for higher education and research institutes. Workflow feedback, bug fixes, translations, and documentation contributions are welcome.
+          </p>
+          <p class="dm-sec-desc" data-lang-vi>
             DocManS hướng tới trở thành nền tảng dùng chung cho khối giáo dục và nghiên cứu. Mọi phản hồi quy trình, bản vá lỗi, bản dịch và đóng góp tài liệu đều được hoan nghênh.
           </p>
         </div>
@@ -695,14 +1017,26 @@ const communityLinks = [
         <div class="dm-contrib-grid">
           {communityLinks.map((item) => (
             <a href={item.href} rel="noopener noreferrer" class="dm-contrib-card">
-              <h3 class="dm-contrib-title">{item.title}</h3>
-              <p class="dm-contrib-desc">{item.description}</p>
-              <span class="dm-contrib-cta">{item.cta} →</span>
+              <h3 class="dm-contrib-title">
+                <span data-lang-en>{item.titleEn}</span>
+                <span data-lang-vi>{item.title}</span>
+              </h3>
+              <p class="dm-contrib-desc">
+                <span data-lang-en>{item.descriptionEn}</span>
+                <span data-lang-vi>{item.description}</span>
+              </p>
+              <span class="dm-contrib-cta">
+                <span data-lang-en>{item.ctaEn} →</span>
+                <span data-lang-vi>{item.cta} →</span>
+              </span>
             </a>
           ))}
         </div>
 
-        <p class="dm-fine dm-citation-note">
+        <p class="dm-fine dm-citation-note" data-lang-en>
+          When using DocManS in publications or research projects, you can cite it via GitHub’s <strong>Cite this repository</strong> button (<a href={`${repoUrl}/blob/main/CITATION.cff`} rel="noopener noreferrer" class="dm-inline-link">CITATION.cff</a>).
+        </p>
+        <p class="dm-fine dm-citation-note" data-lang-vi>
           Khi sử dụng DocManS trong công bố hoặc đề tài nghiên cứu, bạn có thể trích dẫn qua nút <strong>Cite this repository</strong> (<a href={`${repoUrl}/blob/main/CITATION.cff`} rel="noopener noreferrer" class="dm-inline-link">CITATION.cff</a>).
         </p>
       </div>
@@ -712,15 +1046,30 @@ const communityLinks = [
     <section class="dm-gutter dm-sec dm-sec-end" aria-labelledby="end-cta-title">
       <div class="dm-wrap">
         <div class="dm-cta-box">
-          <h2 class="dm-h2" id="end-cta-title">Tự host DocManS trên hạ tầng của bạn</h2>
-          <p class="dm-cta-desc">
+          <h2 class="dm-h2" id="end-cta-title">
+            <span data-lang-en>Self-host DocManS on your own infrastructure</span>
+            <span data-lang-vi>Tự host DocManS trên hạ tầng của bạn</span>
+          </h2>
+          <p class="dm-cta-desc" data-lang-en>
+            Free to use, audit the source code, and tailor to your institution’s workflows under the MIT License.
+          </p>
+          <p class="dm-cta-desc" data-lang-vi>
             Miễn phí sử dụng, kiểm tra mã nguồn và tùy biến theo quy trình của đơn vị dưới giấy phép MIT.
           </p>
           <div class="dm-actions dm-actions-center">
-            <a href={repoUrl} rel="noopener noreferrer" class="dm-btn dm-btn-primary">Xem trên GitHub</a>
-            <a href={releasesUrl} rel="noopener noreferrer" class="dm-btn dm-btn-quiet">Bản phát hành (Releases)</a>
+            <a href={repoUrl} rel="noopener noreferrer" class="dm-btn dm-btn-primary">
+              <span data-lang-en>View on GitHub</span>
+              <span data-lang-vi>Xem trên GitHub</span>
+            </a>
+            <a href={releasesUrl} rel="noopener noreferrer" class="dm-btn dm-btn-quiet">
+              <span data-lang-en>Releases</span>
+              <span data-lang-vi>Bản phát hành (Releases)</span>
+            </a>
           </div>
-          <a href="/#projects" class="dm-back dm-back-bottom">← Quay lại tất cả project</a>
+          <a href="/#projects" class="dm-back dm-back-bottom">
+            <span data-lang-en>← Back to all projects</span>
+            <span data-lang-vi>← Quay lại tất cả project</span>
+          </a>
         </div>
       </div>
     </section>
@@ -731,7 +1080,7 @@ const communityLinks = [
     <div class="dm-dialog-inner">
       <div class="dm-dialog-bar">
         <span id="dm-lightbox-title" class="dm-dialog-title"></span>
-        <button type="button" class="dm-dialog-close" data-zoom-close aria-label="Đóng xem ảnh phóng to">
+        <button type="button" class="dm-dialog-close" data-zoom-close aria-label="Close zoomed screenshot">
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
           </svg>
@@ -745,31 +1094,40 @@ const communityLinks = [
     const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]'));
     const tabPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-panel]'));
     const urlLabel = document.querySelector<HTMLElement>('[data-showcase-url]');
-    const captionLabel = document.querySelector<HTMLElement>('[data-showcase-caption]');
+    const captionEnLabel = document.querySelector<HTMLElement>('[data-showcase-caption-en]');
+    const captionViLabel = document.querySelector<HTMLElement>('[data-showcase-caption-vi]');
 
-    const tabMeta: Record<string, { url: string; caption: string; label: string }> = {
+    const tabMeta: Record<string, { url: string; captionEn: string; captionVi: string; label: string }> = {
       dashboard: {
         label: 'Dashboard & Analytics',
         url: 'docmans.institution.edu/dashboard',
-        caption:
+        captionEn:
+          'KPI overview (projects, overdue items, allocated vs. disbursed funding, proposals, deliverables), 7-dimension filters, weekly progress health trend chart, and Excel export.',
+        captionVi:
           'Tổng quan KPI (đề tài, chậm tiến độ, kinh phí cấp và giải ngân, đề xuất, sản phẩm nghiệm thu), bộ lọc 7 chiều, biểu đồ xu hướng sức khỏe tiến độ hàng tuần và xuất Excel.',
       },
       proposals: {
         label: 'Proposals & Intake',
         url: 'docmans.institution.edu/proposals',
-        caption:
+        captionEn:
+          'Manage proposal lists by intake call, filter by keyword, status, and responsible officer; track reviewer workloads and requested budgets.',
+        captionVi:
           'Quản lý danh sách đề xuất theo đợt tiếp nhận, lọc từ khóa, trạng thái và chuyên viên phụ trách; theo dõi khối lượng phân công và kinh phí đề xuất.',
       },
       detail: {
         label: 'Dossier & History',
         url: 'docmans.institution.edu/proposals/DX-DT-HVQY-2026-001',
-        caption:
+        captionEn:
+          'Detailed proposal dossier with locked submitted versions, transparent status timeline, and direct link to the approved research project.',
+        captionVi:
           'Hồ sơ chi tiết đề xuất với các phiên bản nộp đã khóa, lịch sử thay đổi trạng thái minh bạch và liên kết mở thẳng đề tài được phê duyệt.',
       },
       reports: {
         label: 'Funding & Reports',
         url: 'docmans.institution.edu/reports',
-        caption:
+        captionEn:
+          '4 consolidated report groups (Funding, Execution Progress, S&T Activities, Scientific Conferences), breakdown by host unit, Excel export, and PDF print.',
+        captionVi:
           '4 nhóm báo cáo tổng hợp (Kinh phí, Tiến độ thực hiện, Công tác KH&CN, Hội nghị khoa học), phân tích theo đơn vị chủ trì, xuất Excel và in PDF.',
       },
     };
@@ -790,7 +1148,8 @@ const communityLinks = [
       const meta = tabMeta[id];
       if (meta) {
         if (urlLabel) urlLabel.textContent = meta.url;
-        if (captionLabel) captionLabel.textContent = meta.caption;
+        if (captionEnLabel) captionEnLabel.textContent = meta.captionEn;
+        if (captionViLabel) captionViLabel.textContent = meta.captionVi;
       }
     }
 
@@ -835,7 +1194,8 @@ const communityLinks = [
     const termTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-term-tab]'));
     const termPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-term-panel]'));
     const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-btn]');
-    const copyLabel = document.querySelector<HTMLElement>('[data-copy-label]');
+    const copyLabelEn = document.querySelector<HTMLElement>('[data-copy-label-en]');
+    const copyLabelVi = document.querySelector<HTMLElement>('[data-copy-label-vi]');
     const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
 
     termTabs.forEach((btn) => {
@@ -857,17 +1217,21 @@ const communityLinks = [
       const activePre = termPanels.find((p) => !p.hidden);
       const text = activePre?.textContent?.trim() ?? '';
       if (!text) return;
+      const isVi = document.documentElement.dataset.lang === 'vi';
       try {
         await navigator.clipboard.writeText(text);
-        if (copyLabel) copyLabel.textContent = 'Đã chép';
-        if (copyStatus) copyStatus.textContent = 'Đã sao chép lệnh vào clipboard.';
+        if (copyLabelEn) copyLabelEn.textContent = 'Copied';
+        if (copyLabelVi) copyLabelVi.textContent = 'Đã chép';
+        if (copyStatus) copyStatus.textContent = isVi ? 'Đã sao chép lệnh vào clipboard.' : 'Copied commands to clipboard.';
         window.clearTimeout(copyTimer);
         copyTimer = window.setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = 'Sao chép';
+          if (copyLabelEn) copyLabelEn.textContent = 'Copy';
+          if (copyLabelVi) copyLabelVi.textContent = 'Sao chép';
           if (copyStatus) copyStatus.textContent = '';
         }, 2000);
       } catch {
-        if (copyLabel) copyLabel.textContent = 'Không thể chép';
+        if (copyLabelEn) copyLabelEn.textContent = 'Copy failed';
+        if (copyLabelVi) copyLabelVi.textContent = 'Không thể chép';
       }
     });
   </script>

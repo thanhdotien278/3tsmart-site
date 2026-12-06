@@ -118,7 +118,10 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
 
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="rounded-full border border-line bg-card px-2.5 py-0.5 font-mono font-medium text-fg">v1.0.0</span>
-          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">MIT License</span>
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">
+            <span data-lang-en>MIT License</span>
+            <span data-lang-vi>Giấy phép MIT</span>
+          </span>
         </div>
 
         <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]" id="hero-title">
@@ -126,15 +129,27 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
         </h1>
 
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-xl">
-          Check Google Drive storage usage, free space, and plan tier status across all your Google accounts in parallel — right from your terminal, signing in once per account.
+          <span data-lang-en>
+            Check Google Drive storage usage, free space, and plan tier status across all your Google accounts in parallel — right from your terminal, signing in once per account.
+          </span>
+          <span data-lang-vi>
+            Kiểm tra dung lượng đã dùng, dung lượng trống và trạng thái gói cước Google Drive song song trên toàn bộ tài khoản Google — ngay từ terminal, chỉ cần đăng nhập một lần cho mỗi tài khoản.
+          </span>
         </p>
 
-        <p class="mt-3 text-sm text-muted">
+        <p class="mt-3 text-sm text-muted" data-lang-en>
           Open source under the{' '}
           <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
             MIT License
           </a>{' '}
           · Node.js &ge; 20 · Zero-Config Shared OAuth Broker.
+        </p>
+        <p class="mt-3 text-sm text-muted" data-lang-vi>
+          Mã nguồn mở theo{' '}
+          <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+            Giấy phép MIT
+          </a>{' '}
+          · Node.js &ge; 20 · Shared OAuth Broker không cần tự cấu hình.
         </p>
 
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
@@ -142,7 +157,8 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             href="#install"
             class="inline-flex h-11 items-center rounded-full bg-accent px-6 font-semibold text-accent-fg transition-opacity hover:opacity-90"
           >
-            Install &amp; Quick Start
+            <span data-lang-en>Install &amp; Quick Start</span>
+            <span data-lang-vi>Cài đặt &amp; Bắt đầu nhanh</span>
           </a>
           <a
             href={repoUrl}
@@ -156,7 +172,8 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                 d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
               />
             </svg>
-            <span>View on GitHub</span>
+            <span data-lang-en>View on GitHub</span>
+            <span data-lang-vi>Mã nguồn trên GitHub</span>
           </a>
           <a
             href={siteUrl}
@@ -164,12 +181,16 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             rel="noopener noreferrer"
             class="inline-flex h-11 items-center rounded-full px-4 font-medium text-accent transition-colors hover:bg-card"
           >
-            Live Broker &amp; Docs ↗
+            <span data-lang-en>Live Broker &amp; Docs ↗</span>
+            <span data-lang-vi>Trang chủ &amp; Tài liệu ↗</span>
           </a>
         </div>
 
-        <p class="mt-4 text-xs text-muted">
+        <p class="mt-4 text-xs text-muted" data-lang-en>
           Official Google Drive API v3 · Non-sensitive <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">drive.file</code> scope · Local-only tokens (<code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">0600</code>)
+        </p>
+        <p class="mt-4 text-xs text-muted" data-lang-vi>
+          Google Drive API v3 chính thức · Scope không nhạy cảm <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">drive.file</code> · Token chỉ lưu cục bộ (<code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">0600</code>)
         </p>
       </div>
 
@@ -181,12 +202,20 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
           </div>
           <pre class="gdc-term-body" tabindex="0" set:html={heroTermHtml} />
         </figure>
-        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]">
+        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
           <span>
             Parallel quota check via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">Promise.allSettled</code> with automatic tier inference &amp; downgrade alerts.
           </span>
           <span>
             Command named <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc</code> to avoid zsh <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gds</code> alias conflict.
+          </span>
+        </div>
+        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
+          <span>
+            Kiểm tra hạn mức song song qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">Promise.allSettled</code>, tự nhận diện gói cước và cảnh báo hạ cấp.
+          </span>
+          <span>
+            Đặt tên lệnh <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc</code> để tránh xung đột alias <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gds</code> của zsh.
           </span>
         </div>
       </div>
@@ -195,9 +224,15 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
     <!-- 2. Commands -->
     <section class="border-t border-line py-14" id="commands" aria-labelledby="commands-title">
       <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="commands-title">See every command in action</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="commands-title">
+          <span data-lang-en>See every command in action</span>
+          <span data-lang-vi>Xem chi tiết từng lệnh</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
           Explore terminal snapshots from daily workflows: inspecting per-service breakdown, sorting by free capacity, exporting JSON/CSV for scripts, and managing account tokens.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
+          Khám phá kết quả terminal trong các tác vụ hằng ngày: xem chi tiết từng dịch vụ, sắp xếp theo dung lượng trống, xuất JSON/CSV cho script và quản lý token tài khoản.
         </p>
       </div>
 
@@ -256,8 +291,11 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             </div>
             <pre class="gdc-term-body gdc-term-wide" tabindex="0" set:html={detailsTermHtml} />
           </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
             <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--details</code> (<code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-d</code>) splits total usage into <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and recoverable <strong class="text-fg">Trash</strong> space.
+          </p>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
+            Cờ <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--details</code> (<code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-d</code>) tách tổng dung lượng thành <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong> và phần có thể khôi phục trong <strong class="text-fg">Trash</strong>.
           </p>
         </div>
 
@@ -269,8 +307,11 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             </div>
             <pre class="gdc-term-body" tabindex="0" set:html={sortTermHtml} />
           </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
             Sort by <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">free</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">used</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">percent</code>, or <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">alias</code>. Filter one account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-a/--account</code> or switch to decimal SI units (1000) via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--si</code>.
+          </p>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
+            Sắp xếp theo <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">free</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">used</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">percent</code> hoặc <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">alias</code>. Lọc một tài khoản bằng <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-a/--account</code> hoặc chuyển sang đơn vị thập phân SI (1000) qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--si</code>.
           </p>
         </div>
 
@@ -282,8 +323,11 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             </div>
             <pre class="gdc-term-body" tabindex="0" set:html={exportTermHtml} />
           </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
             Pipe <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--json</code> into <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">jq</code> or cron alerts, or export <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--csv</code> directly into spreadsheets and monitoring dashboards.
+          </p>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
+            Đẩy dữ liệu <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--json</code> vào <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">jq</code> hoặc cảnh báo cron, hay xuất trực tiếp <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--csv</code> sang bảng tính và dashboard giám sát.
           </p>
         </div>
 
@@ -295,8 +339,11 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
             </div>
             <pre class="gdc-term-body" tabindex="0" set:html={manageTermHtml} />
           </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]">
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
             Authenticate once per account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc add</code>, manage metadata offline via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc tag</code> &amp; <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc list</code>, and revoke tokens cleanly with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc remove</code>.
+          </p>
+          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
+            Xác thực một lần cho mỗi tài khoản với <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc add</code>, quản lý ghi chú offline qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc tag</code> &amp; <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc list</code>, và thu hồi token gọn gàng bằng <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc remove</code>.
           </p>
         </div>
       </div>
@@ -305,9 +352,18 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
         <table class="w-full border-collapse text-left text-sm" aria-label="CLI command reference">
           <thead>
             <tr class="border-b border-line bg-bg/60 text-xs font-semibold uppercase tracking-wider text-muted">
-              <th class="px-4 py-3">Command</th>
-              <th class="px-4 py-3">Key Flags</th>
-              <th class="px-4 py-3">What It Does</th>
+              <th class="px-4 py-3">
+                <span data-lang-en>Command</span>
+                <span data-lang-vi>Lệnh</span>
+              </th>
+              <th class="px-4 py-3">
+                <span data-lang-en>Key Flags</span>
+                <span data-lang-vi>Cờ chính</span>
+              </th>
+              <th class="px-4 py-3">
+                <span data-lang-en>What It Does</span>
+                <span data-lang-vi>Chức năng</span>
+              </th>
             </tr>
           </thead>
           <tbody class="divide-y divide-line">
@@ -321,7 +377,10 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--json</code>{' '}
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--csv</code>
               </td>
-              <td class="px-4 py-3 align-top text-muted">Checks all saved accounts in parallel, renders colored usage bars, warnings, and totals.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Checks all saved accounts in parallel, renders colored usage bars, warnings, and totals.</span>
+                <span data-lang-vi>Kiểm tra song song toàn bộ tài khoản đã lưu, hiển thị thanh dung lượng theo màu, cảnh báo và tổng cộng.</span>
+              </td>
             </tr>
             <tr>
               <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc add [alias]</code></td>
@@ -330,7 +389,10 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--plan</code>{' '}
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>
               </td>
-              <td class="px-4 py-3 align-top text-muted">Runs 1-time browser OAuth (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) and saves the refresh token locally.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Runs 1-time browser OAuth (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) and saves the refresh token locally.</span>
+                <span data-lang-vi>Chạy OAuth qua trình duyệt 1 lần (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) và lưu refresh token cục bộ.</span>
+              </td>
             </tr>
             <tr>
               <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc tag &lt;alias&gt;</code></td>
@@ -340,19 +402,28 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>{' '}
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--clear-plan</code>
               </td>
-              <td class="px-4 py-3 align-top text-muted">Updates plan label, purpose note, or renewal date, or restores automatic tier inference.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Updates plan label, purpose note, or renewal date, or restores automatic tier inference.</span>
+                <span data-lang-vi>Cập nhật nhãn gói cước, ghi chú mục đích, ngày gia hạn hoặc khôi phục chế độ tự nhận diện gói.</span>
+              </td>
             </tr>
             <tr>
               <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc list</code></td>
               <td class="px-4 py-3 align-top text-muted">—</td>
-              <td class="px-4 py-3 align-top text-muted">Lists saved aliases, emails, purposes, plan tags, and expiration dates completely offline.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Lists saved aliases, emails, purposes, plan tags, and expiration dates completely offline.</span>
+                <span data-lang-vi>Liệt kê toàn bộ alias, email, mục đích, nhãn gói và ngày hết hạn đã lưu hoàn toàn offline.</span>
+              </td>
             </tr>
             <tr>
               <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code></td>
               <td class="px-4 py-3 align-top text-xs leading-relaxed">
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--no-revoke</code>
               </td>
-              <td class="px-4 py-3 align-top text-muted">Deletes an account from local storage and revokes its refresh token at Google by default.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Deletes an account from local storage and revokes its refresh token at Google by default.</span>
+                <span data-lang-vi>Xóa tài khoản khỏi máy và mặc định thu hồi refresh token trực tiếp tại Google.</span>
+              </td>
             </tr>
             <tr>
               <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc init</code></td>
@@ -362,22 +433,34 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-id</code>{' '}
                 <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-secret</code>
               </td>
-              <td class="px-4 py-3 align-top text-muted">Optional: point to a self-hosted Cloudflare Worker broker or load BYO Google Cloud credentials.</td>
+              <td class="px-4 py-3 align-top text-muted">
+                <span data-lang-en>Optional: point to a self-hosted Cloudflare Worker broker or load BYO Google Cloud credentials.</span>
+                <span data-lang-vi>Tùy chọn: trỏ về Cloudflare Worker broker tự host hoặc nạp thông tin Google Cloud riêng (BYO).</span>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm">
+      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm" data-lang-en>
         Environment variables: <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_CONFIG_DIR</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">~/.config/gdc</code>), <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_BROKER_URL</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">https://gdc.3tsmart.com</code>), and <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">NO_COLOR</code>.
+      </p>
+      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm" data-lang-vi>
+        Biến môi trường: <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_CONFIG_DIR</code> (mặc định <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">~/.config/gdc</code>), <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_BROKER_URL</code> (mặc định <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">https://gdc.3tsmart.com</code>) và <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">NO_COLOR</code>.
       </p>
     </section>
 
     <!-- 3. Features -->
     <section class="border-t border-line py-14" id="features" aria-labelledby="features-title">
       <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="features-title">Built for people managing multiple Google accounts</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="features-title">
+          <span data-lang-en>Built for people managing multiple Google accounts</span>
+          <span data-lang-vi>Xây dựng cho người quản lý nhiều tài khoản Google</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
           Every capability is focused on speed, clear quota visibility, and strict adherence to Google OAuth policies.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
+          Mọi tính năng đều tập trung vào tốc độ, hiển thị dung lượng rõ ràng và tuân thủ nghiêm ngặt chính sách Google OAuth.
         </p>
       </div>
 
@@ -385,80 +468,128 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5L4.5 11h5.5l-1.5 6.5 7-8.5H10l1.5-6.5z"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Parallel Multi-Account Checks</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Parallel Multi-Account Checks</span>
+              <span data-lang-vi>Kiểm tra song song đa tài khoản</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Queries every configured Google account concurrently with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Promise.allSettled</code>. One revoked or offline account never blocks the rest of your report.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Truy vấn đồng thời mọi tài khoản Google bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Promise.allSettled</code>. Một tài khoản bị thu hồi quyền hoặc lỗi mạng không làm gián đoạn phần báo cáo còn lại.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="10" r="3.5"/><path d="M11 10h7M15.5 10v2.5M18 10v2"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Zero-Config OAuth (Sign In Once)</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Zero-Config OAuth (Sign In Once)</span>
+              <span data-lang-vi>OAuth không cần cấu hình (Đăng nhập 1 lần)</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Connects out of the box to the shared stateless broker at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code> using OAuth 2.0 Loopback (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">127.0.0.1</code>) + PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>). No Google Cloud Project needed.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Kết nối sẵn tới broker không lưu trạng thái tại <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code> qua OAuth 2.0 Loopback (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">127.0.0.1</code>) + PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>). Không cần tự tạo Google Cloud Project.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5l4.5-4.5 3.5 3.5L17 7.5"/><path d="M13 7.5h4v4"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Plan Inference &amp; Downgrade Alerts</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Plan Inference &amp; Downgrade Alerts</span>
+              <span data-lang-vi>Nhận diện gói cước &amp; Cảnh báo hạ cấp</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Automatically recognizes tiers from <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">15 GB</code> to <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">30 TB</code> and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Unlimited</code>, pairs with custom <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> tags, and flags <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬇ was ...</code> or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬆ was ...</code> if live capacity changes.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Tự động nhận diện các gói từ <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">15 GB</code> tới <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">30 TB</code> và <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Unlimited</code>, kết hợp nhãn <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> và gắn cờ <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬇ was ...</code> hoặc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬆ was ...</code> khi dung lượng thực tế thay đổi.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8.5h14M8.5 8.5V16"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Per-Service Breakdown &amp; Thresholds</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Per-Service Breakdown &amp; Thresholds</span>
+              <span data-lang-vi>Phân tích từng dịch vụ &amp; Ngưỡng cảnh báo</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Color-coded progress bars alert you at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">80%</code> (warning) and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">95%</code> (critical). Pass <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--details</code> to inspect <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and <strong class="text-fg">Trash</strong> usage separately.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Thanh tiến trình đổi màu cảnh báo ở mốc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">80%</code> (cảnh báo) và <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">95%</code> (nguy cấp). Dùng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--details</code> để xem riêng <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong> và <strong class="text-fg">Trash</strong>.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M6 10h8M8 14h4"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Sorting, Filtering &amp; SI Units</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Sorting, Filtering &amp; SI Units</span>
+              <span data-lang-vi>Sắp xếp, Lọc &amp; Đơn vị SI</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Sort accounts by <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">free</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">used</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">percent</code>, or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">alias</code>, target one account via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">-a/--account</code>, toggle decimal <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">1000</code> units with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--si</code>, or disable ANSI colors with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">NO_COLOR</code>.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Sắp xếp theo <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">free</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">used</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">percent</code> hoặc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">alias</code>, lọc một tài khoản qua <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">-a/--account</code>, bật hệ thập phân <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">1000</code> bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--si</code> hoặc tắt màu ANSI bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">NO_COLOR</code>.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6L3.5 10 7 14M13 6l3.5 4-3.5 4M11 4.5l-2 11"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Script-Ready JSON &amp; CSV Export</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Script-Ready JSON &amp; CSV Export</span>
+              <span data-lang-vi>Xuất JSON &amp; CSV sẵn sàng cho Script</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Emit structured <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--json</code> payloads (with raw bytes, percentages, and plan change flags) or RFC-compliant <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--csv</code> rows for cron jobs, shell scripts, and spreadsheets.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Xuất payload <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--json</code> có cấu trúc (gồm byte gốc, phần trăm và cờ đổi gói) hoặc dòng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--csv</code> chuẩn RFC cho cron job, shell script và bảng tính.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h6.5l5.5 5.5-6 6L4.5 10.5V4.5z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Account Tagging &amp; Offline List</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Account Tagging &amp; Offline List</span>
+              <span data-lang-vi>Gắn nhãn tài khoản &amp; Danh sách Offline</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Annotate each account with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--purpose</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code>, and renewal date <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--expires</code>. Review saved metadata offline with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc list</code>, or unlink cleanly via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove</code>.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Ghi chú từng tài khoản với <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--purpose</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> và ngày gia hạn <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--expires</code>. Tra cứu thông tin offline qua <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc list</code> hoặc hủy liên kết sạch sẽ với <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove</code>.
           </p>
         </div>
 
         <div class="border-t border-line py-5">
           <div class="flex items-center gap-2.5">
             <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="5" rx="1.5"/><rect x="3.5" y="11" width="13" height="5" rx="1.5"/><circle cx="6.5" cy="6.5" r="0.8"/><circle cx="6.5" cy="13.5" r="0.8"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">Portable Config, Self-Host &amp; BYO</h3>
+            <h3 class="text-base font-semibold tracking-tight">
+              <span data-lang-en>Portable Config, Self-Host &amp; BYO</span>
+              <span data-lang-vi>Cấu hình di động, Tự host &amp; BYO</span>
+            </h3>
           </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Copy a single <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">~/.config/gdc/store.json</code> file when moving machines without re-authenticating, or switch to a self-hosted Worker (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>) or BYO OAuth client (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--file</code>).
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Chỉ cần chép tệp <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">~/.config/gdc/store.json</code> khi đổi máy mà không cần đăng nhập lại, hoặc chuyển sang Worker tự host (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>) hay OAuth client riêng (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--file</code>).
           </p>
         </div>
       </div>
@@ -467,9 +598,15 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
     <!-- 4. Security -->
     <section class="border-t border-line py-14" id="security" aria-labelledby="security-title">
       <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="security-title">Minimal Permission &amp; Zero-Storage Architecture</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="security-title">
+          <span data-lang-en>Minimal Permission &amp; Zero-Storage Architecture</span>
+          <span data-lang-vi>Kiến trúc quyền tối thiểu &amp; không lưu trữ token</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
           Designed to be verifiable and compliant with the Google API Services User Data Policy. No web scraping, no browser cookie extraction, and no server-side token storage.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
+          Thiết kế minh bạch, dễ kiểm chứng và tuân thủ Google API Services User Data Policy. Không scrape web, không đọc cookie trình duyệt và không lưu token trên máy chủ.
         </p>
       </div>
 
@@ -477,55 +614,94 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
         <div class="rounded-2xl border border-line bg-card p-4">
           <span class="block font-mono text-[11.5px] font-semibold text-accent">01 · CLI</span>
           <h3 class="mt-2 text-sm font-semibold">Loopback + PKCE</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
             <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc add</code> starts a temporary <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">127.0.0.1</code> listener and generates an <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">S256</code> code verifier.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
+            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc add</code> mở cổng lắng nghe tạm <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">127.0.0.1</code> và tạo mã kiểm chứng <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">S256</code>.
           </p>
         </div>
         <div class="rounded-2xl border border-line bg-card p-4">
           <span class="block font-mono text-[11.5px] font-semibold text-accent">02 · GOOGLE</span>
-          <h3 class="mt-2 text-sm font-semibold">Official Consent</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+          <h3 class="mt-2 text-sm font-semibold">
+            <span data-lang-en>Official Consent</span>
+            <span data-lang-vi>Xác thực chính thức</span>
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
             You sign in on Google and approve only the non-sensitive <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.file</code> scope.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
+            Người dùng đăng nhập trực tiếp trên Google và chỉ cấp quyền tối thiểu <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.file</code>.
           </p>
         </div>
         <div class="rounded-2xl border border-line bg-card p-4">
           <span class="block font-mono text-[11.5px] font-semibold text-accent">03 · BROKER</span>
-          <h3 class="mt-2 text-sm font-semibold">Stateless Relay</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+          <h3 class="mt-2 text-sm font-semibold">
+            <span data-lang-en>Stateless Relay</span>
+            <span data-lang-vi>Trung chuyển không lưu trữ</span>
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
             <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc.3tsmart.com</code> exchanges or refreshes tokens in memory with zero database or token logs.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
+            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc.3tsmart.com</code> đổi hoặc làm mới token ngay trên RAM, không dùng cơ sở dữ liệu hay ghi log token.
           </p>
         </div>
         <div class="rounded-2xl border border-line bg-card p-4">
           <span class="block font-mono text-[11.5px] font-semibold text-accent">04 · LOCAL</span>
-          <h3 class="mt-2 text-sm font-semibold">Quota Read-Only</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted">
+          <h3 class="mt-2 text-sm font-semibold">
+            <span data-lang-en>Quota Read-Only</span>
+            <span data-lang-vi>Chỉ đọc dung lượng</span>
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
             Tokens stay in <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">~/.config/gdc/store.json</code> (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">0600</code>) to call <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.about.get</code> directly.
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
+            Token được lưu tại <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">~/.config/gdc/store.json</code> (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">0600</code>) để gọi trực tiếp <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.about.get</code>.
           </p>
         </div>
       </div>
 
       <div class="mx-auto mt-7 grid max-w-3xl gap-x-7 sm:grid-cols-3">
         <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">Least-privilege scope</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <h3 class="text-base font-semibold">
+            <span data-lang-en>Least-privilege scope</span>
+            <span data-lang-vi>Quyền hạn tối giản</span>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Requests only <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">https://www.googleapis.com/auth/drive.file</code> solely to call <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">GET /drive/v3/about?fields=user,storageQuota</code>. Cannot list, read, download, or alter existing personal Drive files.
           </p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">Zero-retention broker</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            Hosted on Cloudflare Workers at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Relays PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) exchanges to <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> without storing codes, tokens, or emails.
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Chỉ yêu cầu <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">https://www.googleapis.com/auth/drive.file</code> duy nhất cho endpoint <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">GET /drive/v3/about?fields=user,storageQuota</code>. Không thể liệt kê, đọc, tải hay sửa tệp Drive cá nhân.
           </p>
         </div>
         <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">Owner-only local file</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <h3 class="text-base font-semibold">
+            <span data-lang-en>Zero-retention broker</span>
+            <span data-lang-vi>Broker không lưu vết</span>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
+            Hosted on Cloudflare Workers at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Relays PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) exchanges to <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> without storing codes, tokens, or emails.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Chạy trên Cloudflare Workers tại <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Chuyển tiếp luồng PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) tới <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> mà không lưu mã xác thực, token hay email.
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <span data-lang-en>Owner-only local file</span>
+            <span data-lang-vi>Tệp cục bộ chỉ chủ sở hữu đọc được</span>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
             Credentials live strictly on your machine with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0700</code> directory and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0600</code> file permissions. Run <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code> anytime to revoke access at Google.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Thông tin xác thực nằm hoàn toàn trên máy bạn với quyền thư mục <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0700</code> và tệp <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0600</code>. Chạy <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code> bất kỳ lúc nào để thu hồi quyền ở Google.
           </p>
         </div>
       </div>
 
-      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted">
+      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted" data-lang-en>
         Read the{' '}
         <a href={`${siteUrl}/privacy`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Privacy Policy</a>,
         inspect the{' '}
@@ -533,21 +709,38 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
         or check{' '}
         <a href={`${siteUrl}/health`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Broker Health</a>.
       </p>
+      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted" data-lang-vi>
+        Đọc{' '}
+        <a href={`${siteUrl}/privacy`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Chính sách bảo mật</a>,
+        xem{' '}
+        <a href={`${siteUrl}/faq`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">FAQ bảo mật song ngữ (EN / VI)</a>,
+        hoặc kiểm tra{' '}
+        <a href={`${siteUrl}/health`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Trạng thái Broker</a>.
+      </p>
     </section>
 
     <!-- 5. Install & Quick Start -->
     <section class="border-t border-line py-14" id="install" aria-labelledby="install-title">
       <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="install-title">Get started in 30 seconds</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="install-title">
+          <span data-lang-en>Get started in 30 seconds</span>
+          <span data-lang-vi>Bắt đầu trong 30 giây</span>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
           Requires <strong class="text-fg">Node.js &ge; 20</strong>. Clone the repository, link the <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">gdc</code> binary, and connect your first Google account.
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
+          Yêu cầu <strong class="text-fg">Node.js &ge; 20</strong>. Clone kho mã nguồn, liên kết lệnh <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">gdc</code> và thêm tài khoản Google đầu tiên.
         </p>
       </div>
 
       <div class="mx-auto mt-7 grid max-w-3xl gap-4">
         <div class="overflow-hidden rounded-2xl border border-line bg-card">
           <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
-            <span>1 · Build &amp; link from source</span>
+            <span>
+              <span data-lang-en>1 · Build &amp; link from source</span>
+              <span data-lang-vi>1 · Build &amp; liên kết từ mã nguồn</span>
+            </span>
             <span class="inline-flex items-center gap-2">
               <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
               <button
@@ -560,7 +753,8 @@ archive   backup.vault@gmail.com  Backup       (auto)    -
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
                   <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
                 </svg>
-                <span>Copy</span>
+                <span data-lang-en data-copy-en>Copy</span>
+                <span data-lang-vi data-copy-vi>Sao chép</span>
               </button>
             </span>
           </div>
@@ -571,7 +765,10 @@ npm install &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
 
         <div class="overflow-hidden rounded-2xl border border-line bg-card">
           <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
-            <span>2 · Add accounts &amp; check storage</span>
+            <span>
+              <span data-lang-en>2 · Add accounts &amp; check storage</span>
+              <span data-lang-vi>2 · Thêm tài khoản &amp; kiểm tra dung lượng</span>
+            </span>
             <span class="inline-flex items-center gap-2">
               <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
               <button
@@ -584,7 +781,8 @@ npm install &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
                   <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
                 </svg>
-                <span>Copy</span>
+                <span data-lang-en data-copy-en>Copy</span>
+                <span data-lang-vi data-copy-vi>Sao chép</span>
               </button>
             </span>
           </div>
@@ -596,29 +794,54 @@ gdc check --details</code></pre>
       <div class="mx-auto mt-7 grid max-w-3xl gap-x-8 sm:grid-cols-2">
         <div class="border-t border-line py-5">
           <h3 class="text-base font-semibold">
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Audit the source code</a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">100% TypeScript CLI and Cloudflare Worker broker, MIT-licensed with Vitest coverage.</p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Report a bug or idea</a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">Open a GitHub issue for new plan tiers, table options, or OAuth edge cases.</p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={`${repoUrl}/blob/main/broker/README.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Self-host the OAuth broker</a>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+              <span data-lang-en>Audit the source code</span>
+              <span data-lang-vi>Kiểm tra mã nguồn</span>
+            </a>
           </h3>
           <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            Deploy your own Cloudflare Worker in minutes and point CLI via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
+            <span data-lang-en>100% TypeScript CLI and Cloudflare Worker broker, MIT-licensed with Vitest coverage.</span>
+            <span data-lang-vi>100% TypeScript cho cả CLI và Cloudflare Worker broker, giấy phép MIT kèm bộ test Vitest.</span>
           </p>
         </div>
         <div class="border-t border-line py-5">
           <h3 class="text-base font-semibold">
-            <a href={`${siteUrl}/faq#vi`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Hướng dẫn &amp; FAQ Tiếng Việt</a>
+            <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+              <span data-lang-en>Report a bug or idea</span>
+              <span data-lang-vi>Báo lỗi hoặc đề xuất tính năng</span>
+            </a>
           </h3>
           <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            <span data-lang-en>Open a GitHub issue for new plan tiers, table options, or OAuth edge cases.</span>
+            <span data-lang-vi>Mở issue trên GitHub để bổ sung gói cước mới, tùy chọn bảng hoặc xử lý các trường hợp OAuth.</span>
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={`${repoUrl}/blob/main/broker/README.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+              <span data-lang-en>Self-host the OAuth broker</span>
+              <span data-lang-vi>Tự host OAuth broker</span>
+            </a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
+            Deploy your own Cloudflare Worker in minutes and point CLI via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
+            Triển khai Cloudflare Worker riêng trong vài phút và trỏ CLI bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
+          </p>
+        </div>
+        <div class="border-t border-line py-5">
+          <h3 class="text-base font-semibold">
+            <a href={`${siteUrl}/faq#vi`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
+              <span data-lang-en>Vietnamese Docs &amp; FAQ</span>
+              <span data-lang-vi>Hướng dẫn &amp; FAQ Tiếng Việt</span>
+            </a>
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
+            Read the bilingual security FAQ and full Vietnamese docs at{' '}
+            <a href={`${repoUrl}/blob/main/README.vi.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">README.vi.md</a>.
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
             Xem giải đáp bảo mật song ngữ và tài liệu đầy đủ tại{' '}
             <a href={`${repoUrl}/blob/main/README.vi.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">README.vi.md</a>.
           </p>
@@ -777,14 +1000,18 @@ gdc check --details</code></pre>
           var text = source.textContent || '';
           var header = btn.parentElement;
           var status = header ? header.querySelector('.copy-status') : null;
-          var label = btn.querySelector('span');
+          var labelEn = btn.querySelector('[data-copy-en]');
+          var labelVi = btn.querySelector('[data-copy-vi]');
+          var isVi = document.documentElement.dataset.lang === 'vi';
 
           function markCopied() {
-            if (status) status.textContent = 'Copied';
-            if (label) label.textContent = 'Copied';
+            if (status) status.textContent = isVi ? 'Đã chép' : 'Copied';
+            if (labelEn) labelEn.textContent = 'Copied';
+            if (labelVi) labelVi.textContent = 'Đã chép';
             setTimeout(function () {
               if (status) status.textContent = '';
-              if (label) label.textContent = 'Copy';
+              if (labelEn) labelEn.textContent = 'Copy';
+              if (labelVi) labelVi.textContent = 'Sao chép';
             }, 1800);
           }
 
