@@ -1,0 +1,33 @@
+{
+  "duration": 60,
+  "chapters": [
+    {
+      "title": "Giới thiệu",
+      "start": 0
+    },
+    {
+      "title": "Vòng đời đề xuất",
+      "start": 4
+    },
+    {
+      "title": "Thẩm định & phê duyệt",
+      "start": 12
+    },
+    {
+      "title": "Thực hiện & kinh phí",
+      "start": 20
+    },
+    {
+      "title": "Dashboard",
+      "start": 28
+    },
+    {
+      "title": "Biểu đồ phân tích",
+      "start": 34
+    },
+    {
+      "title": "Phân quyền & tự host",
+      "start": 52
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>DocManS — video giới thiệu</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/be-vietnam-pro/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/be-vietnam-pro/700.css">
+<style>
+  :root {
+    --bg: #eef2ec; --fg: #0f1f17; --mut: #4f6157; --soft: #8a978f; --acc: #15803d; --acc-d: #14532d;
+    --line: #d5ddd7; --card: #ffffff; --ring: #f59e0b;
+    --g: #1b7a43; --y: #d8a920; --r: #b42318; --b: #2f5d8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'Be Vietnam Pro', sans-serif; color: var(--fg); position: relative; font-variant-numeric: tabular-nums; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+
+  /* thương hiệu + cột chữ */
+  .mark { position: absolute; left: 72px; top: 56px; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 26px; }
+  .mark svg { width: 44px; height: 44px; color: #d1fae5; }
+  .cap { position: absolute; left: 72px; top: 0; bottom: 0; width: 440px; display: flex; flex-direction: column; justify-content: center; }
+  .kick { font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+  .kick b { color: var(--fg); margin-right: 10px; }
+  .cap h2 { text-wrap: balance; font-size: 64px; line-height: 1.08; margin: 18px 0 0; font-weight: 700; letter-spacing: -.02em; }
+  .cap .sub { text-wrap: pretty; font-size: 28px; line-height: 1.4; color: var(--mut); margin-top: 26px; }
+  .dots { position: absolute; left: 72px; bottom: 56px; display: flex; gap: 8px; }
+  .dots i { width: 26px; height: 6px; border-radius: 3px; background: #cdd6cf; }
+  .dots i.cur { background: var(--acc); width: 44px; }
+
+  /* cửa sổ ứng dụng */
+  .win { position: absolute; left: 556px; top: 114px; width: 1300px; border-radius: 16px; overflow: hidden; background: #fff;
+         border: 1px solid #c9d3cc; box-shadow: 0 30px 70px rgba(15,31,23,.16), 0 6px 18px rgba(15,31,23,.08); }
+  .bar { height: 40px; background: #e2e8e3; display: flex; align-items: center; padding: 0 16px; gap: 8px; position: relative; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #c2ccc5; }
+  .bar span { position: absolute; left: 0; right: 0; text-align: center; font-size: 15px; color: var(--mut); }
+  .view { position: relative; width: 1300px; height: 812.5px; overflow: hidden; background: #f4f6f3; }
+  .pan { position: absolute; left: 0; top: 0; width: 1300px; height: 812.5px; transform-origin: 0 0; }
+  .layer { position: absolute; inset: 0; }
+  .layer img { width: 100%; height: 100%; display: block; }
+  .ring { position: absolute; border: 4px solid var(--ring); border-radius: 10px; box-shadow: 0 8px 22px rgba(15,31,23,.22); }
+  .rtag { position: absolute; left: -4px; top: -44px; white-space: nowrap; background: var(--ring); color: #1c1303; font-weight: 700;
+          font-size: 17px; padding: 7px 14px; border-radius: 8px; }
+  .ring.b .rtag { top: auto; bottom: -44px; }
+  .ring.in .rtag { top: 10px; left: auto; right: 10px; }
+
+  /* mở đầu */
+  .hero { position: absolute; left: 0; right: 0; top: 240px; text-align: center; }
+  .hero .big-mark svg { width: 140px; height: 140px; color: #d1fae5; }
+  .hero h1 { font-size: 172px; line-height: 1; margin: 16px 0 0; font-weight: 700; letter-spacing: -.035em; }
+  .hero .sub { font-size: 46px; margin-top: 28px; color: var(--mut); font-weight: 500; }
+  .flow { margin-top: 56px; display: flex; gap: 0; justify-content: center; align-items: center; }
+  .flow span { padding: 14px 28px; border-radius: 999px; font-size: 26px; font-weight: 700; border: 2px solid var(--line); background: #fff; color: var(--soft); }
+  .flow em { width: 34px; height: 3px; background: var(--line); }
+
+  /* sơ đồ (chương 3, 7) */
+  .stage { position: absolute; left: 556px; top: 114px; width: 1300px; height: 852px; }
+  .sec { position: absolute; left: 0; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+  .card { position: absolute; border-radius: 20px; background: var(--card); border: 1px solid var(--line); padding: 28px 30px; box-shadow: 0 6px 18px rgba(15,31,23,.06); }
+  .card h3 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700; }
+  .card p { margin: 10px 0 0; font-size: 22px; color: var(--mut); line-height: 1.4; }
+  .card .num { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 22px; background: #e3e9e4; color: var(--soft); margin-bottom: 18px; }
+  .card .ck { position: absolute; right: 22px; top: 22px; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; color: #fff; }
+  .card .ck svg { width: 22px; height: 22px; }
+  .arrow { position: absolute; height: 4px; border-radius: 2px; background: var(--acc); transform-origin: left; }
+  .dark { background: var(--acc-d); border-color: var(--acc-d); color: #fff; }
+  .dark p { color: #bfe6cf; }
+  .stat .n { font-size: 132px; font-weight: 700; line-height: 1; color: var(--acc); letter-spacing: -.03em; }
+  .stat .u { font-size: 30px; color: var(--mut); margin-top: 10px; font-weight: 500; }
+  .pills { position: absolute; left: 0; top: 340px; width: 1300px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 22px; font-weight: 500; white-space: nowrap; }
+  .cta .u1 { font-size: 26px; color: #bfe6cf; }
+  .cta .u2 { font-size: 50px; font-weight: 700; margin-top: 12px; letter-spacing: -.01em; }
+  .cta .u3 { font-size: 28px; color: #fcd34d; margin-top: 14px; font-weight: 500; }
+
+  /* chương biểu đồ */
+  .items { margin-top: 40px; }
+  .it { display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 500; color: var(--soft); padding: 14px 0; border-top: 1px solid var(--line); }
+  .it:last-child { border-bottom: 1px solid var(--line); }
+  .it i { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; font-weight: 700; background: #e3e9e4; color: var(--soft); }
+  .cw { position: absolute; inset: 0; }
+  .ccard { position: absolute; left: 28px; top: 28px; right: 28px; bottom: 28px; background: #fff; border: 1px solid #e1e6e2; border-radius: 16px; padding: 30px 34px; }
+  .ccard h4 { margin: 0; font-size: 30px; font-weight: 700; }
+  .ccard .d { margin-top: 6px; font-size: 19px; color: var(--mut); }
+  .seg { position: absolute; right: 34px; top: 30px; display: flex; border: 2px solid #d3dcd5; border-radius: 12px; overflow: hidden; background: #fff; }
+  .seg div { height: 56px; display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--mut); }
+  .seg .s1 { width: 150px; } .seg .s2 { width: 110px; }
+  .pane { position: absolute; left: 34px; right: 34px; top: 126px; bottom: 26px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid #e1e6e2; border-radius: 999px; font-size: 17px; font-weight: 500; }
+  .legend b { width: 13px; height: 13px; border-radius: 3px; }
+  .legend em { font-style: normal; font-weight: 700; }
+  .spi { position: absolute; right: 0; top: 0; padding: 7px 16px; border-radius: 999px; background: #fef3c7; border: 1px solid #e0b64a; color: #7a4d00; font-weight: 700; font-size: 18px; }
+  svg text { font-family: 'Be Vietnam Pro', sans-serif; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+  .tbl th { text-align: right; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); background: #f4f6f3; padding: 11px 16px; font-weight: 700; }
+  .tbl td { text-align: right; padding: 9px 16px; border-bottom: 1px solid #e8ece9; }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl td:first-child { font-weight: 500; }
+  .tbl td.z { color: #b3bcb6; }
+  .hm { display: grid; grid-template-columns: 410px repeat(4, 1fr) 90px; gap: 7px; align-items: center; }
+  .hm .h { font-size: 16px; font-weight: 700; color: var(--mut); text-align: center; padding-bottom: 6px; }
+  .hm .h:first-child { text-align: left; }
+  .hm .n { font-size: 18px; font-weight: 700; padding-left: 8px; }
+  .hm .c { height: 50px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 19px; border: 1px solid rgba(15,31,23,.06); }
+  .cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; }
+  .cursor .in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .cursor svg { width: 52px; height: 52px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+  .ripple { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 3px solid var(--ring); z-index: 4; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="s1" data-dur="4">
+  <div class="hero">
+    <div class="big-mark" id="s1-mark"></div>
+    <h1 id="s1-h">DocManS</h1>
+    <div class="sub" id="s1-sub">Quản lý trọn vòng đời đề tài nghiên cứu</div>
+    <div class="flow" id="s1-flow"></div>
+  </div>
+</section>
+
+<section class="scene" id="s2" data-dur="8" data-n="2" data-title="Vòng đời đề xuất">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>DocManS</span></div>
+    <div class="view"><div class="pan" id="s2-pan">
+      <div class="layer" id="s2-a"><img src="../../public/screenshots/docmans-proposals.webp" alt=""></div>
+      <div class="layer" id="s2-b"><img src="../../public/screenshots/docmans-proposal-detail.webp" alt=""></div>
+    </div></div></div>
+</section>
+
+<section class="scene" id="s3" data-dur="8" data-n="3" data-title="Thẩm định &amp; phê duyệt">
+  <div class="stage" id="s3-stage"></div>
+</section>
+
+<section class="scene" id="s4" data-dur="8" data-n="4" data-title="Thực hiện &amp; kinh phí">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>DocManS</span></div>
+    <div class="view"><div class="pan" id="s4-pan">
+      <div class="layer" id="s4-a"><img src="../../public/screenshots/docmans-funding-report.webp" alt=""></div>
+    </div></div></div>
+</section>
+
+<section class="scene" id="s5" data-dur="6" data-n="5" data-title="Dashboard">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>DocManS</span></div>
+    <div class="view"><div class="pan" id="s5-pan">
+      <div class="layer" id="s5-a"><img src="../../public/screenshots/docmans-dashboard.webp" alt=""></div>
+    </div></div></div>
+</section>
+
+<section class="scene" id="s6" data-dur="18" data-n="6" data-title="Biểu đồ phân tích">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>DocManS · Thống kê &amp; phân tích</span></div>
+    <div class="view" id="s6-view"></div></div>
+</section>
+
+<section class="scene" id="s7" data-dur="8" data-n="7" data-title="Phân quyền &amp; tự host">
+  <div class="stage" id="s7-stage"></div>
+</section>
+
+<script>
+const MARK = `<svg viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" rx="10" style="fill:#14532d"/><path d="M13 11.5h9.5l5.5 5.5v11.5a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M22.5 11.5V17H28" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M15.5 21.5h9M15.5 25.5h6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>`;
+const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const CURSOR = `<svg viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.6 1.5 3.9 7.3-3 1.6-3.9-7.4L4.6 19z" fill="#0f1f17" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const EASE = 'cubic-bezier(.2,.75,.2,1)';
+const C = { bg: '#eef2ec', chip: '#e3e9e4', soft: '#8a978f', acc: '#15803d', line: '#d5ddd7', fg: '#0f1f17' };
+const anims = [], ticks = [];
+
+/* Mọi chuyển động đi qua A()/seek(): render xác định theo từng khung hình */
+function A(el, kf, o = {}) {
+  const a = el.animate(kf, { duration: (o.dur ?? .5) * 1000, delay: (o.at ?? 0) * 1000, easing: o.ease || EASE, fill: o.fill || 'both' });
+  a.pause(); anims.push(a); return a;
+}
+const rise = (el, at, dur = .5, dy = 16) => A(el, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { at, dur });
+const show = (el, at, dur = .35) => A(el, [{ opacity: 0 }, { opacity: 1 }], { at, dur });
+const hide = (el, at, dur = .3) => A(el, [{ opacity: 1 }, { opacity: 0 }], { at, dur, fill: 'forwards' });
+const clamp = x => Math.min(1, Math.max(0, x));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+window.seek = t => { anims.forEach(a => a.currentTime = t * 1000); ticks.forEach(f => f(t)); return true; };
+const el = id => document.getElementById(id);
+
+const SCENES = [...document.querySelectorAll('.scene')].map(s => ({
+  id: s.id, dur: +s.dataset.dur, title: s.dataset.title ? s.dataset.title.replace(/&amp;/g, '&') : 'Giới thiệu',
+}));
+window.SCENES = SCENES;
+const NCH = SCENES.length;
+
+/* ---------- khung chung: logo, tiêu đề lợi ích, 1 câu phụ ---------- */
+function chrome(sc, head, sub, extra = '') {
+  const n = +sc.dataset.n, dur = +sc.dataset.dur;
+  sc.insertAdjacentHTML('beforeend', `
+    <div class="mark">${MARK}<span>DocManS</span></div>
+    <div class="cap">
+      <div class="kick"><b>0${n}</b>${sc.dataset.title}</div>
+      <h2>${head}</h2>
+      ${sub ? `<div class="sub">${sub}</div>` : ''}${extra}
+    </div>
+    <div class="dots">${SCENES.map((_, i) => `<i class="${i + 1 === n ? 'cur' : ''}"></i>`).join('')}</div>`);
+  const cap = sc.querySelector('.cap');
+  rise(sc.querySelector('.mark'), .05, .4, 0);
+  rise(cap.querySelector('.kick'), .1, .45); rise(cap.querySelector('h2'), .2, .55, 22);
+  if (sub) rise(cap.querySelector('.sub'), .45, .5);
+  const win = sc.querySelector('.win');
+  if (win) A(win, [{ opacity: 0, transform: 'translateX(60px) scale(.97)' }, { opacity: 1, transform: 'none' }], { at: .1, dur: .6 });
+  A(sc, [{ opacity: 0 }, { opacity: 1 }], { at: 0, dur: .25 });
+  A(sc, [{ opacity: 1 }, { opacity: 0 }], { at: dur - .25, dur: .25, fill: 'forwards', ease: 'linear' });
+}
+
+/* ---------- camera: giữ → lướt 0.7 s → giữ (khung tĩnh nén rất nhẹ) ----------
+   shots: [[t, box|null, z]], box theo hệ tọa độ ảnh gốc 1440x900 */
+function cam(sc, pan, shots) {
+  const dur = +sc.dataset.dur, VW = 1300, VH = 812.5, s = VW / 1440, MOVE = .7;
+  const T = (box, z) => {
+    if (!box) return 'translate(0px,0px) scale(1)';
+    const [x, y, w, h] = box;
+    let tx = VW / 2 - (x + w / 2) * s * z, ty = VH / 2 - (y + h / 2) * s * z;
+    tx = Math.min(0, Math.max(VW - VW * z, tx)); ty = Math.min(0, Math.max(VH - VH * z, ty));
+    return `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z})`;
+  };
+  const kf = [{ offset: 0, transform: T(shots[0][1], shots[0][2]) }];
+  for (let i = 1; i < shots.length; i++) {
+    const [t, box, z] = shots[i];
+    kf.push({ offset: t / dur, transform: T(shots[i - 1][1], shots[i - 1][2]), easing: 'cubic-bezier(.45,0,.2,1)' });
+    kf.push({ offset: Math.min(1, (t + MOVE) / dur), transform: T(box, z) });
+  }
+  kf.push({ offset: 1, transform: kf[kf.length - 1].transform });
+  A(pan, kf, { at: 0, dur, ease: 'linear' });
+}
+function ring(layer, box, label, from, to, pos = '') {
+  const [x, y, w, h] = box;
+  const r = document.createElement('div');
+  r.className = 'ring ' + pos;
+  r.style.cssText = `left:${x / 14.4}%;top:${y / 9}%;width:${w / 14.4}%;height:${h / 9}%`;
+  r.innerHTML = `<div class="rtag">${label}</div>`;
+  layer.appendChild(r);
+  A(r, [{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'scale(1)' }], { at: from, dur: .35 });
+  hide(r, to, .25);
+}
+
+/* ---------- S1 mở đầu ---------- */
+(function () {
+  const sc = el('s1');
+  el('s1-mark').innerHTML = MARK;
+  const steps = ['Đề xuất', 'Thẩm định', 'Phê duyệt', 'Thực hiện', 'Quyết toán'];
+  el('s1-flow').innerHTML = steps.map((s, i) => `${i ? '<em></em>' : ''}<span id="s1-f${i}">${s}</span>`).join('');
+  A(sc, [{ opacity: 1 }, { opacity: 0 }], { at: 3.75, dur: .25, fill: 'forwards', ease: 'linear' });
+  A(el('s1-mark'), [{ opacity: 0, transform: 'scale(.6) rotate(-8deg)' }, { opacity: 1, transform: 'none' }], { at: 0, dur: .55 });
+  rise(el('s1-h'), .15, .6, 30); rise(el('s1-sub'), .55, .5); rise(el('s1-flow'), .9, .45, 12);
+  steps.forEach((_, i) => A(el(`s1-f${i}`), [{ background: '#fff', color: C.soft, borderColor: C.line }, { background: C.acc, color: '#fff', borderColor: C.acc }], { at: 1.35 + i * .32, dur: .25 }));
+})();
+
+/* ---------- S2 vòng đời đề xuất ---------- */
+(function () {
+  const sc = el('s2');
+  chrome(sc, 'Hồ sơ không còn thất lạc', 'Nộp theo đợt, mỗi lần nộp khóa một phiên bản.');
+  const a = el('s2-a'), b = el('s2-b');
+  cam(sc, el('s2-pan'), [[0, null, 1], [.9, [40, 440, 760, 140], 1.5], [3.0, null, 1], [4.0, [32, 630, 782, 146], 1.5], [5.8, [830, 351, 578, 289], 1.5]]);
+  ring(a, [50, 473, 742, 51], 'Tìm theo mã đề xuất', 1.5, 2.9);
+  hide(a, 3.1, .5); show(b, 3.1, .5);
+  ring(b, [32, 630, 782, 146], 'Phiên bản đã nộp được khóa', 4.6, 5.8);
+  ring(b, [830, 351, 578, 289], 'Lịch sử xử lý', 6.4, 7.7);
+})();
+
+/* ---------- S3 thẩm định & phê duyệt ---------- */
+(function () {
+  const sc = el('s3'), st = el('s3-stage');
+  chrome(sc, 'Phê duyệt minh bạch, có dấu vết', 'Phản biện, hội đồng và 4 cấp trình duyệt.');
+  const h = [];
+  h.push(`<div class="sec" style="top:40px" id="s3-l1">Thẩm định</div>`);
+  [['Kiểm tra hồ sơ', 'Đầy đủ, hợp lệ'], ['Phản biện', 'Nội bộ hoặc bên ngoài'], ['Hội đồng', 'Đánh giá theo đợt']].forEach((c, i) =>
+    h.push(`<div class="card" id="s3-r1-${i}" style="left:${i * 446}px;top:88px;width:408px;height:150px"><h3>${c[0]}</h3><p>${c[1]}</p></div>`));
+  h.push(`<div class="sec" style="top:300px" id="s3-l2">Trình duyệt 4 cấp</div>`);
+  [['Chuyên viên', 'Cấp 1'], ['Trưởng ban', 'Cấp 2'], ['Trưởng phòng', 'Cấp 3'], ['Ban Giám đốc', 'Cấp 4']].forEach((c, i) => {
+    h.push(`<div class="card" id="s3-r2-${i}" style="left:${i * 334}px;top:348px;width:298px;height:220px"><div class="num" id="s3-n${i}">${i + 1}</div><h3>${c[0]}</h3><p>${c[1]}</p><div class="ck" id="s3-ck${i}">${CHECK}</div></div>`);
+    if (i < 3) h.push(`<div class="arrow" id="s3-ar${i}" style="left:${i * 334 + 304}px;top:456px;width:24px"></div>`);
+  });
+  h.push(`<div class="card dark" id="s3-res" style="left:0;top:640px;width:1300px;height:170px;display:flex;align-items:center;gap:28px"><div class="ck" style="position:static;width:72px;height:72px;flex:none;background:#34d399;color:#06281a">${CHECK.replace('<svg', '<svg style="width:40px;height:40px"')}</div><div><h3 style="font-size:40px">Quyết định phê duyệt đề tài và kinh phí</h3><p>Ghi vào lịch sử quyết định của hồ sơ</p></div></div>`);
+  st.innerHTML = h.join('');
+  rise(el('s3-l1'), .35); [0, 1, 2].forEach(i => rise(el(`s3-r1-${i}`), .5 + i * .3, .5, 20));
+  rise(el('s3-l2'), 1.9);
+  [0, 1, 2, 3].forEach(i => {
+    const t = 2.1 + i * .6;
+    rise(el(`s3-r2-${i}`), t, .45, 20);
+    A(el(`s3-n${i}`), [{ background: C.chip, color: C.soft }, { background: C.acc, color: '#fff' }], { at: t + .35, dur: .2 });
+    A(el(`s3-ck${i}`), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { at: t + .35, dur: .3 });
+    if (i < 3) A(el(`s3-ar${i}`), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { at: t + .5, dur: .25 });
+  });
+  rise(el('s3-res'), 4.9, .6, 26);
+})();
+
+/* ---------- S4 thực hiện & kinh phí ---------- */
+(function () {
+  const sc = el('s4');
+  chrome(sc, 'Kinh phí rõ ràng đến từng đơn vị', 'Từ cấp phát đến quyết toán, xuất Excel hoặc PDF.');
+  const a = el('s4-a');
+  cam(sc, el('s4-pan'), [[0, null, 1], [.8, [32, 517, 700, 150], 1.5], [2.8, [32, 687, 918, 213], 1.45], [5.0, [959, 450, 449, 43], 1.6]]);
+  ring(a, [32, 517, 680, 150], 'Tổng kinh phí và đã duyệt', 1.4, 2.8);
+  ring(a, [32, 687, 918, 213], 'Theo đơn vị chủ trì', 3.4, 4.9, 'in');
+  ring(a, [959, 450, 449, 43], 'Xuất Excel / In PDF', 5.6, 7.6, 'b');
+})();
+
+/* ---------- S5 dashboard ---------- */
+(function () {
+  const sc = el('s5');
+  chrome(sc, 'Toàn cảnh trong một màn hình', 'KPI lọc theo 7 chiều, bấm để xem chi tiết.');
+  const a = el('s5-a');
+  cam(sc, el('s5-pan'), [[0, null, 1], [2.6, [32, 619, 820, 117], 1.5]]);
+  ring(a, [32, 471, 1376, 96], '7 chiều lọc', .9, 2.5);
+  ring(a, [32, 619, 820, 117], 'Bấm vào KPI để xem chi tiết', 3.3, 5.6);
+})();
+
+/* ---------- S6 ba biểu đồ, mỗi cái chuyển sang dạng bảng ---------- */
+(function () {
+  const sc = el('s6'), view = el('s6-view');
+  const names = ['Sức khỏe đề tài theo tuần', 'Đường cong S và chỉ số SPI', 'Đơn vị × sức khỏe đề tài'];
+  chrome(sc, 'Biểu đồ hay bảng, một cú bấm', '',
+    `<div class="items">${names.map((n, i) => `<div class="it" id="s6-it${i}"><i id="s6-in${i}">${i + 1}</i><span>${n}</span></div>`).join('')}</div>`);
+  rise(el('s6-it0').parentNode, .4, .5);
+
+  /* Số liệu đọc từ màn hình Thống kê & phân tích của DocManS (dữ liệu mẫu) */
+  const ST = [['Đúng tiến độ', '#1b7a43'], ['Nguy cơ trễ', '#d8a920'], ['Chậm tiến độ', '#b42318'], ['Đã hoàn thành', '#2f5d8a']];
+  const weeks = ['24/09', '01/10', '08/10', '15/10', '22/10', '29/10', '05/11', '12/11', '19/11', '26/11', '08/12', '10/12'];
+  const W = [[1,5,9,2],[2,3,10,2],[2,3,9,3],[2,3,9,3],[2,4,7,4],[1,4,8,4],[5,4,5,4],[6,3,6,4],[7,5,6,4],[9,4,5,4],[7,2,9,4],[7,2,9,4]];
+  const plan = [64.5,66,68,70,71.5,73,71,68,64.5,66,68,68.7], act = [50,51.5,52.5,54.5,56,56,59.5,56,60,60,60,60.1];
+  const units = [['Khoa Toán - Tin học',2,0,2,1],['Bệnh viện Quân y 103',1,1,2,0],['Bệnh viện Bỏng Quốc gia Lê Hữu Trác',0,0,2,1],['Bộ môn – Khoa Ngoại dã chiến',1,0,1,1],
+                 ['Bộ môn Bỏng và Y học thảm họa',1,0,1,0],['Bộ môn Khoa Nhi',0,0,1,1],['Bộ môn Khoa Gây mê',1,1,0,0],['Bộ môn Giải phẫu',1,0,0,0]];
+  const legend = (vals) => `<div class="legend">${ST.map((s, i) => `<span><b style="background:${s[1]}"></b>${s[0]}${vals ? ` <em>${vals[i]}</em>` : ''}</span>`).join('')}</div>`;
+  const td = v => `<td class="${v === 0 ? 'z' : ''}">${v}</td>`;
+
+  // Biểu đồ 1: cột chồng theo tuần
+  const PW = 1164, X0 = 46, X1 = 1160, Y0 = 470, Y1 = 30, ys = v => Y0 - v * (Y0 - Y1) / 30, band = (X1 - X0) / 12;
+  let svg1 = `<svg width="${PW}" height="510" style="position:absolute;left:0;top:58px">`;
+  [0, 10, 20, 30].forEach(v => svg1 += `<line x1="${X0}" x2="${X1}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e6ebe7"/><text x="${X0 - 12}" y="${ys(v) + 6}" font-size="16" fill="#6b7a71" text-anchor="end">${v}</text>`);
+  W.forEach((w, i) => {
+    const cx = X0 + band * (i + .5); let acc = 0;
+    svg1 += `<g class="bar1" style="transform-origin:${cx}px ${Y0}px">`;
+    w.forEach((v, k) => { if (!v) return; svg1 += `<rect x="${cx - 21}" y="${ys(acc + v)}" width="42" height="${ys(acc) - ys(acc + v) - 1.5}" fill="${ST[k][1]}"/>`; acc += v; });
+    svg1 += `</g><text x="${cx}" y="${Y0 + 30}" font-size="16" fill="#4f6157" text-anchor="middle">${weeks[i]}</text>`;
+  });
+  svg1 += `</svg>`;
+  const tbl1 = `<table class="tbl"><tr><th>Tuần</th>${ST.map(s => `<th>${s[0]}</th>`).join('')}<th>Tổng</th></tr>${W.map((w, i) => `<tr class="tr"><td>${weeks[i]}</td>${w.map(td).join('')}<td><b>${w.reduce((a, b) => a + b)}</b></td></tr>`).join('')}</table>`;
+
+  // Biểu đồ 2: đường cong S
+  const ys2 = v => 470 - v * 4.3, xs2 = i => 70 + i * (1060 / 11);
+  const pts = arr => arr.map((v, i) => `${xs2(i).toFixed(1)},${ys2(v).toFixed(1)}`).join(' ');
+  let svg2 = `<svg width="${PW}" height="510" style="position:absolute;left:0;top:58px">`;
+  [0, 25, 50, 75, 100].forEach(v => svg2 += `<line x1="70" x2="1160" y1="${ys2(v)}" y2="${ys2(v)}" stroke="#e6ebe7" stroke-dasharray="${v ? '4 5' : ''}"/><text x="56" y="${ys2(v) + 6}" font-size="16" fill="#6b7a71" text-anchor="end">${v}%</text>`);
+  svg2 += `<polygon id="s6-area" points="${xs2(0)},${ys2(0)} ${pts(act)} ${xs2(11)},${ys2(0)}" fill="#e8efe9"/>`;
+  svg2 += `<polyline id="s6-plan" points="${pts(plan)}" fill="none" stroke="#a87412" stroke-width="3" stroke-dasharray="9 7"/>`;
+  svg2 += `<polyline id="s6-act" points="${pts(act)}" fill="none" stroke="#1d5c3a" stroke-width="4"/>`;
+  plan.forEach((v, i) => svg2 += `<circle class="pd" cx="${xs2(i)}" cy="${ys2(v)}" r="5.5" fill="#fff" stroke="#a87412" stroke-width="2.5"/>`);
+  act.forEach((v, i) => svg2 += `<circle class="pd" cx="${xs2(i)}" cy="${ys2(v)}" r="5" fill="#1d5c3a"/>`);
+  [0, 2, 4, 6, 8, 11].forEach(i => svg2 += `<text x="${xs2(i)}" y="500" font-size="16" fill="#4f6157" text-anchor="middle">${weeks[i]}</text>`);
+  svg2 += `</svg>`;
+  const tbl2 = `<table class="tbl"><tr><th>Tuần</th><th>Kế hoạch</th><th>Thực tế</th><th>SPI</th></tr>${plan.map((p, i) => `<tr class="tr"><td>${weeks[i]}</td><td>${p.toFixed(1)}%</td><td>${act[i].toFixed(1)}%</td><td>${(act[i] / p).toFixed(2)}</td></tr>`).join('')}</table>`;
+
+  // Biểu đồ 3: heatmap đơn vị × sức khỏe
+  const HC = [['#f6f7f6', '#bfe5cc', '#1b7a43'], ['#f6f7f6', '#fde68a', '#d8a920'], ['#f6f7f6', '#f6c4c0', '#b42318'], ['#f6f7f6', '#c9def3', '#2f5d8a']];
+  const hm = `<div class="hm"><div class="h">Đơn vị chủ trì</div>${ST.map(s => `<div class="h">${s[0]}</div>`).join('')}<div class="h">Tổng</div>${units.map(u =>
+    `<div class="n">${u[0]}</div>${u.slice(1).map((v, k) => `<div class="c hc" style="background:${HC[k][v]};color:${v === 2 ? '#fff' : v ? '#1c2b22' : '#a9b3ad'}">${v}</div>`).join('')}<div class="c hc" style="background:#eef4ef">${u[1] + u[2] + u[3] + u[4]}</div>`).join('')}</div>`;
+  const tbl3 = `<table class="tbl"><tr><th>Đơn vị chủ trì</th>${ST.map(s => `<th>${s[0]}</th>`).join('')}<th>Tổng</th></tr>${units.map(u => `<tr class="tr"><td>${u[0]}</td>${u.slice(1).map(td).join('')}<td><b>${u[1] + u[2] + u[3] + u[4]}</b></td></tr>`).join('')}</table>`;
+
+  const cards = [
+    { t: 'Xu hướng sức khỏe đề tài theo tuần', d: 'Từ 17/09/2026 đến 10/12/2026', chart: legend([7, 2, 9, 4]) + svg1, table: tbl1 },
+    { t: 'Đường cong S (Kế hoạch vs Thực tế & SPI)', d: 'So sánh tỷ lệ hoàn thành mốc thực tế với tiến độ kế hoạch trung bình',
+      chart: `<div class="legend"><span><b style="background:#a87412;height:3px"></b>Kế hoạch TB <em>68.7%</em></span><span><b style="background:#1d5c3a;height:3px"></b>Thực tế TB <em>60.1%</em></span></div><div class="spi">SPI 0.88</div>` + svg2, table: tbl2 },
+    { t: 'Đơn vị × Sức khỏe đề tài', d: 'Nhấn vào từng ô để mở danh sách đề tài và biểu đồ Gantt của đơn vị', chart: hm, table: tbl3 },
+  ];
+  view.innerHTML = cards.map((c, k) => `
+    <div class="cw" id="s6-c${k}">
+      <div class="ccard"><h4>${c.t}</h4><div class="d">${c.d}</div>
+        <div class="seg"><div class="s1" id="s6-b1-${k}">Biểu đồ</div><div class="s2" id="s6-b2-${k}">Bảng</div></div>
+        <div class="pane" id="s6-ch${k}">${c.chart}</div>
+        <div class="pane" id="s6-tb${k}">${c.table}</div>
+      </div>
+      <div class="ripple" id="s6-rp${k}"></div>
+      <div class="cursor" id="s6-cu${k}"><div class="in" id="s6-ci${k}">${CURSOR}</div></div>
+    </div>`).join('');
+
+  const ON = { background: '#e6efe8', color: '#14532d' }, OFF = { background: '#ffffff', color: '#4f6157' };
+  cards.forEach((_, k) => {
+    const t0 = k * 6, cw = el(`s6-c${k}`);
+    if (k === 0) A(cw, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { at: .35, dur: .45 });
+    else A(cw, [{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { at: t0, dur: .4 });
+    if (k < 2) hide(cw, t0 + 6, .3);
+    // mục đang nói ở cột trái
+    A(el(`s6-it${k}`), [{ color: C.soft }, { color: C.fg }], { at: t0 + .2, dur: .3 });
+    A(el(`s6-in${k}`), [{ background: C.chip, color: C.soft }, { background: C.acc, color: '#fff' }], { at: t0 + .2, dur: .3 });
+    // Biểu đồ -> Bảng -> Biểu đồ. Mỗi phần tử chỉ có MỘT animation (keyframe theo mốc) để fill không đè nhau.
+    const seq = (e, pts, ease = EASE) => A(e, pts.map(([t, p]) => ({ offset: t / 6, easing: ease, ...p })), { at: t0, dur: 6, ease: 'linear' });
+    const C1 = 2.4, C2 = 4.5;                 // hai cú bấm
+    const PB = 'translate(1192px,94px)', PC = 'translate(1066px,94px)', P0 = 'translate(960px,600px)';
+    seq(el(`s6-b1-${k}`), [[0, ON], [C1, ON], [C1 + .15, OFF], [C2, OFF], [C2 + .15, ON], [6, ON]]);
+    seq(el(`s6-b2-${k}`), [[0, OFF], [C1, OFF], [C1 + .15, ON], [C2, ON], [C2 + .15, OFF], [6, OFF]]);
+    seq(el(`s6-ch${k}`), [[0, { opacity: 1 }], [C1 + .05, { opacity: 1 }], [C1 + .3, { opacity: 0 }], [C2 + .1, { opacity: 0 }], [C2 + .4, { opacity: 1 }], [6, { opacity: 1 }]]);
+    seq(el(`s6-tb${k}`), [[0, { opacity: 0 }], [C1 + .15, { opacity: 0 }], [C1 + .45, { opacity: 1 }], [C2 + .05, { opacity: 1 }], [C2 + .3, { opacity: 0 }], [6, { opacity: 0 }]]);
+    el(`s6-tb${k}`).querySelectorAll('.tr').forEach((r, i) => A(r, [{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { at: t0 + C1 + .15 + i * .03, dur: .3 }));
+    // con trỏ: vào -> "Bảng" -> bấm -> "Biểu đồ" -> bấm -> mờ đi
+    seq(el(`s6-cu${k}`), [[0, { transform: P0, opacity: 0 }], [1.5, { transform: P0, opacity: 0 }], [1.65, { transform: P0, opacity: 1 }],
+      [2.3, { transform: PB, opacity: 1 }], [3.9, { transform: PB, opacity: 1 }], [4.4, { transform: PC, opacity: 1 }],
+      [5.1, { transform: PC, opacity: 1 }], [5.4, { transform: PC, opacity: 0 }], [6, { transform: PC, opacity: 0 }]], 'cubic-bezier(.5,0,.2,1)');
+    const sc1 = { transform: 'scale(1)' }, sc2 = { transform: 'scale(.82)' };
+    seq(el(`s6-ci${k}`), [[0, sc1], [C1 - .1, sc1], [C1, sc2], [C1 + .12, sc1], [C2 - .1, sc1], [C2, sc2], [C2 + .12, sc1], [6, sc1]]);
+    const rp = (x, sc, o) => ({ transform: `translate(${x}px,86px) scale(${sc})`, opacity: o });
+    seq(el(`s6-rp${k}`), [[0, rp(1183, .3, 0)], [C1, rp(1183, .3, 0)], [C1 + .02, rp(1183, .3, 1)], [C1 + .5, rp(1183, 1.5, 0)],
+      [C2, rp(1053, .3, 0)], [C2 + .02, rp(1053, .3, 1)], [C2 + .5, rp(1053, 1.5, 0)], [6, rp(1053, 1.5, 0)]], 'ease-out');
+  });
+  // diễn hoạt dữ liệu
+  view.querySelectorAll('#s6-c0 .bar1').forEach((g, i) => A(g, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { at: .6 + i * .07, dur: .5 }));
+  const len = id => el(id).getTotalLength();
+  ['s6-plan', 's6-act'].forEach((id, j) => {
+    const L = len(id); el(id).style.strokeDasharray = id === 's6-plan' ? '' : `${L}`;
+    if (id === 's6-act') A(el(id), [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { at: 6.4, dur: 1.1, ease: 'cubic-bezier(.4,0,.2,1)' });
+  });
+  A(el('s6-plan'), [{ opacity: 0 }, { opacity: 1 }], { at: 6.3, dur: .5 });
+  A(el('s6-area'), [{ opacity: 0 }, { opacity: 1 }], { at: 7.2, dur: .5 });
+  view.querySelectorAll('#s6-c1 .pd').forEach((c, i) => show(c, 6.5 + (i % 12) * .08, .2));
+  A(view.querySelector('#s6-c1 .spi'), [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { at: 7.7, dur: .35 });
+  view.querySelectorAll('#s6-c2 .hc').forEach((c, i) => A(c, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { at: 12.4 + Math.floor(i / 5) * .08 + (i % 5) * .05, dur: .25 }));
+})();
+
+/* ---------- S7 phân quyền & tự host ---------- */
+(function () {
+  const sc = el('s7'), st = el('s7-stage');
+  chrome(sc, 'Dữ liệu ở máy chủ của bạn', 'Phân quyền đến từng hồ sơ, có nhật ký kiểm toán.');
+  st.innerHTML = `
+    <div class="card stat" style="left:0;top:50px;width:630px;height:240px"><div class="n" id="s7-n1">0</div><div class="u">vai trò người dùng</div></div>
+    <div class="card stat" style="left:670px;top:50px;width:630px;height:240px"><div class="n" id="s7-n2">0</div><div class="u">mã quyền</div></div>
+    <div class="pills">${['Nhật ký kiểm toán', 'Song ngữ VI / EN', 'Thương hiệu đơn vị', 'MinIO', 'Docker', 'Giấy phép MIT'].map((p, i) => `<div class="pill" id="s7-p${i}">${p}</div>`).join('')}</div>
+    <div class="card dark cta" id="s7-cta" style="left:0;top:470px;width:1300px;height:240px">
+      <div class="u1">DocManS · mã nguồn mở</div>
+      <div class="u2">github.com/thanhdotien278/DocManS</div>
+      <div class="u3">3tsmart.com/projects/docmans</div>
+    </div>`;
+  rise(el('s7-n1').parentNode, .3, .5, 20); rise(el('s7-n2').parentNode, .5, .5, 20);
+  ticks.push(t => { el('s7-n1').textContent = Math.round(easeOut(clamp((t - .4) / 1.0)) * 11); el('s7-n2').textContent = Math.round(easeOut(clamp((t - .6) / 1.0)) * 83); });
+  for (let i = 0; i < 6; i++) rise(el(`s7-p${i}`), 1.6 + i * .15, .4, 12);
+  rise(el('s7-cta'), 2.8, .6, 26);
+})();
+
+/* ---------- chọn cảnh theo ?scene=N ---------- */
+const want = new URLSearchParams(location.search).get('scene') || '1';
+document.getElementById('s' + want).classList.add('on');
+seek(0);
+</script>
+</body>
+</html>

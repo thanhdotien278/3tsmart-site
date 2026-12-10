@@ -1,0 +1,103 @@
+---
+// "Về DocManS": một đoạn giới thiệu và 3 ý chính.
+interface Props {
+  id?: string;
+}
+const { id = 'about' } = Astro.props;
+const points = [
+  {
+    title: 'Mỗi quyết định có người duyệt và có dấu vết',
+    titleEn: 'Every decision has an approver and a trail',
+    desc: 'Chuỗi trình duyệt 4 cấp; nhật ký kiểm toán ghi đăng nhập, thay đổi dữ liệu và quyết định.',
+    descEn: 'A 4-tier approval chain; the audit log records sign-ins, data changes and decisions.',
+  },
+  {
+    title: 'Dữ liệu nằm trên hạ tầng của đơn vị',
+    titleEn: 'Data stays on your infrastructure',
+    desc: 'Tự host bằng Docker; PostgreSQL và MinIO chạy trên máy chủ do bạn quản lý.',
+    descEn: 'Self-hosted with Docker; PostgreSQL and MinIO run on servers you manage.',
+  },
+  {
+    title: 'Song ngữ, mang tên đơn vị bạn',
+    titleEn: 'Bilingual, under your own name',
+    desc: 'Giao diện Việt / Anh; tên đơn vị, logo và số văn bản cấu hình theo từng nơi triển khai.',
+    descEn: 'Vietnamese / English UI; institution name, logo and document numbering are configured per deployment.',
+  },
+];
+---
+
+<section id={id} class="dm-gutter dm-sec" aria-labelledby={`${id}-title`}>
+  <div class="dm-wrap">
+    <div class="ab">
+      <div>
+        <p class="dm-eyebrow">
+          <span data-lang-en>About</span>
+          <span data-lang-vi>Giới thiệu</span>
+        </p>
+        <h2 class="dm-h2" id={`${id}-title`}>
+          <span data-lang-en>About DocManS</span>
+          <span data-lang-vi>Về DocManS</span>
+        </h2>
+        <p class="dm-sec-desc" data-lang-en>
+          DocManS manages research activity for academies, universities and research institutes: proposal intake, review,
+          approval, project execution, funding and final acceptance, in one system.
+        </p>
+        <p class="dm-sec-desc" data-lang-vi>
+          DocManS quản lý hoạt động khoa học cho học viện, trường đại học và viện nghiên cứu: tiếp nhận đề xuất, thẩm định,
+          phê duyệt, thực hiện đề tài, kinh phí và nghiệm thu, trong một hệ thống.
+        </p>
+      </div>
+      <ul class="ab-points">
+        {points.map((p) => (
+          <li>
+            <h3 class="ab-title">
+              <span data-lang-en>{p.titleEn}</span>
+              <span data-lang-vi>{p.title}</span>
+            </h3>
+            <p class="ab-desc">
+              <span data-lang-en>{p.descEn}</span>
+              <span data-lang-vi>{p.desc}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .ab {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: start;
+    }
+  }
+  .ab-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--dm-sep);
+  }
+  .ab-points li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--dm-sep);
+  }
+  .ab-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .ab-desc {
+    margin: 6px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--dm-fg-2);
+    text-wrap: pretty;
+  }
+</style>

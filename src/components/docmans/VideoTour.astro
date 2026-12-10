@@ -1,0 +1,209 @@
+---
+// Video giới thiệu DocManS kèm danh sách chương: bấm chương để tua tới mốc đó.
+import { DOCMANS_CHAPTERS, DOCMANS_VIDEO } from '../../data/docmans';
+
+interface Props {
+  id?: string;
+}
+const { id = 'video' } = Astro.props;
+---
+
+<section id={id} class="dm-gutter dm-sec" aria-labelledby={`${id}-title`}>
+  <div class="dm-wrap">
+    <div class="dm-sec-head">
+      <p class="dm-eyebrow">
+        <span data-lang-en>Product tour · 1 minute</span>
+        <span data-lang-vi>Video giới thiệu · 1 phút</span>
+      </p>
+      <h2 class="dm-h2" id={`${id}-title`}>
+        <span data-lang-en>From proposal to final acceptance</span>
+        <span data-lang-vi>Từ đề xuất đến nghiệm thu</span>
+      </h2>
+    </div>
+
+    <div class="vt" data-video-tour>
+      <div class="vt-player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={DOCMANS_VIDEO.poster}
+          width="1920"
+          height="1080"
+          data-vt-video
+        >
+          <source src={DOCMANS_VIDEO.src} type="video/mp4" />
+        </video>
+        <p class="vt-note" data-lang-en>On-screen text is in Vietnamese · background music only, no narration.</p>
+        <p class="vt-note" data-lang-vi>Chữ trên màn hình bằng tiếng Việt · chỉ có nhạc nền, không thuyết minh.</p>
+      </div>
+
+      <ol class="vt-list">
+        {DOCMANS_CHAPTERS.map((c, i) => (
+          <li>
+            <button type="button" class="vt-ch" data-vt-start={c.start} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="vt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="vt-text">
+                <span class="vt-title">
+                  <span data-lang-en>{c.titleEn}</span>
+                  <span data-lang-vi>{c.title}</span>
+                </span>
+                <span class="vt-desc">
+                  <span data-lang-en>{c.descEn}</span>
+                  <span data-lang-vi>{c.desc}</span>
+                </span>
+              </span>
+              <time class="vt-time" datetime={`PT${c.start}S`}>{c.clock}</time>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-tour]').forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>('[data-vt-video]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-vt-start]'));
+    if (!video || !buttons.length) return;
+    const starts = buttons.map((b) => Number(b.dataset.vtStart));
+
+    const mark = (idx: number) =>
+      buttons.forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+
+    const seek = (t: number) => {
+      // play() phải gọi ngay trong cú bấm (iOS Safari chặn play() sau một sự kiện chờ)
+      video.play().catch(() => {});
+      // Chưa có metadata thì chưa đặt currentTime được: đợi loadedmetadata
+      if (video.readyState >= 1) video.currentTime = t;
+      else video.addEventListener('loadedmetadata', () => (video.currentTime = t), { once: true });
+    };
+
+    buttons.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        mark(i);
+        seek(starts[i]);
+      }),
+    );
+
+    video.addEventListener('timeupdate', () => {
+      let idx = 0;
+      for (let i = 0; i < starts.length; i++) if (video.currentTime >= starts[i] - 0.05) idx = i;
+      if (buttons[idx]?.getAttribute('aria-current') !== 'true') mark(idx);
+    });
+  });
+</script>
+
+<style>
+  .vt {
+    margin-top: 32px;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .vt {
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
+    }
+  }
+
+  .vt-player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 1px solid var(--dm-sep);
+    background: var(--dm-surface);
+    box-shadow: var(--dm-shadow-win);
+  }
+  .vt-note {
+    margin: 12px 0 0;
+    font-size: 0.8125rem;
+    color: var(--dm-fg-3);
+  }
+
+  .vt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .vt-ch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--dm-fg);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .vt-ch:hover {
+    background: var(--dm-quiet);
+  }
+  .vt-ch:focus-visible {
+    outline: 2px solid var(--dm-accent);
+    outline-offset: 2px;
+  }
+  .vt-ch[aria-current='true'] {
+    background: var(--dm-accent-tint);
+  }
+
+  .vt-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: var(--dm-quiet);
+    color: var(--dm-fg-2);
+  }
+  .vt-ch[aria-current='true'] .vt-num {
+    background: var(--dm-accent);
+    color: var(--dm-accent-fg);
+  }
+
+  .vt-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .vt-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .vt-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--dm-fg-2);
+    text-wrap: pretty;
+  }
+  .vt-time {
+    padding-top: 5px;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--dm-fg-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vt-ch {
+      transition: none;
+    }
+  }
+</style>

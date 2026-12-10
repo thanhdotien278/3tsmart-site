@@ -1,0 +1,132 @@
+---
+// Liên hệ qua GitHub (Issues cho lỗi/đề xuất, Discussions cho hỏi đáp); không công khai email.
+interface Props {
+  repoUrl: string;
+  id?: string;
+}
+const { repoUrl, id = 'contact' } = Astro.props;
+const channels = [
+  {
+    href: `${repoUrl}/discussions`,
+    title: 'Hỏi đáp & trao đổi',
+    titleEn: 'Questions & discussion',
+    desc: 'Hỏi về cài đặt, quy trình hoặc cách áp dụng cho đơn vị của bạn.',
+    descEn: 'Ask about installation, workflows or adapting DocManS for your institution.',
+    cta: 'Mở GitHub Discussions',
+    ctaEn: 'Open GitHub Discussions',
+  },
+  {
+    href: `${repoUrl}/issues`,
+    title: 'Báo lỗi & đề xuất tính năng',
+    titleEn: 'Bugs & feature requests',
+    desc: 'Mở issue kèm các bước tái hiện, hoặc mô tả nhu cầu nghiệp vụ còn thiếu.',
+    descEn: 'Open an issue with reproduction steps, or describe a workflow you need.',
+    cta: 'Mở GitHub Issues',
+    ctaEn: 'Open GitHub Issues',
+  },
+];
+---
+
+<section id={id} class="dm-gutter dm-sec" aria-labelledby={`${id}-title`}>
+  <div class="dm-wrap">
+    <div class="ct">
+      <div class="ct-head">
+        <p class="dm-eyebrow">
+          <span data-lang-en>Contact</span>
+          <span data-lang-vi>Liên hệ</span>
+        </p>
+        <h2 class="dm-h2" id={`${id}-title`}>
+          <span data-lang-en>Get in touch on GitHub</span>
+          <span data-lang-vi>Liên hệ qua GitHub</span>
+        </h2>
+        <p class="dm-sec-desc" data-lang-en>
+          Questions and requests go through the DocManS repository, so answers stay public and help the next institution too.
+        </p>
+        <p class="dm-sec-desc" data-lang-vi>
+          Câu hỏi và yêu cầu được trao đổi công khai trên repo DocManS, để câu trả lời giúp được cả những đơn vị đến sau.
+        </p>
+      </div>
+      <div class="ct-grid">
+        {channels.map((c) => (
+          <a href={c.href} rel="noopener noreferrer" class="ct-card">
+            <span class="ct-title">
+              <span data-lang-en>{c.titleEn}</span>
+              <span data-lang-vi>{c.title}</span>
+            </span>
+            <span class="ct-desc">
+              <span data-lang-en>{c.descEn}</span>
+              <span data-lang-vi>{c.desc}</span>
+            </span>
+            <span class="ct-cta">
+              <span data-lang-en>{c.ctaEn} →</span>
+              <span data-lang-vi>{c.cta} →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    .ct {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: 48px;
+    }
+  }
+  .ct-grid {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .ct-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ct-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--dm-sep);
+    background: var(--dm-card);
+    color: var(--dm-fg);
+    text-decoration: none;
+    transition: border-color 160ms ease;
+  }
+  .ct-card:hover {
+    border-color: var(--dm-accent);
+  }
+  .ct-card:focus-visible {
+    outline: 2px solid var(--dm-accent);
+    outline-offset: 2px;
+  }
+  .ct-title {
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .ct-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--dm-fg-2);
+    flex: 1;
+  }
+  .ct-cta {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dm-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct-card {
+      transition: none;
+    }
+  }
+</style>

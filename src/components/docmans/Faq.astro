@@ -1,0 +1,117 @@
+---
+// Câu hỏi thường gặp về DocManS (dạng mở/đóng, song ngữ).
+import { docmansFaq } from '../../data/docmans';
+
+interface Props {
+  repoUrl: string;
+  id?: string;
+}
+const { repoUrl, id = 'faq' } = Astro.props;
+const items = docmansFaq(repoUrl);
+---
+
+<section id={id} class="dm-gutter dm-sec" aria-labelledby={`${id}-title`}>
+  <div class="dm-wrap faq-wrap">
+    <div class="dm-sec-head">
+      <p class="dm-eyebrow">FAQ</p>
+      <h2 class="dm-h2" id={`${id}-title`}>
+        <span data-lang-en>Frequently asked questions</span>
+        <span data-lang-vi>Câu hỏi thường gặp</span>
+      </h2>
+    </div>
+
+    <div class="faq-list">
+      {items.map((it) => (
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span data-lang-en>{it.qEn}</span>
+              <span data-lang-vi>{it.q}</span>
+            </span>
+            <svg class="faq-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="faq-a">
+            <p>
+              <span data-lang-en>{it.aEn}</span>
+              <span data-lang-vi>{it.a}</span>
+            </p>
+            {it.link && (
+              <a href={it.link.href} rel="noopener noreferrer" class="faq-link">
+                <span data-lang-en>{it.link.labelEn} →</span>
+                <span data-lang-vi>{it.link.label} →</span>
+              </a>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    margin-top: 28px;
+    border-top: 1px solid var(--dm-sep);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--dm-sep);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 4px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--dm-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .faq-icon {
+    flex: none;
+    color: var(--dm-fg-3);
+    transition: transform 160ms ease;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(180deg);
+  }
+  .faq-a {
+    padding: 0 4px 20px;
+    max-width: 68ch;
+  }
+  .faq-a p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--dm-fg-2);
+    text-wrap: pretty;
+  }
+  .faq-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dm-accent);
+    text-decoration: none;
+  }
+  .faq-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon {
+      transition: none;
+    }
+  }
+</style>
