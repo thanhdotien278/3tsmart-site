@@ -1,0 +1,24 @@
+---
+// Ảnh chụp thực tế trong khung trình duyệt, tự đổi bản sáng/tối theo theme của site.
+import { shot } from '../../data/englishmaterials';
+
+interface Props {
+  name: string;
+  alt: string;
+  route?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, route, eager = false, class: className } = Astro.props;
+const src = shot(name);
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<figure class:list={['em-frame', className]} style="margin: 0">
+  <div class="em-frame-bar" aria-hidden="true">
+    <span class="em-dots"><i></i><i></i><i></i></span>
+    {route && <span class="em-url">englishmaterials · {route}</span>}
+  </div>
+  <img class="em-img-light" src={src.light} alt={alt} width="1920" height="1200" loading={loading} decoding="async" />
+  <img class="em-img-dark" src={src.dark} alt={alt} width="1920" height="1200" loading={loading} decoding="async" />
+</figure>

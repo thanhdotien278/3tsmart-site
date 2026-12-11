@@ -8,10 +8,10 @@ order: 2
 stack: [Next.js 16, TypeScript, PostgreSQL 16, Drizzle ORM, Better Auth, Tailwind 4]
 homepage: https://github.com/thanhdotien278/EnglishMaterials/releases
 screenshots:
-  - /screenshots/englishmaterials-home.webp
-  - /screenshots/englishmaterials-results-detail.webp
-  - /screenshots/englishmaterials-annotated-essay.webp
-  - /screenshots/englishmaterials-teacher-grading.webp
+  - /screenshots/englishmaterials/courses-light.webp
+  - /screenshots/englishmaterials/results-light.webp
+  - /screenshots/englishmaterials/grading-light.webp
+  - /screenshots/englishmaterials/reports-light.webp
 ---
 
 EnglishMaterials thay thế các trang tĩnh rời rạc, mật khẩu dùng chung và bảng chấm điểm thủ công bằng một nền tảng web tự host thống nhất — song ngữ Việt/Anh, chế độ sáng/tối học thuật, phát hành dưới giấy phép MIT.

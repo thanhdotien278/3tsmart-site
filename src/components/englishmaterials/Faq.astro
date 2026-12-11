@@ -1,0 +1,91 @@
+---
+// Câu hỏi thường gặp về EnglishMaterials (details/summary, không cần JS).
+import { EM_FAQ } from '../../data/englishmaterials';
+---
+
+<section id="faq" class="em-gutter em-sec" aria-labelledby="faq-title">
+  <div class="em-wrap emfaq">
+    <div class="em-sec-head em-reveal">
+      <p class="em-eyebrow">FAQ</p>
+      <h2 class="em-h2" id="faq-title">
+        <span data-lang-vi>Câu hỏi thường gặp</span>
+        <span data-lang-en>Frequently asked questions</span>
+      </h2>
+    </div>
+
+    <div class="emfaq-list em-reveal">
+      {EM_FAQ.map((item, i) => (
+        <details class="emfaq-item" open={i === 0}>
+          <summary>
+            <span>
+              <span data-lang-vi>{item.q.vi}</span>
+              <span data-lang-en>{item.q.en}</span>
+            </span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <p>
+            <span data-lang-vi>{item.a.vi}</span>
+            <span data-lang-en>{item.a.en}</span>
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .emfaq {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    .emfaq {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: 48px;
+      align-items: start;
+    }
+  }
+
+  .emfaq-list {
+    border-top: 1px solid var(--em-sep);
+  }
+  .emfaq-item {
+    border-bottom: 1px solid var(--em-sep);
+  }
+  .emfaq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+  .emfaq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .emfaq-item summary:hover {
+    color: var(--em-accent);
+  }
+  .emfaq-item summary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--em-fg-3);
+    transition: transform 200ms ease;
+  }
+  .emfaq-item[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .emfaq-item p {
+    margin: 0;
+    padding: 0 36px 22px 0;
+    font-size: 0.9875rem;
+    line-height: 1.65;
+    color: var(--em-fg-2);
+    text-wrap: pretty;
+  }
+</style>

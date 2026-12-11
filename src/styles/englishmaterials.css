@@ -1,0 +1,205 @@
+/* EnglishMaterials: bảng màu và style cho /projects/englishmaterials và src/components/englishmaterials/.
+   Màu theo thương hiệu sản phẩm (tím học thuật + vàng). Hero luôn nền tối; các phần sau theo theme của site. */
+.em-page {
+  --em-ink: #1b0f33;
+  --em-ink-2: #2a1650;
+  --em-gold: #f4c45a;
+  --em-gold-2: #e8a93a;
+  --em-violet: #a78bfa;
+  --em-surface: #f5f3fa;
+  --em-card: #ffffff;
+  --em-sep: rgba(45, 22, 90, 0.12);
+  --em-fg: var(--fg);
+  --em-fg-2: #4f4863;
+  --em-fg-3: #6b6480;
+  --em-accent: #6d28d9;
+  --em-accent-hover: #5b21b6;
+  --em-accent-fg: #ffffff;
+  --em-accent-tint: rgba(109, 40, 217, 0.08);
+  --em-quiet: #ece8f5;
+  --em-shadow: 0 1px 2px rgba(27, 15, 51, 0.06), 0 18px 44px rgba(27, 15, 51, 0.12);
+  --em-term-bg: #17111f;
+  --em-term-fg: #e9e4f2;
+  color: var(--em-fg);
+}
+
+[data-theme='dark'] .em-page {
+  --em-surface: #120c1d;
+  --em-card: #1a1228;
+  --em-sep: rgba(237, 230, 255, 0.11);
+  --em-fg-2: #bdb4d1;
+  --em-fg-3: #9a91ae;
+  --em-accent: #b79cff;
+  --em-accent-hover: #cdb9ff;
+  --em-accent-fg: #170b2c;
+  --em-accent-tint: rgba(183, 156, 255, 0.12);
+  --em-quiet: #241a35;
+  --em-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+/* Ảnh sáng/tối theo theme của site */
+[data-theme='dark'] .em-page .em-img-light,
+:root:not([data-theme='dark']) .em-page .em-img-dark {
+  display: none;
+}
+
+.em-gutter {
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+.em-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.em-sec {
+  padding-top: 88px;
+}
+.em-sec[id] {
+  scroll-margin-top: 72px;
+}
+.em-sec-end {
+  padding-bottom: 104px;
+}
+@media (min-width: 768px) {
+  .em-sec {
+    padding-top: 116px;
+  }
+  .em-sec-end {
+    padding-bottom: 128px;
+  }
+}
+
+.em-sec-head {
+  max-width: 720px;
+}
+.em-sec-head-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.em-eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--em-accent);
+}
+
+.em-h2 {
+  margin: 10px 0 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.625rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.em-lead {
+  margin: 14px 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--em-fg-2);
+  text-wrap: pretty;
+}
+
+/* Nút */
+.em-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+.em-btn:active {
+  transform: translateY(1px);
+}
+.em-btn-primary {
+  background: var(--em-accent);
+  color: var(--em-accent-fg);
+}
+.em-btn-primary:hover {
+  background: var(--em-accent-hover);
+}
+.em-btn-outline {
+  border: 1px solid var(--em-sep);
+  background: var(--em-card);
+  color: var(--em-fg);
+}
+.em-btn-outline:hover {
+  border-color: var(--em-accent);
+}
+
+/* Khung trình duyệt chứa ảnh chụp */
+.em-frame {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--em-sep);
+  background: var(--em-card);
+  box-shadow: var(--em-shadow);
+}
+.em-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--em-sep);
+  background: var(--em-quiet);
+}
+.em-dots {
+  display: flex;
+  gap: 6px;
+}
+.em-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--em-sep);
+}
+.em-url {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--em-fg-3);
+}
+.em-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+/* Hiện dần khi cuộn tới (chỉ khi có JS: script thêm .em-js vào .em-page) */
+.em-js .em-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.em-js .em-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .em-js .em-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

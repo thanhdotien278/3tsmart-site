@@ -1,0 +1,230 @@
+---
+// Video giới thiệu EnglishMaterials (1 phút) kèm danh sách chương: bấm chương để tua tới mốc đó.
+import { EM_CHAPTERS, EM_VIDEO, fmtTime } from '../../data/englishmaterials';
+
+interface Props {
+  id?: string;
+}
+const { id = 'video' } = Astro.props;
+---
+
+<section id={id} class="em-gutter em-sec" aria-labelledby={`${id}-title`}>
+  <div class="em-wrap">
+    <div class="em-sec-head em-sec-head-center em-reveal">
+      <p class="em-eyebrow">
+        <span data-lang-vi>Video giới thiệu · 1 phút</span>
+        <span data-lang-en>Product tour · 1 minute</span>
+      </p>
+      <h2 class="em-h2" id={`${id}-title`}>
+        <span data-lang-vi>Từ tài liệu đến bảng điểm</span>
+        <span data-lang-en>From course materials to the gradebook</span>
+      </h2>
+    </div>
+
+    <div class="emvt em-reveal" data-em-video-tour>
+      <div class="emvt-player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={EM_VIDEO.poster}
+          width="1920"
+          height="1080"
+          data-emvt-video
+        >
+          <source src={EM_VIDEO.src} type="video/mp4" />
+        </video>
+      </div>
+
+      <ol class="emvt-list">
+        {EM_CHAPTERS.map((c, i) => (
+          <li>
+            <button type="button" class="emvt-ch" data-emvt-start={c.start} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="emvt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="emvt-text">
+                <span class="emvt-title">
+                  <span data-lang-vi>{c.title.vi}</span>
+                  <span data-lang-en>{c.title.en}</span>
+                </span>
+                <span class="emvt-desc">
+                  <span data-lang-vi>{c.desc.vi}</span>
+                  <span data-lang-en>{c.desc.en}</span>
+                </span>
+              </span>
+              <span class="emvt-time">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor" /></svg>
+                {fmtTime(c.start)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="emvt-note">
+      <span data-lang-vi>Chữ trên màn hình bằng tiếng Việt · chỉ có nhạc nền, không thuyết minh.</span>
+      <span data-lang-en>On-screen text is in Vietnamese · background music only, no narration.</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-em-video-tour]').forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>('[data-emvt-video]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-emvt-start]'));
+    if (!video || !buttons.length) return;
+    const starts = buttons.map((b) => Number(b.dataset.emvtStart));
+
+    const mark = (idx: number) =>
+      buttons.forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+
+    const seek = (t: number) => {
+      // play() phải gọi ngay trong cú bấm (iOS Safari chặn play() sau một sự kiện chờ)
+      video.play().catch(() => {});
+      // Chưa có metadata thì chưa đặt currentTime được: đợi loadedmetadata
+      if (video.readyState >= 1) video.currentTime = t;
+      else video.addEventListener('loadedmetadata', () => (video.currentTime = t), { once: true });
+    };
+
+    buttons.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        mark(i);
+        seek(starts[i]);
+      }),
+    );
+
+    video.addEventListener('timeupdate', () => {
+      let idx = 0;
+      for (let i = 0; i < starts.length; i++) if (video.currentTime >= starts[i] - 0.05) idx = i;
+      if (buttons[idx]?.getAttribute('aria-current') !== 'true') mark(idx);
+    });
+  });
+</script>
+
+<style>
+  .emvt {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 22px;
+    border: 1px solid var(--em-sep);
+    background: var(--em-surface);
+  }
+  @media (min-width: 1024px) {
+    .emvt {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+    }
+  }
+
+  .emvt-player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #120b1f;
+    box-shadow: var(--em-shadow);
+  }
+
+  .emvt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .emvt-ch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--em-fg);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .emvt-ch:hover {
+    background: var(--em-quiet);
+  }
+  .emvt-ch:focus-visible {
+    outline: 2px solid var(--em-accent);
+    outline-offset: 2px;
+  }
+  .emvt-ch[aria-current='true'] {
+    background: var(--em-card);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .emvt-num {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--em-fg-3);
+  }
+  .emvt-ch[aria-current='true'] .emvt-num {
+    color: var(--em-accent);
+  }
+
+  .emvt-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .emvt-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .emvt-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--em-fg-2);
+    text-wrap: pretty;
+  }
+
+  .emvt-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--em-sep);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--em-fg-2);
+  }
+  .emvt-time svg {
+    width: 10px;
+    height: 10px;
+  }
+  .emvt-ch[aria-current='true'] .emvt-time {
+    border-color: transparent;
+    background: var(--em-accent-tint);
+    color: var(--em-accent);
+  }
+
+  .emvt-note {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--em-fg-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emvt-ch {
+      transition: none;
+    }
+  }
+</style>
