@@ -4,6 +4,7 @@
 @import '@fontsource/be-vietnam-pro/700.css';
 
 :root {
+  color-scheme: light;
   --bg: #fafaf9;
   --fg: #18181b;
   --muted: #52525b;
@@ -17,20 +18,20 @@
   --code-border: #27272a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #09090b;
-    --fg: #f4f4f5;
-    --muted: #a1a1aa;
-    --card: #121215;
-    --line: #27272a;
-    --accent: #fb923c;
-    --accent-fg: #09090b;
-    --accent-soft: rgba(251, 146, 60, 0.12);
-    --code-bg: #0f0f12;
-    --code-fg: #e4e4e7;
-    --code-border: #27272a;
-  }
+/* Theme: data-theme do script đầu trang đặt (localStorage hoặc theo hệ điều hành). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --card: #121215;
+  --line: #27272a;
+  --accent: #fb923c;
+  --accent-fg: #09090b;
+  --accent-soft: rgba(251, 146, 60, 0.12);
+  --code-bg: #0f0f12;
+  --code-fg: #e4e4e7;
+  --code-border: #27272a;
 }
 
 @theme inline {

@@ -53,7 +53,6 @@ const { id = 'video' } = Astro.props;
                   <span data-lang-vi>{c.desc}</span>
                 </span>
               </span>
-              <time class="vt-time" datetime={`PT${c.start}S`}>{c.clock}</time>
             </button>
           </li>
         ))}
@@ -137,7 +136,7 @@ const { id = 'video' } = Astro.props;
   .vt-ch {
     width: 100%;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 14px;
     align-items: start;
     padding: 11px 12px;
@@ -193,12 +192,6 @@ const { id = 'video' } = Astro.props;
     line-height: 1.45;
     color: var(--dm-fg-2);
     text-wrap: pretty;
-  }
-  .vt-time {
-    padding-top: 5px;
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--dm-fg-3);
   }
 
   @media (prefers-reduced-motion: reduce) {

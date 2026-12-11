@@ -28,7 +28,7 @@ const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +39,16 @@ const currentYear = new Date().getFullYear();
           document.documentElement.dataset.lang = saved;
           document.documentElement.lang = saved;
         }
+      } catch {}
+      try {
+        var savedTheme = localStorage.getItem('3tsmart-theme');
+        var theme =
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
     <title>{fullTitleEn}</title>
@@ -90,25 +100,29 @@ const currentYear = new Date().getFullYear();
           <div
             role="group"
             aria-label="Language switcher"
-            class="ml-1 inline-flex items-center rounded-lg border border-line bg-card p-0.5 text-xs font-semibold"
+            class="ml-1 inline-flex items-center gap-0.5 rounded-lg border border-line bg-card py-0.5 pl-2 pr-0.5 text-xs font-semibold"
           >
-            <button
-              type="button"
-              data-set-lang="en"
-              aria-pressed="true"
-              class="cursor-pointer rounded-md px-2 py-1 text-muted transition-colors hover:text-fg"
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              data-set-lang="vi"
-              aria-pressed="false"
-              class="cursor-pointer rounded-md px-2 py-1 text-muted transition-colors hover:text-fg"
-            >
-              VI
-            </button>
+            <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
+            </svg>
+            <button type="button" data-set-lang="vi" aria-pressed="false" class="cursor-pointer rounded-md px-1.5 py-1 text-muted transition-colors hover:text-fg">VI</button>
+            <span class="text-muted/50" aria-hidden="true">/</span>
+            <button type="button" data-set-lang="en" aria-pressed="true" class="cursor-pointer rounded-md px-1.5 py-1 text-muted transition-colors hover:text-fg">EN</button>
           </div>
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle color theme"
+            class="ml-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition-colors hover:border-accent/60"
+          >
+            <svg data-theme-icon="light" class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg data-theme-icon="dark" class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span data-theme-label>Light</span>
+          </button>
           <a
             href="https://github.com/thanhdotien278"
             rel="noopener"
@@ -154,6 +168,27 @@ const currentYear = new Date().getFullYear();
           if (title) document.title = title;
         }
         applyLang(root.dataset.lang || 'en');
+        var themeBtn = document.querySelector('[data-theme-toggle]');
+        function applyTheme(theme) {
+          var next = theme === 'dark' ? 'dark' : 'light';
+          root.dataset.theme = next;
+          if (!themeBtn) return;
+          themeBtn.querySelector('[data-theme-label]').textContent = next === 'dark' ? 'Dark' : 'Light';
+          themeBtn.querySelectorAll('[data-theme-icon]').forEach(function (icon) {
+            icon.style.display = icon.dataset.themeIcon === next ? '' : 'none';
+          });
+          themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        applyTheme(root.dataset.theme);
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('3tsmart-theme', next);
+            } catch {}
+            applyTheme(next);
+          });
+        }
         buttons.forEach(function (btn) {
           btn.addEventListener('click', function () {
             var next = btn.dataset.setLang === 'vi' ? 'vi' : 'en';
