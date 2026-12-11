@@ -1,0 +1,21 @@
+---
+// Ảnh chụp báo cáo HTML (gdc report) trong khung trình duyệt, tự đổi bản sáng/tối theo theme của site.
+import { reportShot } from '../../data/gdc';
+
+interface Props {
+  eager?: boolean;
+}
+const { eager = false } = Astro.props;
+const alt =
+  'Báo cáo HTML của gdc: thẻ tổng quan, biểu đồ vành khuyên theo dịch vụ, thanh xếp chồng từng tài khoản và bảng lọc theo nhóm';
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<figure class="gdc-frame">
+  <div class="gdc-frame-bar" aria-hidden="true">
+    <span class="gdc-dots"><i></i><i></i><i></i></span>
+    <span class="gdc-url">gdc-report.html</span>
+  </div>
+  <img class="gdc-img-light" src={reportShot.light} alt={alt} width="1440" height="1023" loading={loading} decoding="async" />
+  <img class="gdc-img-dark" src={reportShot.dark} alt={alt} width="1440" height="1023" loading={loading} decoding="async" />
+</figure>

@@ -1,0 +1,237 @@
+---
+// Video giới thiệu GDC Storage Check (hơn 1 phút) kèm danh sách chương: bấm chương để tua tới mốc đó.
+import { GDC_CHAPTERS, GDC_VIDEO } from '../../data/gdc';
+
+interface Props {
+  id?: string;
+}
+const { id = 'video' } = Astro.props;
+const secs = Math.round(GDC_VIDEO.duration);
+---
+
+<section id={id} class="gdc-gutter gdc-sec" aria-labelledby={`${id}-title`}>
+  <div class="gdc-wrap">
+    <div class="gdc-sec-head gdc-sec-head-center gdc-reveal">
+      <p class="gdc-eyebrow">
+        <span data-lang-vi>Video giới thiệu · hơn 1 phút</span>
+        <span data-lang-en>Product tour · just over a minute</span>
+      </p>
+      <h2 class="gdc-h2" id={`${id}-title`}>
+        <span data-lang-vi>Từ rắc rối đến báo cáo, trong {secs} giây</span>
+        <span data-lang-en>From headache to report in {secs} seconds</span>
+      </h2>
+    </div>
+
+    <div class="gvt gdc-reveal" data-gdc-video-tour>
+      <div class="gvt-player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={GDC_VIDEO.poster}
+          width="1920"
+          height="1080"
+          data-gdc-video
+          data-src-vi={GDC_VIDEO.vi.src}
+          data-src-en={GDC_VIDEO.en.src}
+          data-poster-vi={GDC_VIDEO.vi.poster}
+          data-poster-en={GDC_VIDEO.en.poster}
+        >
+        </video>
+        <noscript>
+          <video controls playsinline preload="metadata" poster={GDC_VIDEO.poster} src={GDC_VIDEO.src} width="1920" height="1080"></video>
+        </noscript>
+      </div>
+
+      <ol class="gvt-list">
+        {GDC_CHAPTERS.map((c, i) => (
+          <li>
+            <button type="button" class="gvt-ch" data-gdc-start={c.start} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="gvt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="gvt-text">
+                <span class="gvt-title">
+                  <span data-lang-vi>{c.title.vi}</span>
+                  <span data-lang-en>{c.title.en}</span>
+                </span>
+                <span class="gvt-desc">
+                  <span data-lang-vi>{c.desc.vi}</span>
+                  <span data-lang-en>{c.desc.en}</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="gvt-note">
+      <span data-lang-vi>Chữ trên màn hình theo ngôn ngữ của trang · số liệu là dữ liệu demo · chỉ có nhạc nền, không thuyết minh.</span>
+      <span data-lang-en>On-screen text follows the page language · all figures are demo data · background music only, no narration.</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gdc-video-tour]').forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>('[data-gdc-video]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-gdc-start]'));
+    if (!video || !buttons.length) return;
+    const starts = buttons.map((b) => Number(b.dataset.gdcStart));
+
+    // Hai bản video (vi/en) cùng mốc chương: đổi ngôn ngữ trang thì đổi nguồn, giữ vị trí và trạng thái phát
+    const root_html = document.documentElement;
+    let current = '';
+    const applyLang = () => {
+      const lang = root_html.dataset.lang === 'vi' ? 'vi' : 'en';
+      if (lang === current) return;
+      const first = current === '';
+      const at = video.currentTime;
+      const wasPlaying = !first && !video.paused && !video.ended;
+      current = lang;
+      video.poster = video.dataset[lang === 'vi' ? 'posterVi' : 'posterEn'] ?? video.poster;
+      video.src = video.dataset[lang === 'vi' ? 'srcVi' : 'srcEn'] ?? '';
+      if (first) return;
+      video.addEventListener(
+        'loadedmetadata',
+        () => {
+          video.currentTime = at;
+          if (wasPlaying) video.play().catch(() => {});
+        },
+        { once: true },
+      );
+    };
+    applyLang();
+    new MutationObserver(applyLang).observe(root_html, { attributes: true, attributeFilter: ['data-lang'] });
+
+    const mark = (idx: number) =>
+      buttons.forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+
+    const seek = (t: number) => {
+      // play() phải gọi ngay trong cú bấm (iOS Safari chặn play() sau một sự kiện chờ)
+      video.play().catch(() => {});
+      // Chưa có metadata thì chưa đặt currentTime được: đợi loadedmetadata
+      if (video.readyState >= 1) video.currentTime = t;
+      else video.addEventListener('loadedmetadata', () => (video.currentTime = t), { once: true });
+    };
+
+    buttons.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        mark(i);
+        seek(starts[i]);
+      }),
+    );
+
+    video.addEventListener('timeupdate', () => {
+      let idx = 0;
+      for (let i = 0; i < starts.length; i++) if (video.currentTime >= starts[i] - 0.05) idx = i;
+      if (buttons[idx]?.getAttribute('aria-current') !== 'true') mark(idx);
+    });
+  });
+</script>
+
+<style>
+  .gvt {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 22px;
+    border: 1px solid var(--g-sep);
+    background: var(--g-surface);
+  }
+  @media (min-width: 1024px) {
+    .gvt {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+    }
+  }
+
+  .gvt-player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #0a0c11;
+    box-shadow: var(--g-shadow);
+  }
+
+  .gvt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .gvt-ch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--g-fg);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .gvt-ch:hover {
+    background: var(--g-quiet);
+  }
+  .gvt-ch:focus-visible {
+    outline: 2px solid var(--g-accent);
+    outline-offset: 2px;
+  }
+  .gvt-ch[aria-current='true'] {
+    background: var(--g-card);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .gvt-num {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--g-fg-3);
+  }
+  .gvt-ch[aria-current='true'] .gvt-num {
+    color: var(--g-accent);
+  }
+
+  .gvt-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .gvt-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .gvt-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--g-fg-2);
+    text-wrap: pretty;
+  }
+
+
+  .gvt-note {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--g-fg-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gvt-ch {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+{
+  "duration": 76,
+  "chapters": [
+    {
+      "title": "Giới thiệu",
+      "start": 0
+    },
+    {
+      "title": "Đăng nhập một lần",
+      "start": 20
+    },
+    {
+      "title": "Kiểm tra song song",
+      "start": 28
+    },
+    {
+      "title": "Chi tiết từng dịch vụ",
+      "start": 38
+    },
+    {
+      "title": "Sắp xếp & nhóm",
+      "start": 46
+    },
+    {
+      "title": "JSON & CSV",
+      "start": 52
+    },
+    {
+      "title": "Báo cáo trực quan",
+      "start": 58
+    },
+    {
+      "title": "Bảo mật & sao lưu",
+      "start": 68
+    }
+  ]
+}

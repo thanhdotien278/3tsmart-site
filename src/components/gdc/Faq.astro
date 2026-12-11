@@ -1,0 +1,91 @@
+---
+// Câu hỏi thường gặp về EnglishMaterials (details/summary, không cần JS).
+import { GDC_FAQ } from '../../data/gdc';
+---
+
+<section id="faq" class="gdc-gutter gdc-sec" aria-labelledby="faq-title">
+  <div class="gdc-wrap gfaq">
+    <div class="gdc-sec-head gdc-reveal">
+      <p class="gdc-eyebrow">FAQ</p>
+      <h2 class="gdc-h2" id="faq-title">
+        <span data-lang-vi>Câu hỏi thường gặp</span>
+        <span data-lang-en>Frequently asked questions</span>
+      </h2>
+    </div>
+
+    <div class="gfaq-list gdc-reveal">
+      {GDC_FAQ.map((item, i) => (
+        <details class="gfaq-item" open={i === 0}>
+          <summary>
+            <span>
+              <span data-lang-vi>{item.q.vi}</span>
+              <span data-lang-en>{item.q.en}</span>
+            </span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <p>
+            <span data-lang-vi>{item.a.vi}</span>
+            <span data-lang-en>{item.a.en}</span>
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gfaq {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    .gfaq {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: 48px;
+      align-items: start;
+    }
+  }
+
+  .gfaq-list {
+    border-top: 1px solid var(--g-sep);
+  }
+  .gfaq-item {
+    border-bottom: 1px solid var(--g-sep);
+  }
+  .gfaq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+  .gfaq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .gfaq-item summary:hover {
+    color: var(--g-accent);
+  }
+  .gfaq-item summary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--g-fg-3);
+    transition: transform 200ms ease;
+  }
+  .gfaq-item[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .gfaq-item p {
+    margin: 0;
+    padding: 0 36px 22px 0;
+    font-size: 0.9875rem;
+    line-height: 1.65;
+    color: var(--g-fg-2);
+    text-wrap: pretty;
+  }
+</style>

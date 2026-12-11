@@ -1,1025 +1,666 @@
 ---
+// Trang giới thiệu GDC Storage Check. Bảng terminal và báo cáo HTML là đầu ra thật của gdc trên dữ liệu demo.
 import Base from '../../layouts/Base.astro';
+import '../../styles/gdc.css';
+import Term from '../../components/gdc/Term.astro';
+import ReportShot from '../../components/gdc/ReportShot.astro';
+import VideoTour from '../../components/gdc/VideoTour.astro';
+import Faq from '../../components/gdc/Faq.astro';
+import { GDC_COMMANDS, GDC_REPO, GDC_REPO_URL, GDC_SITE, GDC_VIDEO } from '../../data/gdc';
+import { TERMS } from '../../data/gdc-terms';
+import { getRepoMeta } from '../../lib/github';
 
-const repoUrl = 'https://github.com/thanhdotien278/Google-Drive-Storage-checking';
+const repoUrl = GDC_REPO_URL;
 const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
-const siteUrl = 'https://gdc.3tsmart.com';
+const releasesUrl = `${repoUrl}/releases`;
+const repoMeta = await getRepoMeta(GDC_REPO);
+const version = repoMeta?.latestRelease ?? 'v1.0.0';
 
-const heroTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc</span>
-<span class="t-head">Alias     Email                   Purpose   Plan / Status                  Used     Free      Total      Usage</span>
-<span class="t-sep">────────  ──────────────────────  ────────  ─────────────────────────────  ───────  ────────  ─────────  ────────────────────────</span>
-personal  alex.dev@gmail.com      Personal  Google One / AI Pro (2 TB)     1.42 TB  594.8 GB   2.00 TB   <span class="t-ok">[███████░░░] 71.0%</span>
-work      team.ops@gmail.com      Work      Google AI Plus (200 GB)        168.6 GB  31.4 GB   200 GB   <span class="t-warn">[████████░░] 84.3% ⚠</span>
-archive   backup.vault@gmail.com  Backup    <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>      14.6 GB   410 MB    15 GB   <span class="t-crit">[██████████] 97.3% ❗</span>
-studio    media@studio.org        Studio    Unlimited / Workspace          4.81 TB        -  Unlimited   <span class="t-cyan">Unlimited</span>
+const heroTabs = [
+  { id: 'check', vi: 'Kiểm tra', en: 'Check' },
+  { id: 'details', vi: 'Chi tiết dịch vụ', en: 'Per-service' },
+  { id: 'report', vi: 'Báo cáo HTML', en: 'HTML report' },
+  { id: 'sort', vi: 'Sắp xếp', en: 'Sort' },
+];
 
-<span class="t-tot">Totals: 4/4 accounts | Used: 6.41 TB | Free: 626.6 GB+ | Capacity: 2.21 TB+Unlimited</span>`;
+const stats = [
+  { value: '9', vi: 'lệnh CLI', en: 'CLI commands' },
+  { value: '80% · 95%', vi: 'ngưỡng cảnh báo và nguy cấp', en: 'warning and critical thresholds' },
+  { value: '1', vi: 'quyền duy nhất: drive.file', en: 'scope only: drive.file' },
+  { value: 'AES-256', vi: 'sao lưu mã hóa GCM', en: 'GCM encrypted backups' },
+];
 
-const detailsTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --details</span>
-<span class="t-head">Alias     Email             Plan / Status                Used      Free     Total   Usage                 Drive     Gmail+Photos  Trash</span>
-<span class="t-sep">────────  ────────────────  ───────────────────────────  ────────  ───────  ──────  ────────────────────  ────────  ────────────  ───────</span>
-personal  alex@gmail.com    Google One / AI Pro (2 TB)   1.42 TB   594.8 GB 2.00 TB <span class="t-ok">[███████░░░] 71.0%</span>   1.18 TB   229.4 GB      16.2 GB
-work      ops@acme.io       Google AI Plus (200 GB)      168.6 GB  31.4 GB  200 GB  <span class="t-warn">[████████░░] 84.3% ⚠</span> 94.2 GB   68.9 GB       5.5 GB
-archive   vault@gmail.com   <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>    14.6 GB   410 MB   15 GB   <span class="t-crit">[██████████] 97.3% ❗</span>11.9 GB   2.4 GB        310 MB
+const features = [
+  {
+    flag: 'gdc check',
+    title: { vi: 'Một bảng cho mọi tài khoản, kiểm tra song song', en: 'One table for every account, checked in parallel' },
+    desc: {
+      vi: 'Gõ gdc là biết ngay dung lượng đã dùng, còn trống và gói cước của từng tài khoản. Mỗi tài khoản được truy vấn đồng thời bằng Promise.allSettled.',
+      en: 'Type gdc to see used, free and plan for every account. Each account is queried at the same time with Promise.allSettled.',
+    },
+    points: [
+      { vi: 'Một tài khoản bị thu hồi hoặc mất mạng không chặn các tài khoản còn lại', en: 'A revoked or offline account never blocks the rest' },
+      { vi: 'Thanh màu cảnh báo ⚠ từ 80% và ❗ từ 95%', en: 'Colour bars flag ⚠ at 80% and ❗ at 95%' },
+      { vi: 'Phát hiện hạ gói: ⬇ was AI Pro khi hạn mức thực tế thấp hơn gói bạn đã gắn', en: 'Downgrade detection: ⬇ was AI Pro when the live quota is below the plan you tagged' },
+    ],
+    cmd: 'gdc',
+    html: TERMS.check,
+    label: 'Kết quả lệnh gdc kiểm tra bốn tài khoản Google Drive',
+    wide: false,
+  },
+  {
+    flag: '--details',
+    title: { vi: 'Biết dung lượng đang nằm ở đâu', en: 'Know where the space is going' },
+    desc: {
+      vi: 'Cờ --details tách tổng dung lượng thành Drive, Gmail + Photos và Trash, để thấy ngay phần có thể giải phóng.',
+      en: '--details splits the total into Drive, Gmail + Photos and Trash, so you can see what is recoverable at a glance.',
+    },
+    points: [
+      { vi: 'Trash cho biết phần dung lượng giải phóng được ngay', en: 'Trash shows what you can free right away' },
+      { vi: 'Gmail + Photos là phần ngoài Drive mà quota vẫn tính chung', en: 'Gmail + Photos is the part outside Drive that still counts against the quota' },
+    ],
+    cmd: 'gdc check --details',
+    html: TERMS.details,
+    label: 'Kết quả gdc check --details với cột Drive, Gmail+Photos và Trash',
+    wide: true,
+  },
+  {
+    flag: 'gdc report',
+    title: { vi: 'Báo cáo HTML tương tác, mở được khi offline', en: 'An interactive HTML report that works offline' },
+    desc: {
+      vi: 'Lệnh gdc report tạo một tệp HTML duy nhất, không gọi tài nguyên bên ngoài: biểu đồ vành khuyên theo dịch vụ, thanh xếp chồng từng tài khoản và bảng có bộ lọc.',
+      en: 'gdc report writes a single HTML file that loads nothing from the network: a per-service donut, stacked bars per account and a filterable table.',
+    },
+    points: [
+      { vi: 'Lọc theo nhóm, tìm kiếm, sắp xếp ngay trên bảng', en: 'Filter by group, search and sort right in the table' },
+      { vi: 'Giao diện sáng và tối, xuất CSV, in ra PDF', en: 'Light and dark mode, CSV export, print to PDF' },
+      { vi: 'Nội dung được escape và có Content-Security-Policy', en: 'Content is escaped and the page ships a Content-Security-Policy' },
+    ],
+    report: true,
+  },
+  {
+    flag: '--sort · --group · --si',
+    title: { vi: 'Sắp xếp, nhóm và đưa số liệu vào script', en: 'Sort, group and feed the numbers to scripts' },
+    desc: {
+      vi: 'Tìm tài khoản còn nhiều chỗ nhất bằng --sort free, lọc theo nhóm với --group, đổi sang đơn vị SI (1000) bằng --si. Cần tự động hóa thì dùng --json hoặc --csv.',
+      en: 'Find the account with the most room using --sort free, filter with --group, switch to SI units (1000) with --si. For automation, use --json or --csv.',
+    },
+    points: [
+      { vi: 'Sắp xếp theo free, used, percent hoặc alias', en: 'Sort by free, used, percent or alias' },
+      { vi: 'Nhóm, mục đích và ngày gia hạn gắn bằng gdc tag', en: 'Groups, purposes and renewal dates set with gdc tag' },
+      { vi: 'Đặt NO_COLOR để tắt màu ANSI khi chạy trong CI', en: 'Set NO_COLOR to drop ANSI colours in CI' },
+    ],
+    cmd: 'gdc check --sort free --si',
+    html: TERMS.sortSi,
+    label: 'Kết quả gdc check --sort free --si, tài khoản Unlimited đứng đầu',
+    wide: false,
+  },
+];
 
-<span class="t-tot">Totals: 3/3 accounts | Used: 1.60 TB | Free: 626.6 GB | Capacity: 2.21 TB</span>`;
+const extras = [
+  {
+    icon: 'M12 3l9 16H3zM12 10v4M12 17h.01',
+    title: { vi: 'Cảnh báo trước khi đầy', en: 'Warned before it fills up' },
+    desc: {
+      vi: 'Màu vàng từ 80%, đỏ từ 95%. Nhãn gói bạn gắn so với hạn mức thực tế cho biết khi nào gói bị hạ hoặc nâng.',
+      en: 'Amber from 80%, red from 95%. The plan label you set is compared with the live quota to flag downgrades and upgrades.',
+    },
+  },
+  {
+    icon: 'M3 7h18M3 12h18M3 17h10',
+    title: { vi: 'Nhóm, mục đích, ngày gia hạn', en: 'Groups, purposes, renewal dates' },
+    desc: {
+      vi: 'Gắn nhãn tài khoản bằng --group, --purpose và --expires, rồi lọc báo cáo theo nhóm công việc hay sao lưu.',
+      en: 'Label accounts with --group, --purpose and --expires, then filter reports by work, backup or any group you define.',
+    },
+  },
+  {
+    icon: 'M5 11V8a7 7 0 0 1 14 0v3M4 11h16v9H4zM12 15v2',
+    title: { vi: 'Sao lưu mã hóa, chuyển máy dễ', en: 'Encrypted backups, easy moves' },
+    desc: {
+      vi: 'gdc export --encrypted tạo tệp AES-256-GCM quyền 0600; gdc import gộp hoặc ghi đè trên máy mới mà không cần đăng nhập lại.',
+      en: 'gdc export --encrypted writes an AES-256-GCM file with mode 0600; gdc import merges or replaces on a new machine with no re-sign-in.',
+    },
+  },
+];
 
-const sortTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --sort free --si</span>
-<span class="t-head">Alias     Email                   Purpose   Plan / Status                 Used      Free      Total    Usage</span>
-<span class="t-sep">────────  ──────────────────────  ────────  ────────────────────────────  ────────  ────────  ───────  ──────────────────────</span>
-personal  alex.dev@gmail.com      Personal  Google One / AI Pro (2 TB)    1.56 TB   638.7 GB  2.20 TB  <span class="t-ok">[███████░░░] 71.0%</span>
-work      team.ops@gmail.com      Work      Google AI Plus (200 GB)       181.0 GB  33.7 GB   215 GB   <span class="t-warn">[████████░░] 84.3% ⚠</span>
-archive   backup.vault@gmail.com  Backup    <span class="t-crit">Free (15 GB) ⬇ was AI Pro</span>     15.7 GB   430 MB    16 GB    <span class="t-crit">[██████████] 97.3% ❗</span>
+const flow = [
+  {
+    n: '01 · CLI',
+    title: { vi: 'Loopback + PKCE', en: 'Loopback + PKCE' },
+    desc: {
+      vi: 'gdc add mở cổng tạm 127.0.0.1 và sinh mã kiểm chứng S256.',
+      en: 'gdc add starts a temporary 127.0.0.1 listener and creates an S256 code verifier.',
+    },
+  },
+  {
+    n: '02 · GOOGLE',
+    title: { vi: 'Đồng ý chính thức', en: 'Official consent' },
+    desc: {
+      vi: 'Bạn đăng nhập trên Google và chỉ chấp thuận quyền không nhạy cảm drive.file.',
+      en: 'You sign in on Google and approve only the non-sensitive drive.file scope.',
+    },
+  },
+  {
+    n: '03 · BROKER',
+    title: { vi: 'Chuyển tiếp không lưu', en: 'Stateless relay' },
+    desc: {
+      vi: 'gdc.3tsmart.com đổi hoặc làm mới token trong bộ nhớ, không cơ sở dữ liệu, không log token.',
+      en: 'gdc.3tsmart.com exchanges or refreshes tokens in memory with no database and no token logs.',
+    },
+  },
+  {
+    n: '04 · LOCAL',
+    title: { vi: 'Chỉ đọc hạn mức', en: 'Quota read-only' },
+    desc: {
+      vi: 'Token nằm ở ~/.config/gdc/store.json (0600) để gọi drive.about.get lấy storageQuota.',
+      en: 'Tokens stay in ~/.config/gdc/store.json (0600) to call drive.about.get for storageQuota.',
+    },
+  },
+];
 
-<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --account work -d</span>
-<span class="t-head">Alias  Email               Purpose  Plan / Status            Used      Free     Total   Usage                 Drive    Gmail+Photos  Trash</span>
-<span class="t-sep">─────  ──────────────────  ───────  ───────────────────────  ────────  ───────  ──────  ────────────────────  ───────  ────────────  ──────</span>
-work   team.ops@gmail.com  Work     Google AI Plus (200 GB)  168.6 GB  31.4 GB  200 GB  <span class="t-warn">[████████░░] 84.3% ⚠</span>  94.2 GB  68.9 GB       5.5 GB`;
+const trust = [
+  {
+    title: { vi: 'Quyền tối thiểu', en: 'Least privilege' },
+    desc: {
+      vi: 'Chỉ xin drive.file. CLI không thể liệt kê, đọc, tải hay sửa tệp cá nhân trong Drive.',
+      en: 'Requests only drive.file. The CLI cannot list, read, download or modify personal files in your Drive.',
+    },
+  },
+  {
+    title: { vi: 'Broker không giữ gì', en: 'Zero-retention broker' },
+    desc: {
+      vi: 'Chạy trên Cloudflare Workers, chỉ chuyển tiếp trao đổi PKCE tới Google, không lưu mã, token hay email.',
+      en: 'Runs on Cloudflare Workers and only relays PKCE exchanges to Google, storing no codes, tokens or emails.',
+    },
+  },
+  {
+    title: { vi: 'Token chỉ ở máy bạn', en: 'Owner-only local file' },
+    desc: {
+      vi: 'Thư mục 0700, tệp 0600. Chạy gdc remove để thu hồi token tại Google bất cứ lúc nào.',
+      en: 'Directory 0700, file 0600. Run gdc remove to revoke a token at Google whenever you like.',
+    },
+  },
+];
 
-const exportTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --account personal --json</span>
-{
-  <span class="t-cyan">"checkedAt"</span>: "2026-12-05T13:45:00.000Z",
-  <span class="t-cyan">"accounts"</span>: [
-    {
-      <span class="t-cyan">"ok"</span>: true,
-      <span class="t-cyan">"alias"</span>: "personal",
-      <span class="t-cyan">"email"</span>: "alex.dev@gmail.com",
-      <span class="t-cyan">"purpose"</span>: "Personal",
-      <span class="t-cyan">"quota"</span>: {
-        <span class="t-cyan">"limitBytes"</span>: 2199023255552,
-        <span class="t-cyan">"usageBytes"</span>: 1561306713292,
-        <span class="t-cyan">"freeBytes"</span>: 637716542260,
-        <span class="t-cyan">"usagePercent"</span>: 71.0,
-        <span class="t-cyan">"status"</span>: <span class="t-ok">"ok"</span>
-      },
-      <span class="t-cyan">"plan"</span>: { <span class="t-cyan">"inferredPlan"</span>: "Google One / AI Pro (2 TB)", <span class="t-cyan">"change"</span>: "unchanged" }
-    }
-  ]
-}
+const stack = ['Node.js ≥ 20', 'TypeScript', 'Google Drive API v3', 'OAuth 2.0 + PKCE', 'Cloudflare Workers', 'Vitest'];
 
-<span class="t-prompt">~ %</span> <span class="t-cmd">gdc check --csv</span>
-alias,email,purpose,plan,status,used_bytes,free_bytes,limit_bytes,usage_percent,used_human,free_human,limit_human,drive_bytes,other_bytes,trash_bytes,error
-personal,alex.dev@gmail.com,Personal,Google One / AI Pro (2 TB),ok,1561306713292,637716542260,2199023255552,71.00,1.42 TB,594.8 GB,2.00 TB,1297416683520,246316187648,17573842124,`;
+const quickstartTabs = [
+  {
+    label: 'Cài đặt',
+    labelEn: 'Install',
+    code: `git clone ${repoUrl}.git
+cd Google-Drive-Storage-checking
+npm install && npm run build && npm link`,
+  },
+  {
+    label: 'Đăng nhập & kiểm tra',
+    labelEn: 'Sign in & check',
+    code: `gdc add personal --purpose "Personal" --plan "AI Pro"
+gdc add work --purpose "Work" --group work
+gdc
+gdc check --details
+gdc report --open`,
+  },
+  {
+    label: 'Chuyển máy',
+    labelEn: 'New machine',
+    code: `# máy cũ / old machine
+gdc export --encrypted
 
-const manageTermHtml = `<span class="t-prompt">~ %</span> <span class="t-cmd">gdc add personal --purpose "Personal" --plan "AI Pro" --expires 2027-01-15</span>
-Đang mở trình duyệt để xác thực Google (scope: drive.file)...
-<span class="t-ok">Đã thêm tài khoản [personal] (alex.dev@gmail.com) — AI Pro (2.00 TB), đã dùng 1.42 TB / 2.00 TB.</span>
+# máy mới / new machine
+gdc import gdc-backup.enc.json`,
+  },
+  {
+    label: 'Tự host broker',
+    labelEn: 'Self-host broker',
+    code: `# tuỳ chọn / optional
+gdc init --broker https://your-worker.example.workers.dev`,
+  },
+];
 
-<span class="t-prompt">~ %</span> <span class="t-cmd">gdc tag work --plan "AI Pro" --purpose "Team Assets" --expires 2027-03-01</span>
-Đã cập nhật thông tin cho [work] (team.ops@gmail.com).
-
-<span class="t-prompt">~ %</span> <span class="t-cmd">gdc list</span>
-<span class="t-head">Alias     Email                   Purpose      Plan Tag  Expires</span>
-<span class="t-sep">────────  ──────────────────────  ───────────  ────────  ──────────</span>
-personal  alex.dev@gmail.com      Personal     AI Pro    2027-01-15
-work      team.ops@gmail.com      Team Assets  AI Pro    2027-03-01
-archive   backup.vault@gmail.com  Backup       (auto)    -
-
-<span class="t-prompt">~ %</span> <span class="t-cmd">gdc remove archive</span>
-Đã xóa tài khoản [archive] (backup.vault@gmail.com).`;
+const links = [
+  { href: repoUrl, vi: 'Mã nguồn trên GitHub', en: 'Source on GitHub' },
+  { href: `${repoUrl}/issues/new/choose`, vi: 'Báo lỗi hoặc đề xuất', en: 'Report a bug or idea' },
+  { href: GDC_SITE, vi: 'Trang chủ & tài liệu', en: 'Homepage & docs' },
+  { href: `${GDC_SITE}/privacy`, vi: 'Chính sách quyền riêng tư', en: 'Privacy policy' },
+];
 ---
 
 <Base
   title="GDC Storage Check — Multi-Account Google Drive Quota CLI"
   titleVi="GDC Storage Check — CLI kiểm tra dung lượng Google Drive đa tài khoản"
-  description="Open-source CLI to check Google Drive storage usage, free capacity, and plan tiers across multiple Google accounts in parallel from your terminal."
+  description="Open-source CLI to check Google Drive storage usage, free space and plan tiers across multiple Google accounts in parallel, with an offline HTML report. MIT licensed."
+  ogImage={GDC_VIDEO.poster}
 >
-  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14" data-gdc-page>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <a
-        href="/#projects"
-        class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
-      >
-        <span aria-hidden="true">←</span>
-        <span data-lang-en>All projects</span>
-        <span data-lang-vi>Tất cả project</span>
-      </a>
-      <a
-        href={siteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-accent/60 hover:text-accent"
-      >
-        <span>gdc.3tsmart.com</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-
-    <!-- 1. Hero -->
-    <section class="pt-10 pb-14 text-center" aria-labelledby="hero-title">
-      <div class="mx-auto max-w-3xl">
-        <svg class="mx-auto block h-[58px] w-[58px]" viewBox="0 0 58 58" fill="none" aria-hidden="true">
-          <rect width="58" height="58" rx="14" fill="#141417" />
-          <rect x="0.75" y="0.75" width="56.5" height="56.5" rx="13.25" stroke="rgba(255,255,255,0.14)" />
-          <path d="M16 21.5L24 29L16 36.5" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M28.5 36.5H42" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="41.5" cy="19.5" r="3.5" fill="#0a84ff" />
-        </svg>
-
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <span class="rounded-full border border-line bg-card px-2.5 py-0.5 font-mono font-medium text-fg">v1.0.0</span>
-          <span class="rounded-full border border-line px-2.5 py-0.5 text-muted">
-            <span data-lang-en>MIT License</span>
-            <span data-lang-vi>Giấy phép MIT</span>
-          </span>
-        </div>
-
-        <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]" id="hero-title">
-          GDC Storage Check
-        </h1>
-
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-xl">
-          <span data-lang-en>
-            Check Google Drive storage usage, free space, and plan tier status across all your Google accounts in parallel — right from your terminal, signing in once per account.
-          </span>
-          <span data-lang-vi>
-            Kiểm tra dung lượng đã dùng, dung lượng trống và trạng thái gói cước Google Drive song song trên toàn bộ tài khoản Google — ngay từ terminal, chỉ cần đăng nhập một lần cho mỗi tài khoản.
-          </span>
-        </p>
-
-        <p class="mt-3 text-sm text-muted" data-lang-en>
-          Open source under the{' '}
-          <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-            MIT License
-          </a>{' '}
-          · Node.js &ge; 20 · Zero-Config Shared OAuth Broker.
-        </p>
-        <p class="mt-3 text-sm text-muted" data-lang-vi>
-          Mã nguồn mở theo{' '}
-          <a href={licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-            Giấy phép MIT
-          </a>{' '}
-          · Node.js &ge; 20 · Shared OAuth Broker không cần tự cấu hình.
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
-          <a
-            href="#install"
-            class="inline-flex h-11 items-center rounded-full bg-accent px-6 font-semibold text-accent-fg transition-opacity hover:opacity-90"
-          >
-            <span data-lang-en>Install &amp; Quick Start</span>
-            <span data-lang-vi>Cài đặt &amp; Bắt đầu nhanh</span>
+  <div class="gdc-page" data-gdc-page>
+    <!-- 1. Hero: nền tối, tiêu đề + đầu ra thật có tab -->
+    <section class="gdc-hero" aria-labelledby="gdc-hero-title">
+      <div class="gdc-hero-glow" aria-hidden="true"></div>
+      <div class="gdc-gutter">
+        <div class="gdc-wrap">
+          <a href="/#projects" class="gdc-back">
+            <span data-lang-vi>← Tất cả project</span>
+            <span data-lang-en>← All projects</span>
           </a>
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card px-5 font-semibold text-fg transition-colors hover:border-accent/60 hover:text-accent"
-          >
-            <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path
-                fill="currentColor"
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-              />
+
+          <div class="gdc-hero-copy">
+            <svg class="gdc-hero-mark" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+              <rect width="58" height="58" rx="14" fill="#141417" />
+              <rect x="0.75" y="0.75" width="56.5" height="56.5" rx="13.25" stroke="rgba(255,255,255,0.18)" />
+              <path d="M16 21.5L24 29L16 36.5" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M28.5 36.5H42" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="41.5" cy="19.5" r="3.5" fill="#0a84ff" />
             </svg>
-            <span data-lang-en>View on GitHub</span>
-            <span data-lang-vi>Mã nguồn trên GitHub</span>
-          </a>
-          <a
-            href={siteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex h-11 items-center rounded-full px-4 font-medium text-accent transition-colors hover:bg-card"
-          >
-            <span data-lang-en>Live Broker &amp; Docs ↗</span>
-            <span data-lang-vi>Trang chủ &amp; Tài liệu ↗</span>
-          </a>
-        </div>
-
-        <p class="mt-4 text-xs text-muted" data-lang-en>
-          Official Google Drive API v3 · Non-sensitive <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">drive.file</code> scope · Local-only tokens (<code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">0600</code>)
-        </p>
-        <p class="mt-4 text-xs text-muted" data-lang-vi>
-          Google Drive API v3 chính thức · Scope không nhạy cảm <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">drive.file</code> · Token chỉ lưu cục bộ (<code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px]">0600</code>)
-        </p>
-      </div>
-
-      <div class="mt-9 rounded-2xl border border-line bg-card/70 p-4 text-left shadow-xs sm:p-6">
-        <figure class="gdc-term" aria-label="Terminal screenshot showing gdc checking four Google Drive accounts in parallel">
-          <div class="gdc-term-bar" aria-hidden="true">
-            <span class="gdc-lights"><i></i><i></i><i></i></span>
-            <span class="gdc-term-title">zsh — gdc check</span>
-          </div>
-          <pre class="gdc-term-body" tabindex="0" set:html={heroTermHtml} />
-        </figure>
-        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
-          <span>
-            Parallel quota check via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">Promise.allSettled</code> with automatic tier inference &amp; downgrade alerts.
-          </span>
-          <span>
-            Command named <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc</code> to avoid zsh <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gds</code> alias conflict.
-          </span>
-        </div>
-        <div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
-          <span>
-            Kiểm tra hạn mức song song qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">Promise.allSettled</code>, tự nhận diện gói cước và cảnh báo hạ cấp.
-          </span>
-          <span>
-            Đặt tên lệnh <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc</code> để tránh xung đột alias <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gds</code> của zsh.
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Commands -->
-    <section class="border-t border-line py-14" id="commands" aria-labelledby="commands-title">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="commands-title">
-          <span data-lang-en>See every command in action</span>
-          <span data-lang-vi>Xem chi tiết từng lệnh</span>
-        </h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
-          Explore terminal snapshots from daily workflows: inspecting per-service breakdown, sorting by free capacity, exporting JSON/CSV for scripts, and managing account tokens.
-        </p>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
-          Khám phá kết quả terminal trong các tác vụ hằng ngày: xem chi tiết từng dịch vụ, sắp xếp theo dung lượng trống, xuất JSON/CSV cho script và quản lý token tài khoản.
-        </p>
-      </div>
-
-      <div class="mt-7 rounded-2xl border border-line bg-card/70 p-4 sm:p-6">
-        <div class="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Terminal command screenshots">
-          <button
-            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
-            type="button"
-            role="tab"
-            id="tab-details"
-            aria-selected="true"
-            aria-controls="panel-details"
-          >
-            gdc check --details
-          </button>
-          <button
-            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
-            type="button"
-            role="tab"
-            id="tab-sort"
-            aria-selected="false"
-            aria-controls="panel-sort"
-            tabindex="-1"
-          >
-            gdc check --sort free
-          </button>
-          <button
-            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
-            type="button"
-            role="tab"
-            id="tab-export"
-            aria-selected="false"
-            aria-controls="panel-export"
-            tabindex="-1"
-          >
-            --json &amp; --csv
-          </button>
-          <button
-            class="gdc-tab cursor-pointer rounded-full border border-line bg-card px-3.5 py-2 font-mono text-xs font-medium text-muted transition-colors hover:text-fg"
-            type="button"
-            role="tab"
-            id="tab-manage"
-            aria-selected="false"
-            aria-controls="panel-manage"
-            tabindex="-1"
-          >
-            add · tag · list · remove
-          </button>
-        </div>
-
-        <div class="gdc-tab-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
-          <figure class="gdc-term" aria-label="Terminal screenshot of gdc check --details">
-            <div class="gdc-term-bar" aria-hidden="true">
-              <span class="gdc-lights"><i></i><i></i><i></i></span>
-              <span class="gdc-term-title">zsh — gdc check --details</span>
+            <div class="gdc-pills">
+              <span class="gdc-pill gdc-pill-hot">{version}</span>
+              <span class="gdc-pill">
+                <span data-lang-vi>Mã nguồn mở · MIT</span>
+                <span data-lang-en>Open source · MIT</span>
+              </span>
+              <span class="gdc-pill">Node.js ≥ 20</span>
             </div>
-            <pre class="gdc-term-body gdc-term-wide" tabindex="0" set:html={detailsTermHtml} />
-          </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
-            <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--details</code> (<code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-d</code>) splits total usage into <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and recoverable <strong class="text-fg">Trash</strong> space.
-          </p>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
-            Cờ <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--details</code> (<code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-d</code>) tách tổng dung lượng thành <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong> và phần có thể khôi phục trong <strong class="text-fg">Trash</strong>.
-          </p>
-        </div>
 
-        <div class="gdc-tab-panel" id="panel-sort" role="tabpanel" aria-labelledby="tab-sort" hidden>
-          <figure class="gdc-term" aria-label="Terminal screenshot of sorting, filtering, and SI units">
-            <div class="gdc-term-bar" aria-hidden="true">
-              <span class="gdc-lights"><i></i><i></i><i></i></span>
-              <span class="gdc-term-title">zsh — gdc check --sort free --si</span>
-            </div>
-            <pre class="gdc-term-body" tabindex="0" set:html={sortTermHtml} />
-          </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
-            Sort by <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">free</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">used</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">percent</code>, or <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">alias</code>. Filter one account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-a/--account</code> or switch to decimal SI units (1000) via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--si</code>.
-          </p>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
-            Sắp xếp theo <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">free</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">used</code>, <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">percent</code> hoặc <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">alias</code>. Lọc một tài khoản bằng <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">-a/--account</code> hoặc chuyển sang đơn vị thập phân SI (1000) qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--si</code>.
-          </p>
-        </div>
+            <h1 id="gdc-hero-title" class="gdc-hero-title">
+              <span data-lang-vi>Dung lượng mọi tài khoản Google Drive, <em>trong một dòng lệnh</em></span>
+              <span data-lang-en>Every Google Drive account's storage, <em>from one command</em></span>
+            </h1>
 
-        <div class="gdc-tab-panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
-          <figure class="gdc-term" aria-label="Terminal screenshot of JSON and CSV export outputs">
-            <div class="gdc-term-bar" aria-hidden="true">
-              <span class="gdc-lights"><i></i><i></i><i></i></span>
-              <span class="gdc-term-title">zsh — gdc check --json | --csv</span>
-            </div>
-            <pre class="gdc-term-body" tabindex="0" set:html={exportTermHtml} />
-          </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
-            Pipe <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--json</code> into <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">jq</code> or cron alerts, or export <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--csv</code> directly into spreadsheets and monitoring dashboards.
-          </p>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
-            Đẩy dữ liệu <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--json</code> vào <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">jq</code> hoặc cảnh báo cron, hay xuất trực tiếp <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">--csv</code> sang bảng tính và dashboard giám sát.
-          </p>
-        </div>
+            <p class="gdc-hero-lede">
+              <span data-lang-vi>
+                GDC Storage Check kiểm tra song song dung lượng đã dùng, còn trống và gói cước của nhiều tài khoản Google ngay từ terminal. Đăng nhập một lần cho mỗi tài khoản, không cần tạo Google Cloud Project.
+              </span>
+              <span data-lang-en>
+                GDC Storage Check checks used space, free space and plan tier across many Google accounts in parallel, right from your terminal. Sign in once per account, with no Google Cloud Project to create.
+              </span>
+            </p>
 
-        <div class="gdc-tab-panel" id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
-          <figure class="gdc-term" aria-label="Terminal screenshot of add, tag, list, and remove commands">
-            <div class="gdc-term-bar" aria-hidden="true">
-              <span class="gdc-lights"><i></i><i></i><i></i></span>
-              <span class="gdc-term-title">zsh — gdc add · tag · list · remove</span>
-            </div>
-            <pre class="gdc-term-body" tabindex="0" set:html={manageTermHtml} />
-          </figure>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-en>
-            Authenticate once per account with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc add</code>, manage metadata offline via <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc tag</code> &amp; <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc list</code>, and revoke tokens cleanly with <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc remove</code>.
-          </p>
-          <p class="mt-3.5 px-1 text-xs text-muted sm:text-[13px]" data-lang-vi>
-            Xác thực một lần cho mỗi tài khoản với <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc add</code>, quản lý ghi chú offline qua <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc tag</code> &amp; <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc list</code>, và thu hồi token gọn gàng bằng <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px]">gdc remove</code>.
-          </p>
-        </div>
-      </div>
-
-      <div class="mx-auto mt-7 max-w-3xl overflow-x-auto rounded-2xl border border-line bg-card shadow-xs">
-        <table class="w-full border-collapse text-left text-sm" aria-label="CLI command reference">
-          <thead>
-            <tr class="border-b border-line bg-bg/60 text-xs font-semibold uppercase tracking-wider text-muted">
-              <th class="px-4 py-3">
-                <span data-lang-en>Command</span>
-                <span data-lang-vi>Lệnh</span>
-              </th>
-              <th class="px-4 py-3">
-                <span data-lang-en>Key Flags</span>
-                <span data-lang-vi>Cờ chính</span>
-              </th>
-              <th class="px-4 py-3">
-                <span data-lang-en>What It Does</span>
-                <span data-lang-vi>Chức năng</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-line">
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc</code> / <code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc check</code></td>
-              <td class="px-4 py-3 align-top text-xs leading-relaxed">
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-a</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-d</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--sort</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--si</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--json</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--csv</code>
-              </td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Checks all saved accounts in parallel, renders colored usage bars, warnings, and totals.</span>
-                <span data-lang-vi>Kiểm tra song song toàn bộ tài khoản đã lưu, hiển thị thanh dung lượng theo màu, cảnh báo và tổng cộng.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc add [alias]</code></td>
-              <td class="px-4 py-3 align-top text-xs leading-relaxed">
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--purpose</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--plan</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>
-              </td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Runs 1-time browser OAuth (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) and saves the refresh token locally.</span>
-                <span data-lang-vi>Chạy OAuth qua trình duyệt 1 lần (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono text-xs">127.0.0.1</code> + PKCE) và lưu refresh token cục bộ.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc tag &lt;alias&gt;</code></td>
-              <td class="px-4 py-3 align-top text-xs leading-relaxed">
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--plan</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--purpose</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--expires</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--clear-plan</code>
-              </td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Updates plan label, purpose note, or renewal date, or restores automatic tier inference.</span>
-                <span data-lang-vi>Cập nhật nhãn gói cước, ghi chú mục đích, ngày gia hạn hoặc khôi phục chế độ tự nhận diện gói.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc list</code></td>
-              <td class="px-4 py-3 align-top text-muted">—</td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Lists saved aliases, emails, purposes, plan tags, and expiration dates completely offline.</span>
-                <span data-lang-vi>Liệt kê toàn bộ alias, email, mục đích, nhãn gói và ngày hết hạn đã lưu hoàn toàn offline.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code></td>
-              <td class="px-4 py-3 align-top text-xs leading-relaxed">
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--no-revoke</code>
-              </td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Deletes an account from local storage and revokes its refresh token at Google by default.</span>
-                <span data-lang-vi>Xóa tài khoản khỏi máy và mặc định thu hồi refresh token trực tiếp tại Google.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top"><code class="whitespace-nowrap rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs">gdc init</code></td>
-              <td class="px-4 py-3 align-top text-xs leading-relaxed">
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-b/--broker</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">-f/--file</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-id</code>{' '}
-                <code class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono">--client-secret</code>
-              </td>
-              <td class="px-4 py-3 align-top text-muted">
-                <span data-lang-en>Optional: point to a self-hosted Cloudflare Worker broker or load BYO Google Cloud credentials.</span>
-                <span data-lang-vi>Tùy chọn: trỏ về Cloudflare Worker broker tự host hoặc nạp thông tin Google Cloud riêng (BYO).</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm" data-lang-en>
-        Environment variables: <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_CONFIG_DIR</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">~/.config/gdc</code>), <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_BROKER_URL</code> (default <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">https://gdc.3tsmart.com</code>), and <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">NO_COLOR</code>.
-      </p>
-      <p class="mx-auto mt-3.5 max-w-3xl text-xs text-muted sm:text-sm" data-lang-vi>
-        Biến môi trường: <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_CONFIG_DIR</code> (mặc định <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">~/.config/gdc</code>), <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">GDC_BROKER_URL</code> (mặc định <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">https://gdc.3tsmart.com</code>) và <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">NO_COLOR</code>.
-      </p>
-    </section>
-
-    <!-- 3. Features -->
-    <section class="border-t border-line py-14" id="features" aria-labelledby="features-title">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="features-title">
-          <span data-lang-en>Built for people managing multiple Google accounts</span>
-          <span data-lang-vi>Xây dựng cho người quản lý nhiều tài khoản Google</span>
-        </h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
-          Every capability is focused on speed, clear quota visibility, and strict adherence to Google OAuth policies.
-        </p>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
-          Mọi tính năng đều tập trung vào tốc độ, hiển thị dung lượng rõ ràng và tuân thủ nghiêm ngặt chính sách Google OAuth.
-        </p>
-      </div>
-
-      <div class="mx-auto mt-7 grid max-w-3xl gap-x-8 sm:grid-cols-2">
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5L4.5 11h5.5l-1.5 6.5 7-8.5H10l1.5-6.5z"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Parallel Multi-Account Checks</span>
-              <span data-lang-vi>Kiểm tra song song đa tài khoản</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Queries every configured Google account concurrently with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Promise.allSettled</code>. One revoked or offline account never blocks the rest of your report.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Truy vấn đồng thời mọi tài khoản Google bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Promise.allSettled</code>. Một tài khoản bị thu hồi quyền hoặc lỗi mạng không làm gián đoạn phần báo cáo còn lại.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="10" r="3.5"/><path d="M11 10h7M15.5 10v2.5M18 10v2"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Zero-Config OAuth (Sign In Once)</span>
-              <span data-lang-vi>OAuth không cần cấu hình (Đăng nhập 1 lần)</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Connects out of the box to the shared stateless broker at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code> using OAuth 2.0 Loopback (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">127.0.0.1</code>) + PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>). No Google Cloud Project needed.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Kết nối sẵn tới broker không lưu trạng thái tại <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code> qua OAuth 2.0 Loopback (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">127.0.0.1</code>) + PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>). Không cần tự tạo Google Cloud Project.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5l4.5-4.5 3.5 3.5L17 7.5"/><path d="M13 7.5h4v4"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Plan Inference &amp; Downgrade Alerts</span>
-              <span data-lang-vi>Nhận diện gói cước &amp; Cảnh báo hạ cấp</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Automatically recognizes tiers from <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">15 GB</code> to <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">30 TB</code> and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Unlimited</code>, pairs with custom <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> tags, and flags <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬇ was ...</code> or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬆ was ...</code> if live capacity changes.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Tự động nhận diện các gói từ <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">15 GB</code> tới <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">30 TB</code> và <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">Unlimited</code>, kết hợp nhãn <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> và gắn cờ <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬇ was ...</code> hoặc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">⬆ was ...</code> khi dung lượng thực tế thay đổi.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8.5h14M8.5 8.5V16"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Per-Service Breakdown &amp; Thresholds</span>
-              <span data-lang-vi>Phân tích từng dịch vụ &amp; Ngưỡng cảnh báo</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Color-coded progress bars alert you at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">80%</code> (warning) and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">95%</code> (critical). Pass <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--details</code> to inspect <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong>, and <strong class="text-fg">Trash</strong> usage separately.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Thanh tiến trình đổi màu cảnh báo ở mốc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">80%</code> (cảnh báo) và <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">95%</code> (nguy cấp). Dùng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--details</code> để xem riêng <strong class="text-fg">Drive</strong>, <strong class="text-fg">Gmail+Photos</strong> và <strong class="text-fg">Trash</strong>.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M6 10h8M8 14h4"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Sorting, Filtering &amp; SI Units</span>
-              <span data-lang-vi>Sắp xếp, Lọc &amp; Đơn vị SI</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Sort accounts by <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">free</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">used</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">percent</code>, or <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">alias</code>, target one account via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">-a/--account</code>, toggle decimal <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">1000</code> units with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--si</code>, or disable ANSI colors with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">NO_COLOR</code>.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Sắp xếp theo <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">free</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">used</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">percent</code> hoặc <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">alias</code>, lọc một tài khoản qua <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">-a/--account</code>, bật hệ thập phân <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">1000</code> bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--si</code> hoặc tắt màu ANSI bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">NO_COLOR</code>.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6L3.5 10 7 14M13 6l3.5 4-3.5 4M11 4.5l-2 11"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Script-Ready JSON &amp; CSV Export</span>
-              <span data-lang-vi>Xuất JSON &amp; CSV sẵn sàng cho Script</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Emit structured <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--json</code> payloads (with raw bytes, percentages, and plan change flags) or RFC-compliant <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--csv</code> rows for cron jobs, shell scripts, and spreadsheets.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Xuất payload <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--json</code> có cấu trúc (gồm byte gốc, phần trăm và cờ đổi gói) hoặc dòng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--csv</code> chuẩn RFC cho cron job, shell script và bảng tính.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h6.5l5.5 5.5-6 6L4.5 10.5V4.5z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Account Tagging &amp; Offline List</span>
-              <span data-lang-vi>Gắn nhãn tài khoản &amp; Danh sách Offline</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Annotate each account with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--purpose</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code>, and renewal date <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--expires</code>. Review saved metadata offline with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc list</code>, or unlink cleanly via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove</code>.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Ghi chú từng tài khoản với <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--purpose</code>, <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--plan</code> và ngày gia hạn <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--expires</code>. Tra cứu thông tin offline qua <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc list</code> hoặc hủy liên kết sạch sẽ với <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove</code>.
-          </p>
-        </div>
-
-        <div class="border-t border-line py-5">
-          <div class="flex items-center gap-2.5">
-            <svg class="h-[18px] w-[18px] shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="5" rx="1.5"/><rect x="3.5" y="11" width="13" height="5" rx="1.5"/><circle cx="6.5" cy="6.5" r="0.8"/><circle cx="6.5" cy="13.5" r="0.8"/></svg>
-            <h3 class="text-base font-semibold tracking-tight">
-              <span data-lang-en>Portable Config, Self-Host &amp; BYO</span>
-              <span data-lang-vi>Cấu hình di động, Tự host &amp; BYO</span>
-            </h3>
-          </div>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Copy a single <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">~/.config/gdc/store.json</code> file when moving machines without re-authenticating, or switch to a self-hosted Worker (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>) or BYO OAuth client (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--file</code>).
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Chỉ cần chép tệp <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">~/.config/gdc/store.json</code> khi đổi máy mà không cần đăng nhập lại, hoặc chuyển sang Worker tự host (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>) hay OAuth client riêng (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">--file</code>).
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Security -->
-    <section class="border-t border-line py-14" id="security" aria-labelledby="security-title">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="security-title">
-          <span data-lang-en>Minimal Permission &amp; Zero-Storage Architecture</span>
-          <span data-lang-vi>Kiến trúc quyền tối thiểu &amp; không lưu trữ token</span>
-        </h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
-          Designed to be verifiable and compliant with the Google API Services User Data Policy. No web scraping, no browser cookie extraction, and no server-side token storage.
-        </p>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
-          Thiết kế minh bạch, dễ kiểm chứng và tuân thủ Google API Services User Data Policy. Không scrape web, không đọc cookie trình duyệt và không lưu token trên máy chủ.
-        </p>
-      </div>
-
-      <div class="mx-auto mt-7 grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="OAuth 2.0 PKCE authentication flow">
-        <div class="rounded-2xl border border-line bg-card p-4">
-          <span class="block font-mono text-[11.5px] font-semibold text-accent">01 · CLI</span>
-          <h3 class="mt-2 text-sm font-semibold">Loopback + PKCE</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
-            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc add</code> starts a temporary <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">127.0.0.1</code> listener and generates an <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">S256</code> code verifier.
-          </p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
-            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc add</code> mở cổng lắng nghe tạm <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">127.0.0.1</code> và tạo mã kiểm chứng <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">S256</code>.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-line bg-card p-4">
-          <span class="block font-mono text-[11.5px] font-semibold text-accent">02 · GOOGLE</span>
-          <h3 class="mt-2 text-sm font-semibold">
-            <span data-lang-en>Official Consent</span>
-            <span data-lang-vi>Xác thực chính thức</span>
-          </h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
-            You sign in on Google and approve only the non-sensitive <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.file</code> scope.
-          </p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
-            Người dùng đăng nhập trực tiếp trên Google và chỉ cấp quyền tối thiểu <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.file</code>.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-line bg-card p-4">
-          <span class="block font-mono text-[11.5px] font-semibold text-accent">03 · BROKER</span>
-          <h3 class="mt-2 text-sm font-semibold">
-            <span data-lang-en>Stateless Relay</span>
-            <span data-lang-vi>Trung chuyển không lưu trữ</span>
-          </h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
-            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc.3tsmart.com</code> exchanges or refreshes tokens in memory with zero database or token logs.
-          </p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
-            <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">gdc.3tsmart.com</code> đổi hoặc làm mới token ngay trên RAM, không dùng cơ sở dữ liệu hay ghi log token.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-line bg-card p-4">
-          <span class="block font-mono text-[11.5px] font-semibold text-accent">04 · LOCAL</span>
-          <h3 class="mt-2 text-sm font-semibold">
-            <span data-lang-en>Quota Read-Only</span>
-            <span data-lang-vi>Chỉ đọc dung lượng</span>
-          </h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-en>
-            Tokens stay in <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">~/.config/gdc/store.json</code> (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">0600</code>) to call <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.about.get</code> directly.
-          </p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted" data-lang-vi>
-            Token được lưu tại <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">~/.config/gdc/store.json</code> (<code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">0600</code>) để gọi trực tiếp <code class="rounded border border-line bg-bg px-1 py-0.5 font-mono">drive.about.get</code>.
-          </p>
-        </div>
-      </div>
-
-      <div class="mx-auto mt-7 grid max-w-3xl gap-x-7 sm:grid-cols-3">
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <span data-lang-en>Least-privilege scope</span>
-            <span data-lang-vi>Quyền hạn tối giản</span>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Requests only <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">https://www.googleapis.com/auth/drive.file</code> solely to call <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">GET /drive/v3/about?fields=user,storageQuota</code>. Cannot list, read, download, or alter existing personal Drive files.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Chỉ yêu cầu <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">https://www.googleapis.com/auth/drive.file</code> duy nhất cho endpoint <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">GET /drive/v3/about?fields=user,storageQuota</code>. Không thể liệt kê, đọc, tải hay sửa tệp Drive cá nhân.
-          </p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <span data-lang-en>Zero-retention broker</span>
-            <span data-lang-vi>Broker không lưu vết</span>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Hosted on Cloudflare Workers at <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Relays PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) exchanges to <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> without storing codes, tokens, or emails.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Chạy trên Cloudflare Workers tại <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc.3tsmart.com</code>. Chuyển tiếp luồng PKCE (<code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">S256</code>) tới <code class="break-all rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">oauth2.googleapis.com/token</code> mà không lưu mã xác thực, token hay email.
-          </p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <span data-lang-en>Owner-only local file</span>
-            <span data-lang-vi>Tệp cục bộ chỉ chủ sở hữu đọc được</span>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Credentials live strictly on your machine with <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0700</code> directory and <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0600</code> file permissions. Run <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code> anytime to revoke access at Google.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Thông tin xác thực nằm hoàn toàn trên máy bạn với quyền thư mục <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0700</code> và tệp <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">0600</code>. Chạy <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc remove &lt;alias&gt;</code> bất kỳ lúc nào để thu hồi quyền ở Google.
-          </p>
-        </div>
-      </div>
-
-      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted" data-lang-en>
-        Read the{' '}
-        <a href={`${siteUrl}/privacy`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Privacy Policy</a>,
-        inspect the{' '}
-        <a href={`${siteUrl}/faq`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">bilingual Security FAQ (EN / VI)</a>,
-        or check{' '}
-        <a href={`${siteUrl}/health`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Broker Health</a>.
-      </p>
-      <p class="mx-auto mt-2 max-w-3xl text-sm text-muted" data-lang-vi>
-        Đọc{' '}
-        <a href={`${siteUrl}/privacy`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Chính sách bảo mật</a>,
-        xem{' '}
-        <a href={`${siteUrl}/faq`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">FAQ bảo mật song ngữ (EN / VI)</a>,
-        hoặc kiểm tra{' '}
-        <a href={`${siteUrl}/health`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">Trạng thái Broker</a>.
-      </p>
-    </section>
-
-    <!-- 5. Install & Quick Start -->
-    <section class="border-t border-line py-14" id="install" aria-labelledby="install-title">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" id="install-title">
-          <span data-lang-en>Get started in 30 seconds</span>
-          <span data-lang-vi>Bắt đầu trong 30 giây</span>
-        </h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-en>
-          Requires <strong class="text-fg">Node.js &ge; 20</strong>. Clone the repository, link the <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">gdc</code> binary, and connect your first Google account.
-        </p>
-        <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base" data-lang-vi>
-          Yêu cầu <strong class="text-fg">Node.js &ge; 20</strong>. Clone kho mã nguồn, liên kết lệnh <code class="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-xs">gdc</code> và thêm tài khoản Google đầu tiên.
-        </p>
-      </div>
-
-      <div class="mx-auto mt-7 grid max-w-3xl gap-4">
-        <div class="overflow-hidden rounded-2xl border border-line bg-card">
-          <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
-            <span>
-              <span data-lang-en>1 · Build &amp; link from source</span>
-              <span data-lang-vi>1 · Build &amp; liên kết từ mã nguồn</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
-              <button
-                class="copy-btn inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-xs font-medium text-fg transition-colors hover:border-accent/60"
-                type="button"
-                data-copy="copy-install"
-                aria-label="Copy installation commands"
-              >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-                  <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
+            <div class="gdc-hero-cta">
+              <a href="#video" class="gdc-btn gdc-btn-primary">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" /></svg>
+                <span data-lang-vi>Xem video giới thiệu</span>
+                <span data-lang-en>Watch the product tour</span>
+              </a>
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="gdc-btn gdc-btn-ghost">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
                 </svg>
-                <span data-lang-en data-copy-en>Copy</span>
-                <span data-lang-vi data-copy-vi>Sao chép</span>
-              </button>
-            </span>
+                <span data-lang-vi>Mã nguồn trên GitHub</span>
+                <span data-lang-en>Source on GitHub</span>
+                {repoMeta && <span class="gdc-btn-count">{repoMeta.stars} ★</span>}
+              </a>
+            </div>
+            <p class="gdc-hero-fine">
+              <span data-lang-vi>Lệnh tên <code>gdc</code> để không đụng alias <code>gds</code> của zsh.</span>
+              <span data-lang-en>The command is <code>gdc</code> so it never clashes with the zsh <code>gds</code> alias.</span>
+            </p>
           </div>
-          <pre id="copy-install" class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"><code>git clone https://github.com/thanhdotien278/Google-Drive-Storage-checking.git
-cd Google-Drive-Storage-checking
-npm install &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
-        </div>
 
-        <div class="overflow-hidden rounded-2xl border border-line bg-card">
-          <div class="flex min-h-[42px] items-center justify-between gap-2 border-b border-line bg-bg/60 px-4 text-xs text-muted">
-            <span>
-              <span data-lang-en>2 · Add accounts &amp; check storage</span>
-              <span data-lang-vi>2 · Thêm tài khoản &amp; kiểm tra dung lượng</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <span class="copy-status text-xs text-muted" role="status" aria-live="polite"></span>
-              <button
-                class="copy-btn inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-xs font-medium text-fg transition-colors hover:border-accent/60"
-                type="button"
-                data-copy="copy-usage"
-                aria-label="Copy usage commands"
-              >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-                  <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
-                </svg>
-                <span data-lang-en data-copy-en>Copy</span>
-                <span data-lang-vi data-copy-vi>Sao chép</span>
-              </button>
-            </span>
+          <div class="gdc-stage" data-gdc-showcase>
+            <div role="tablist" aria-label="Màn hình GDC Storage Check" class="gdc-tabs">
+              {heroTabs.map((tab, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`gdc-tab-${tab.id}`}
+                  aria-controls={`gdc-panel-${tab.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                  class="gdc-tab"
+                  data-gdc-tab
+                >
+                  <span data-lang-vi>{tab.vi}</span>
+                  <span data-lang-en>{tab.en}</span>
+                </button>
+              ))}
+            </div>
+            <div class="gdc-stage-shot">
+              <div role="tabpanel" id="gdc-panel-check" aria-labelledby="gdc-tab-check" data-gdc-panel>
+                <Term cmd="gdc" html={TERMS.check} label="Kết quả lệnh gdc kiểm tra bốn tài khoản song song" />
+              </div>
+              <div role="tabpanel" id="gdc-panel-details" aria-labelledby="gdc-tab-details" hidden data-gdc-panel>
+                <Term cmd="gdc check --details" html={TERMS.details} label="Kết quả gdc check --details" wide />
+              </div>
+              <div role="tabpanel" id="gdc-panel-report" aria-labelledby="gdc-tab-report" hidden data-gdc-panel>
+                <ReportShot eager />
+              </div>
+              <div role="tabpanel" id="gdc-panel-sort" aria-labelledby="gdc-tab-sort" hidden data-gdc-panel>
+                <Term cmd="gdc check --sort free --si" html={TERMS.sortSi} label="Kết quả gdc check --sort free --si" />
+              </div>
+            </div>
+            <p class="gdc-stage-note">
+              <span data-lang-vi>Đầu ra thật của gdc trên dữ liệu demo, không có tài khoản thật.</span>
+              <span data-lang-en>Real gdc output on demo data. No real accounts are shown.</span>
+            </p>
           </div>
-          <pre id="copy-usage" class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"><code>gdc add personal --purpose "Personal" --plan "AI Pro"
-gdc check --details</code></pre>
         </div>
       </div>
+      <svg class="gdc-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 52c180 30 420 40 720 14S1260 10 1440 38v52H0z"></path>
+      </svg>
+    </section>
 
-      <div class="mx-auto mt-7 grid max-w-3xl gap-x-8 sm:grid-cols-2">
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-              <span data-lang-en>Audit the source code</span>
-              <span data-lang-vi>Kiểm tra mã nguồn</span>
-            </a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            <span data-lang-en>100% TypeScript CLI and Cloudflare Worker broker, MIT-licensed with Vitest coverage.</span>
-            <span data-lang-vi>100% TypeScript cho cả CLI và Cloudflare Worker broker, giấy phép MIT kèm bộ test Vitest.</span>
+    <!-- 2. Con số chính -->
+    <section class="gdc-gutter" aria-label="Tóm tắt">
+      <div class="gdc-wrap">
+        <dl class="gdc-stats gdc-reveal">
+          {stats.map((s) => (
+            <div>
+              <dt>
+                <span data-lang-vi>{s.vi}</span>
+                <span data-lang-en>{s.en}</span>
+              </dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. Video có chương -->
+    <VideoTour />
+
+    <!-- 4. Tính năng -->
+    <section id="features" class="gdc-gutter gdc-sec" aria-labelledby="features-title">
+      <div class="gdc-wrap">
+        <div class="gdc-sec-head gdc-sec-head-center gdc-reveal">
+          <p class="gdc-eyebrow">
+            <span data-lang-vi>Tính năng</span>
+            <span data-lang-en>Features</span>
           </p>
+          <h2 class="gdc-h2" id="features-title">
+            <span data-lang-vi>Từ một bảng nhanh đến báo cáo đầy đủ</span>
+            <span data-lang-en>From a quick table to a full report</span>
+          </h2>
         </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-              <span data-lang-en>Report a bug or idea</span>
-              <span data-lang-vi>Báo lỗi hoặc đề xuất tính năng</span>
-            </a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            <span data-lang-en>Open a GitHub issue for new plan tiers, table options, or OAuth edge cases.</span>
-            <span data-lang-vi>Mở issue trên GitHub để bổ sung gói cước mới, tùy chọn bảng hoặc xử lý các trường hợp OAuth.</span>
-          </p>
+
+        <div class="gdc-rows">
+          {features.map((f, i) => (
+            <article class:list={['gdc-row', f.report ? i % 2 === 1 && 'gdc-row-flip' : 'gdc-row-stack']}>
+              <div class="gdc-row-copy gdc-reveal">
+                <span class="gdc-flag">{f.flag}</span>
+                <h3 class="gdc-h3">
+                  <span data-lang-vi>{f.title.vi}</span>
+                  <span data-lang-en>{f.title.en}</span>
+                </h3>
+                <p class="gdc-row-desc">
+                  <span data-lang-vi>{f.desc.vi}</span>
+                  <span data-lang-en>{f.desc.en}</span>
+                </p>
+                <ul class="gdc-checks">
+                  {f.points.map((p) => (
+                    <li>
+                      <span data-lang-vi>{p.vi}</span>
+                      <span data-lang-en>{p.en}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="gdc-row-media gdc-reveal">
+                {f.report ? <ReportShot /> : <Term cmd={f.cmd!} html={f.html!} label={f.label!} wide={f.wide} />}
+              </div>
+            </article>
+          ))}
         </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={`${repoUrl}/blob/main/broker/README.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-              <span data-lang-en>Self-host the OAuth broker</span>
-              <span data-lang-vi>Tự host OAuth broker</span>
-            </a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Deploy your own Cloudflare Worker in minutes and point CLI via <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Triển khai Cloudflare Worker riêng trong vài phút và trỏ CLI bằng <code class="rounded border border-line bg-card px-1 py-0.5 font-mono text-xs">gdc init --broker</code>.
-          </p>
-        </div>
-        <div class="border-t border-line py-5">
-          <h3 class="text-base font-semibold">
-            <a href={`${siteUrl}/faq#vi`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">
-              <span data-lang-en>Vietnamese Docs &amp; FAQ</span>
-              <span data-lang-vi>Hướng dẫn &amp; FAQ Tiếng Việt</span>
-            </a>
-          </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-en>
-            Read the bilingual security FAQ and full Vietnamese docs at{' '}
-            <a href={`${repoUrl}/blob/main/README.vi.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">README.vi.md</a>.
-          </p>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted" data-lang-vi>
-            Xem giải đáp bảo mật song ngữ và tài liệu đầy đủ tại{' '}
-            <a href={`${repoUrl}/blob/main/README.vi.md`} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">README.vi.md</a>.
-          </p>
+
+        <div class="gdc-extras">
+          {extras.map((x) => (
+            <article class="gdc-extra gdc-reveal">
+              <span class="gdc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={x.icon} /></svg>
+              </span>
+              <h3 class="gdc-h4">
+                <span data-lang-vi>{x.title.vi}</span>
+                <span data-lang-en>{x.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{x.desc.vi}</span>
+                <span data-lang-en>{x.desc.en}</span>
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
-  </article>
 
-  <style is:global>
-    [data-gdc-page] .gdc-term {
-      margin: 0;
-      background: #141417;
-      color: #e8e8ed;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-      overflow: hidden;
+    <!-- 5. Bảng lệnh -->
+    <section id="commands" class="gdc-gutter gdc-sec" aria-labelledby="commands-title">
+      <div class="gdc-wrap">
+        <div class="gdc-sec-head gdc-reveal">
+          <p class="gdc-eyebrow">
+            <span data-lang-vi>Tham chiếu lệnh</span>
+            <span data-lang-en>Command reference</span>
+          </p>
+          <h2 class="gdc-h2" id="commands-title">
+            <span data-lang-vi>9 lệnh cho cả vòng đời tài khoản</span>
+            <span data-lang-en>Nine commands for the whole account lifecycle</span>
+          </h2>
+        </div>
+        <div class="gdc-cmds gdc-reveal">
+          {GDC_COMMANDS.map((c) => (
+            <div class="gdc-cmd">
+              <div class="gdc-cmd-name">
+                {c.cmd}
+                <span class="gdc-cmd-flags">{c.flags}</span>
+              </div>
+              <p>
+                <span data-lang-vi>{c.vi}</span>
+                <span data-lang-en>{c.en}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bảo mật -->
+    <section id="security" class="gdc-gutter gdc-sec" aria-labelledby="security-title">
+      <div class="gdc-wrap">
+        <div class="gdc-sec-head gdc-reveal">
+          <p class="gdc-eyebrow">
+            <span data-lang-vi>Bảo mật</span>
+            <span data-lang-en>Security</span>
+          </p>
+          <h2 class="gdc-h2" id="security-title">
+            <span data-lang-vi>Quyền tối thiểu, không lưu token trên máy chủ</span>
+            <span data-lang-en>Minimal permission, no tokens stored on a server</span>
+          </h2>
+          <p class="gdc-lead">
+            <span data-lang-vi>Thiết kế để kiểm chứng được và theo Google API Services User Data Policy. Không scrape web, không đọc cookie trình duyệt.</span>
+            <span data-lang-en>Designed to be verifiable and aligned with the Google API Services User Data Policy. No web scraping, no browser cookie extraction.</span>
+          </p>
+        </div>
+        <ol class="gdc-flow gdc-reveal" aria-label="OAuth 2.0 PKCE">
+          {flow.map((s) => (
+            <li>
+              <span class="gdc-step">{s.n}</span>
+              <h3>
+                <span data-lang-vi>{s.title.vi}</span>
+                <span data-lang-en>{s.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{s.desc.vi}</span>
+                <span data-lang-en>{s.desc.en}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+        <div class="gdc-trust gdc-reveal">
+          {trust.map((t) => (
+            <div>
+              <h3 class="gdc-h4" style="margin-top:0">
+                <span data-lang-vi>{t.title.vi}</span>
+                <span data-lang-en>{t.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{t.desc.vi}</span>
+                <span data-lang-en>{t.desc.en}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Cài đặt -->
+    <section id="install" class="gdc-gutter gdc-sec" aria-labelledby="qs-title">
+      <div class="gdc-wrap gdc-qs">
+        <div class="gdc-sec-head gdc-reveal">
+          <p class="gdc-eyebrow">
+            <span data-lang-vi>Bắt đầu nhanh</span>
+            <span data-lang-en>Quick start</span>
+          </p>
+          <h2 class="gdc-h2" id="qs-title">
+            <span data-lang-vi>Từ git clone đến báo cáo đầu tiên trong 30 giây</span>
+            <span data-lang-en>From git clone to your first report in 30 seconds</span>
+          </h2>
+          <p class="gdc-lead">
+            <span data-lang-vi>Cần Node.js 20 trở lên. Sau npm link, lệnh gdc dùng được ở mọi thư mục.</span>
+            <span data-lang-en>Requires Node.js 20 or newer. After npm link, the gdc command works from any folder.</span>
+          </p>
+          <ul class="gdc-stack" aria-label="Stack">
+            {stack.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+
+        <div class="gdc-qs-term gdc-reveal" data-gdc-quickstart>
+          <div class="gdc-qs-bar">
+            <div role="tablist" aria-label="Lệnh cài đặt" class="gdc-qs-tabs">
+              {quickstartTabs.map((tab, i) => (
+                <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-qs-tab data-code={tab.code}>
+                  <span data-lang-vi>{tab.label}</span>
+                  <span data-lang-en>{tab.labelEn}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" class="gdc-copy" data-qs-copy aria-live="polite">
+              <span data-lang-vi data-qs-copy-vi>Sao chép</span>
+              <span data-lang-en data-qs-copy-en>Copy</span>
+            </button>
+          </div>
+          <pre><code data-qs-code>{quickstartTabs[0].code}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <Faq />
+
+    <!-- 9. Kêu gọi -->
+    <section class="gdc-gutter gdc-sec gdc-sec-end" aria-labelledby="end-title">
+      <div class="gdc-wrap">
+        <div class="gdc-end gdc-reveal">
+          <h2 class="gdc-end-title" id="end-title">
+            <span data-lang-vi>Biết ngay tài khoản nào sắp đầy</span>
+            <span data-lang-en>Know which account is about to fill up</span>
+          </h2>
+          <p class="gdc-end-lede">
+            <span data-lang-vi>Mã nguồn mở theo giấy phép <a href={licenseUrl} target="_blank" rel="noopener noreferrer">MIT</a>. Cần hỗ trợ hoặc muốn bổ sung gói cước mới, hãy mở một issue trên GitHub.</span>
+            <span data-lang-en>Open source under the <a href={licenseUrl} target="_blank" rel="noopener noreferrer">MIT license</a>. Need help, or want a new plan tier added? Open an issue on GitHub.</span>
+          </p>
+          <div class="gdc-hero-cta">
+            <a href="#install" class="gdc-btn gdc-btn-primary">
+              <span data-lang-vi>Hướng dẫn cài đặt</span>
+              <span data-lang-en>Install guide</span>
+            </a>
+            <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="gdc-btn gdc-btn-ghost">
+              <span data-lang-vi>Bản phát hành {version}</span>
+              <span data-lang-en>Release {version}</span>
+            </a>
+          </div>
+          <ul class="gdc-end-links">
+            {links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  <span data-lang-vi>{l.vi}</span>
+                  <span data-lang-en>{l.en}</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const page = document.querySelector<HTMLElement>('.gdc-page');
+    page?.classList.add('gdc-js');
+
+    // Hiện dần các khối khi cuộn tới
+    const reveals = document.querySelectorAll<HTMLElement>('.gdc-reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-in'));
     }
 
-    [data-gdc-page] .gdc-term-bar {
-      height: 36px;
-      background: #222227;
-      color: #a1a1aa;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    [data-gdc-page] .gdc-lights {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex: none;
-    }
-
-    [data-gdc-page] .gdc-lights i {
-      display: block;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    [data-gdc-page] .gdc-lights i:nth-child(1) { background: #ff5f57; }
-    [data-gdc-page] .gdc-lights i:nth-child(2) { background: #febc2e; }
-    [data-gdc-page] .gdc-lights i:nth-child(3) { background: #28c840; }
-
-    [data-gdc-page] .gdc-term-title {
-      flex: 1;
-      text-align: center;
-      margin-right: 48px;
-      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      color: #a1a1aa;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    [data-gdc-page] .gdc-term-body {
-      margin: 0;
-      padding: 18px 20px 20px;
-      overflow-x: auto;
-      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.62;
-      color: #e8e8ed;
-      tab-size: 2;
-    }
-
-    [data-gdc-page] .gdc-term-body.gdc-term-wide {
-      font-size: 11.5px;
-    }
-
-    [data-gdc-page] .gdc-term-body:focus-visible {
-      outline: 2px solid #60a5fa;
-      outline-offset: -2px;
-    }
-
-    [data-gdc-page] .t-prompt { color: #94a3b8; user-select: none; }
-    [data-gdc-page] .t-cmd,
-    [data-gdc-page] .t-head,
-    [data-gdc-page] .t-tot { color: #ffffff; font-weight: 600; }
-    [data-gdc-page] .t-sep { color: #52525b; }
-    [data-gdc-page] .t-ok { color: #4ade80; }
-    [data-gdc-page] .t-warn { color: #fbbf24; }
-    [data-gdc-page] .t-crit { color: #f87171; }
-    [data-gdc-page] .t-cyan { color: #38bdf8; }
-
-    [data-gdc-page] .gdc-tab[aria-selected='true'] {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-    }
-
-    [data-gdc-page] .gdc-tab-panel[hidden] {
-      display: none;
-    }
-
-    @media (max-width: 640px) {
-      [data-gdc-page] .gdc-term-body,
-      [data-gdc-page] .gdc-term-body.gdc-term-wide {
-        padding: 14px;
-        font-size: 11.5px;
-      }
-    }
-  </style>
-
-  <script is:inline>
-    (function () {
-      var root = document.querySelector('[data-gdc-page]');
-      if (!root) return;
-
-      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-      var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
-
-      function activateTab(tab, focusTab) {
-        var targetId = tab.getAttribute('aria-controls');
-        tabs.forEach(function (item) {
-          var selected = item === tab;
-          item.setAttribute('aria-selected', selected ? 'true' : 'false');
-          item.setAttribute('tabindex', selected ? '0' : '-1');
+    // Tab ở hero (role=tablist: mũi tên, Home, End)
+    document.querySelectorAll<HTMLElement>('[data-gdc-showcase]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-gdc-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-gdc-panel]'));
+      const select = (i: number, focus = false) => {
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+          t.tabIndex = k === i ? 0 : -1;
         });
-        panels.forEach(function (panel) {
-          panel.hidden = panel.id !== targetId;
-        });
-        if (focusTab) tab.focus();
-      }
-
-      tabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () {
-          activateTab(tab, false);
-        });
-        tab.addEventListener('keydown', function (event) {
-          var nextIndex = null;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = tabs.length - 1;
-          if (nextIndex !== null) {
-            event.preventDefault();
-            activateTab(tabs[nextIndex], true);
+        panels.forEach((p, k) => (p.hidden = k !== i));
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          const last = tabs.length - 1;
+          const next =
+            e.key === 'ArrowRight' ? (i === last ? 0 : i + 1) : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
+          if (next >= 0) {
+            e.preventDefault();
+            select(next, true);
           }
         });
       });
+    });
 
-      var copyButtons = Array.prototype.slice.call(root.querySelectorAll('.copy-btn[data-copy]'));
-      copyButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var source = document.getElementById(btn.getAttribute('data-copy') || '');
-          if (!source) return;
-          var text = source.textContent || '';
-          var header = btn.parentElement;
-          var status = header ? header.querySelector('.copy-status') : null;
-          var labelEn = btn.querySelector('[data-copy-en]');
-          var labelVi = btn.querySelector('[data-copy-vi]');
-          var isVi = document.documentElement.dataset.lang === 'vi';
-
-          function markCopied() {
-            if (status) status.textContent = isVi ? 'Đã chép' : 'Copied';
-            if (labelEn) labelEn.textContent = 'Copied';
-            if (labelVi) labelVi.textContent = 'Đã chép';
-            setTimeout(function () {
-              if (status) status.textContent = '';
-              if (labelEn) labelEn.textContent = 'Copy';
-              if (labelVi) labelVi.textContent = 'Sao chép';
-            }, 1800);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(markCopied, function () {});
-          }
-        });
+    // Lệnh cài đặt: đổi tab, sao chép
+    document.querySelectorAll<HTMLElement>('[data-gdc-quickstart]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-qs-tab]'));
+      const code = root.querySelector<HTMLElement>('[data-qs-code]');
+      const copy = root.querySelector<HTMLButtonElement>('[data-qs-copy]');
+      if (!code) return;
+      tabs.forEach((t) =>
+        t.addEventListener('click', () => {
+          tabs.forEach((x) => x.setAttribute('aria-selected', x === t ? 'true' : 'false'));
+          code.textContent = t.dataset.code ?? '';
+        }),
+      );
+      const vi = copy?.querySelector<HTMLElement>('[data-qs-copy-vi]');
+      const en = copy?.querySelector<HTMLElement>('[data-qs-copy-en]');
+      let timer = 0;
+      copy?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+        } catch {
+          return;
+        }
+        if (vi) vi.textContent = 'Đã chép';
+        if (en) en.textContent = 'Copied';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (vi) vi.textContent = 'Sao chép';
+          if (en) en.textContent = 'Copy';
+        }, 1800);
       });
-    })();
+    });
   </script>
 </Base>

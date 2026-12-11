@@ -1,0 +1,20 @@
+---
+// Cửa sổ terminal hiển thị đầu ra thật của gdc (HTML đã đổi từ ANSI, xem src/data/gdc-terms.ts).
+interface Props {
+  cmd: string;
+  html: string;
+  label: string;
+  wide?: boolean;
+}
+const { cmd, html, label, wide = false } = Astro.props;
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const body = `<span class="gt-p">~ %</span> <span class="gt-cmd">${escape(cmd)}</span>\n${html}`;
+---
+
+<figure class="gdc-term" aria-label={label}>
+  <div class="gdc-term-bar" aria-hidden="true">
+    <span class="gdc-lights"><i></i><i></i><i></i></span>
+    <span class="gdc-term-title">zsh — {cmd}</span>
+  </div>
+  <pre class:list={[wide && 'gt-wide']} tabindex="0" set:html={body} />
+</figure>
