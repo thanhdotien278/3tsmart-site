@@ -1,0 +1,47 @@
+{
+  "duration": 60,
+  "chapters": [
+    {
+      "title": {
+        "vi": "Giới thiệu",
+        "en": "Introduction"
+      },
+      "start": 0
+    },
+    {
+      "title": {
+        "vi": "Lọc loại da & biến thể",
+        "en": "Skin filter & variants"
+      },
+      "start": 16
+    },
+    {
+      "title": {
+        "vi": "Khách vãng lai & VietQR",
+        "en": "Guest checkout & VietQR"
+      },
+      "start": 24
+    },
+    {
+      "title": {
+        "vi": "Xử lý đơn & tra cứu",
+        "en": "Fulfillment & lookup"
+      },
+      "start": 34
+    },
+    {
+      "title": {
+        "vi": "Phân quyền & Audit Log",
+        "en": "RBAC & audit trail"
+      },
+      "start": 44
+    },
+    {
+      "title": {
+        "vi": "Tin cậy & chạy thử",
+        "en": "Trust & quickstart"
+      },
+      "start": 52
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "showcase-video",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic product-intro video: HTML scenes -> frames (Chrome) -> ffmpeg",
+  "scripts": {
+    "preview": "node preview.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

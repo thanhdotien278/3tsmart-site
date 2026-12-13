@@ -1,0 +1,10 @@
+{
+  "slug": "drdo-vn",
+  "outDir": "../../public/videos",
+  "chaptersJson": "../../src/data/drdo-vn-intro-chapters.json",
+  "langs": ["vi", "en"],
+  "posterChapter": 1,
+  "posterOffset": 1.2,
+  "fps": 30,
+  "font": { "family": "Inter", "probe": { "en": "DrDo Abc 123", "vi": "ệờữẫ ĐđƠơ" } }
+}

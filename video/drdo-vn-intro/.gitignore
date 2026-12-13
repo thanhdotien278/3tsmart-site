@@ -1,0 +1,7 @@
+node_modules/
+clips/
+clips-*/
+preview/
+*.log
+assets/shots/
+assets/state.json

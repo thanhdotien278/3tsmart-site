@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>DrDo.vn — video giới thiệu</title>
+<link rel="stylesheet" href="node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/700.css">
+<style>
+  :root {
+    --bg: #f1efe6; --fg: #17261a; --mut: #55644f; --soft: #8a9784; --line: #ddd8c6; --card: #ffffff;
+    --forest: #2f5d33; --forest-d: #234d2a; --sage: #718a62; --sage50: #edf1e4; --ring: #d9a428; --sale: #b4552d; --sale-bg: #f8e9e1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; color: var(--fg); position: relative; font-variant-numeric: tabular-nums; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+  code, .mono { font-family: Menlo, 'SF Mono', Consolas, monospace; }
+
+  /* thương hiệu, chấm chương, cột chữ bên trái */
+  .mark { position: absolute; left: 72px; top: 56px; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 28px; letter-spacing: -.01em; }
+  .mark svg { width: 46px; height: 46px; }
+  .dots { position: absolute; left: 72px; bottom: 56px; display: flex; gap: 8px; }
+  .dots i { width: 26px; height: 6px; border-radius: 3px; background: #cfc9b4; }
+  .dots i.cur { background: var(--forest); width: 44px; }
+  .cap { position: absolute; left: 72px; top: 150px; width: 440px; }
+  .kick { font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: var(--forest); font-weight: 700; }
+  .kick b { color: var(--fg); margin-right: 10px; }
+  .cap h2, .cap .sub, .end, .rtag, .card, .hero { font-variant-numeric: normal; }
+  .cap h2 { text-wrap: balance; font-size: 52px; line-height: 1.1; margin: 20px 0 0; font-weight: 700; letter-spacing: -.02em; }
+  .cap .sub { text-wrap: pretty; font-size: 25px; line-height: 1.42; color: var(--mut); margin-top: 24px; }
+
+  /* cửa sổ trình duyệt chứa ảnh app thật */
+  .bw { position: absolute; left: 556px; top: 114px; width: 1300px; border-radius: 16px; overflow: hidden; background: #fff;
+        border: 1px solid #cfc9b4; box-shadow: 0 30px 70px rgba(23,38,26,.18), 0 6px 18px rgba(23,38,26,.08); }
+  .bar { height: 40px; background: #e6e2d3; display: flex; align-items: center; padding: 0 16px; gap: 8px; position: relative; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #c8c2ac; }
+  .bar span { position: absolute; left: 50%; transform: translateX(-50%); min-width: 440px; text-align: center; font-size: 15px; color: var(--mut);
+              background: #f6f4ec; border-radius: 8px; padding: 5px 16px; font-family: Menlo, monospace; }
+  .view { position: relative; width: 1300px; height: 812.5px; overflow: hidden; background: #faf9f4; }
+  .pan { position: absolute; left: 0; top: 0; width: 1300px; height: 812.5px; transform-origin: 0 0; --inv: 1; }
+  .pan img.ly { position: absolute; left: 0; top: 0; width: 1300px; height: 812.5px; display: block; }
+  .ring { position: absolute; border: calc(4px * var(--inv)) solid var(--ring); border-radius: 10px; box-shadow: 0 8px 22px rgba(23,38,26,.22); }
+  .rtag { position: absolute; left: -4px; bottom: calc(100% + 8px * var(--inv)); white-space: nowrap; background: var(--ring); color: #1c1303; font-weight: 700;
+          font-size: 22px; padding: 8px 16px; border-radius: 9px; transform: scale(var(--inv)); transform-origin: 0 100%; }
+  .ring.b .rtag { bottom: auto; top: calc(100% + 8px * var(--inv)); transform-origin: 0 0; }
+  .ring.l .rtag { bottom: auto; top: 50%; left: auto; right: calc(100% + 10px * var(--inv)); transform: translateY(-50%) scale(var(--inv)); transform-origin: 100% 50%; }
+  .ring.g { border-color: var(--forest); } .ring.g .rtag { background: var(--forest); color: #fff; }
+  .ring.r { border-color: var(--sale); } .ring.r .rtag { background: var(--sale); color: #fff; }
+
+  /* thẻ pain -> giải pháp (chương 1) */
+  .card { position: absolute; left: 72px; width: 440px; height: 178px; border-radius: 18px; background: var(--card); border: 2px solid #e6c3b3; overflow: hidden; }
+  .card > div { position: absolute; inset: 0; padding: 20px 24px; }
+  .card .lb { font-size: 15px; font-weight: 700; letter-spacing: .14em; }
+  .card .t1 { margin-top: 8px; font-size: 25px; line-height: 1.3; font-weight: 500; }
+  .card .t2 { margin-top: 6px; font-size: 20px; line-height: 1.35; color: var(--mut); }
+
+  /* mở đầu thương hiệu (chương 1, 12-16 s) */
+  .hero { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
+  .hero svg { width: 150px; height: 150px; }
+  .hero h1 { font-size: 160px; line-height: 1; margin: 22px 0 0; font-weight: 700; letter-spacing: -.035em; }
+  .hero .sub { font-size: 44px; margin-top: 26px; color: var(--mut); font-weight: 500; }
+  .hero .chips { margin-top: 44px; display: flex; gap: 14px; justify-content: center; }
+  .chip { font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 999px; background: var(--sage50); color: var(--forest-d); border: 1px solid #d3dcc4; }
+
+  /* chương 5: ba vai trò */
+  .mini { position: absolute; top: 150px; width: 380px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #cfc9b4; box-shadow: 0 16px 34px rgba(23,38,26,.14); }
+  .mini img { display: block; width: 380px; height: 237.5px; }
+  .mini .rl { padding: 14px 16px 16px; }
+  .mini .rl b { display: block; font-size: 26px; }
+  .mini .rl span { display: block; margin-top: 4px; font-size: 19px; color: var(--mut); font-family: Menlo, monospace; }
+  .minis-note { position: absolute; left: 40px; right: 40px; top: 590px; font-size: 32px; font-weight: 500; line-height: 1.4; color: var(--mut); }
+  .minis-note b { color: var(--fg); }
+
+  /* chương 6: hai khung thanh toán cạnh nhau */
+  .pc { position: absolute; top: 70px; width: 580px; border-radius: 14px; background: #fff; border: 1px solid #cfc9b4; box-shadow: 0 16px 34px rgba(23,38,26,.14); overflow: hidden; }
+  .pc .im { position: relative; }
+  .pc img { display: block; width: 580px; }
+  .pc .rl { padding: 14px 18px 16px; border-top: 1px solid #e6e2d3; }
+  .pc .rl b { display: block; font-size: 28px; }
+  .pc .rl span { display: block; margin-top: 4px; font-size: 20px; color: var(--mut); }
+  .pc .rg { position: absolute; border: 4px solid var(--forest); border-radius: 10px; box-shadow: 0 8px 22px rgba(23,38,26,.22); }
+  .pn { position: absolute; left: 40px; right: 40px; top: 668px; font-size: 32px; font-weight: 500; line-height: 1.4; color: var(--mut); }
+  .pn b { color: var(--fg); }
+
+  /* thẻ kết */
+  .end { position: absolute; left: 0; right: 0; top: 120px; text-align: center; }
+  .end svg { width: 120px; height: 120px; }
+  .end h2 { font-size: 100px; margin: 22px 0 0; letter-spacing: -.03em; }
+  .end .u1 { display: inline-block; margin-top: 30px; text-align: left; font-family: Menlo, monospace; font-size: 32px; line-height: 1.55; padding: 18px 40px; border-radius: 16px; background: #fff; border: 1px solid #cfc9b4; color: var(--fg); }
+  .end .u1 b { color: var(--forest); font-weight: 400; margin-right: 14px; }
+  .end .u2 { font-size: 36px; font-weight: 700; margin-top: 34px; }
+  .end .u3 { font-size: 26px; color: var(--mut); margin-top: 18px; line-height: 1.5; }
+  .end .chips { margin-top: 36px; display: flex; gap: 12px; justify-content: center; }
+  .end .honest { margin-top: 36px; font-size: 24px; color: var(--sale); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<script src="assets/marks.js"></script>
+</head>
+<body>
+
+<!-- Độ dài mỗi cảnh phải là số giây CHẴN (nhịp nhạc 2 s). Tổng = 16+8+10+10+8+8 = 60 s. -->
+<section class="scene" id="s1" data-dur="16">
+  <div id="s1p" data-n="1" data-dur="12" data-title='{"vi":"Giới thiệu","en":"Introduction"}'></div>
+  <div class="hero">
+    <div id="s1-mark"></div>
+    <h1 id="s1-h"></h1>
+    <div class="sub" id="s1-sub"></div>
+    <div class="chips" id="s1-chips"></div>
+  </div>
+</section>
+<section class="scene" id="s2" data-dur="8" data-n="2" data-title='{"vi":"Lọc loại da & biến thể","en":"Skin filter & variants"}'></section>
+<section class="scene" id="s3" data-dur="10" data-n="3" data-title='{"vi":"Khách vãng lai & VietQR","en":"Guest checkout & VietQR"}'></section>
+<section class="scene" id="s4" data-dur="10" data-n="4" data-title='{"vi":"Xử lý đơn & tra cứu","en":"Fulfillment & lookup"}'></section>
+<section class="scene" id="s5" data-dur="8" data-n="5" data-title='{"vi":"Phân quyền & Audit Log","en":"RBAC & audit trail"}'></section>
+<section class="scene" id="s6" data-dur="8" data-n="6" data-title='{"vi":"Tin cậy & chạy thử","en":"Trust & quickstart"}'></section>
+
+<script>
+/* ============================ CẤU HÌNH DỰ ÁN ============================ */
+const BRAND = {
+  name: 'DrDo.vn',
+  repo: 'github.com/thanhdotien278/drdo-vn',
+  site: '3tsmart.com/projects/drdo-vn',
+  stack: ['React', 'Vite', 'Tailwind', 'Express', 'MongoDB', 'TypeScript'],
+  tagline: { vi: 'Storefront mỹ phẩm: bán hàng và vận hành trong một codebase', en: 'A skincare storefront: selling and operations in one codebase' },
+};
+const SHOTS = 'assets/shots/';
+const M = window.MARKS;
+const rect = (s, k, pad = 0) => { const m = M[s][k]; return [m.x - pad, m.y - pad, m.w + 2 * pad, m.h + 2 * pad]; };
+const union = (...rs) => { const x0 = Math.min(...rs.map(r => r[0])), y0 = Math.min(...rs.map(r => r[1])), x1 = Math.max(...rs.map(r => r[0] + r[2])), y1 = Math.max(...rs.map(r => r[1] + r[3])); return [x0, y0, x1 - x0, y1 - y0]; };
+/* ============================ ENGINE ============================ */
+const LANG = new URLSearchParams(location.search).get('lang') || 'vi';
+document.documentElement.lang = LANG;
+const tr = o => (typeof o === 'string' ? o : (o[LANG] ?? o.vi ?? Object.values(o)[0]));
+const MARK = `<svg viewBox="0 0 58 58" fill="none"><circle cx="29" cy="29" r="29" fill="#2f5d33"/><path d="M29 47c11-6 15-15 14-28C31 19 22 23 17.5 32c-3 6-.5 12.500 4.500 14.500 1.600.7 4.700 1 7 .5Z" stroke="#faf9f4" stroke-width="2.800" stroke-linejoin="round"/><path d="M29 47c0-11 4.500-18 13-26" stroke="#faf9f4" stroke-width="2.800" stroke-linecap="round"/></svg>`;
+const EASE = 'cubic-bezier(.2,.75,.2,1)';
+const anims = [], ticks = [];
+function A(el, kf, o = {}) {
+  const a = el.animate(kf, { duration: (o.dur ?? .5) * 1000, delay: (o.at ?? 0) * 1000, easing: o.ease || EASE, fill: o.fill || 'both' });
+  a.pause(); anims.push(a); return a;
+}
+const rise = (el, at, dur = .5, dy = 16) => A(el, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { at, dur });
+const show = (el, at, dur = .35) => A(el, [{ opacity: 0 }, { opacity: 1 }], { at, dur });
+const hide = (el, at, dur = .3) => A(el, [{ opacity: 1 }, { opacity: 0 }], { at, dur, fill: 'forwards' });
+window.seek = t => { anims.forEach(a => a.currentTime = t * 1000); ticks.forEach(f => f(t)); return true; };
+const el = id => document.getElementById(id);
+const mk = (html, cls, parent) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; if (parent) parent.appendChild(d); return d; };
+const titleOf = s => JSON.parse(s.dataset.title);
+const SCENES = [...document.querySelectorAll('.scene')].map(s => ({ id: s.id, dur: +s.dataset.dur, title: titleOf(s.dataset.title ? s : s.querySelector('[data-title]')) }));
+window.SCENES = SCENES;
+const want = new URLSearchParams(location.search).get('scene') || '1';
+document.getElementById('s' + want).classList.add('on');
+
+const K = 1300 / 1440;   // ảnh chụp 1440 px css -> cửa sổ 1300 px
+const ease = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+/* Khung chung: thương hiệu, chấm chương, kicker, tiêu đề, phụ đề (cột trái) */
+function frame(sc, head, sub, { fadeIn = true } = {}) {
+  const n = +sc.dataset.n, dur = +sc.dataset.dur;
+  sc.insertAdjacentHTML('beforeend', `
+    <div class="mark">${MARK}<span>${BRAND.name}</span></div>
+    <div class="dots">${SCENES.map((_, i) => `<i class="${i + 1 === n ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="cap">
+      <div class="kick"><b>0${n}</b>${tr(titleOf(sc))}</div>
+      <h2>${tr(head)}</h2>
+      ${sub ? `<div class="sub">${tr(sub)}</div>` : ''}
+    </div>`);
+  rise(sc.querySelector('.mark'), .05, .4, 0);
+  rise(sc.querySelector('.kick'), .1, .45); rise(sc.querySelector('h2'), .2, .55, 22);
+  if (sub) rise(sc.querySelector('.sub'), .4, .5);
+  if (fadeIn) A(sc, [{ opacity: 0 }, { opacity: 1 }], { at: 0, dur: .25 });
+  A(sc, [{ opacity: 1 }, { opacity: 0 }], { at: dur - .25, dur: .25, fill: 'forwards', ease: 'linear' });
+}
+
+/* Cửa sổ trình duyệt; urls = [[từ giây, 'đường dẫn'], ...] */
+function browser(sc, urls) {
+  const w = mk(`<div class="bar"><i></i><i></i><i></i><span></span></div><div class="view"><div class="pan"></div></div>`, 'bw', sc);
+  A(w, [{ opacity: 0, transform: 'translateY(28px) scale(.985)' }, { opacity: 1, transform: 'none' }], { at: .1, dur: .6 });
+  const span = w.querySelector('.bar span'), pan = w.querySelector('.pan');
+  ticks.push(t => { let u = urls[0][1]; urls.forEach(([from, p]) => { if (t >= from) u = p; }); span.textContent = 'localhost:5173' + u; });
+  return { w, pan, view: w.querySelector('.view') };
+}
+/* Một ảnh chụp thật, hiện trong [from, to] */
+function layer(pan, file, from, to, cut) {
+  const im = document.createElement('img'); im.className = 'ly'; im.src = SHOTS + file + '.png'; pan.appendChild(im);
+  /* cut = chiều cao css cần giữ: che chân trang placeholder của app (hotline/email giả) */
+  if (cut) im.style.clipPath = `inset(0 0 ${(1 - cut / 900) * 100}% 0)`;
+  if (from > 0) show(im, from, .3);
+  if (to != null) hide(im, to, .3);
+  return im;
+}
+/* Vòng đánh dấu theo toạ độ css của ảnh chụp (1440 px) */
+function ring(pan, [x0, y0, w0, h0], { at, until, label, tone = '', pos = 'a' }) {
+  const x = x0 - 6, y = y0 - 6, w = w0 + 12, h = h0 + 12;
+  const r = mk(label ? `<div class="rtag">${tr(label)}</div>` : '', `ring ${tone} ${pos === 'b' ? 'b' : pos === 'l' ? 'l' : ''}`, pan);
+  r.style.cssText = `left:${x * K}px;top:${y * K}px;width:${w * K}px;height:${h * K}px`;
+  show(r, at, .35); if (until) hide(r, until, .3);
+}
+/* Camera: steps = [{at, box:[x, y, w]}] (css px của ảnh chụp). Thuần theo thời gian t. */
+function cam(pan, steps, dur = .9) {
+  const st = (b) => ({ x: b[0], y: b[1], s: 1440 / b[2] });
+  ticks.push(t => {
+    let i = 0; steps.forEach((s, k) => { if (t >= s.at) i = k; });
+    let c = st(steps[i].box);
+    if (i > 0) { const p = st(steps[i - 1].box), u = Math.min(1, Math.max(0, (t - steps[i].at) / dur)), e = ease(u);
+      c = { x: p.x + (c.x - p.x) * e, y: p.y + (c.y - p.y) * e, s: p.s + (c.s - p.s) * e }; }
+    pan.style.transform = `scale(${c.s}) translate(${-c.x * K}px, ${-c.y * K}px)`;
+    pan.style.setProperty('--inv', String(1 / c.s));
+  });
+}
+
+/* ============================ CHƯƠNG 1: pain -> giải pháp ============================ */
+(function () {
+  const sc = el('s1p');
+  frame(sc, { vi: 'Bán mỹ phẩm online: ba nỗi lo quen thuộc', en: 'Selling skincare online: three familiar worries' }, null);
+  const { pan } = browser(sc, [[0, '/'], [3.0, '/orders/lookup'], [5.5, '/admin'], [8.2, '/admin']]);
+  layer(pan, 'home', 0, 3.3);
+  layer(pan, 'order-vietqr', 3.0, 5.8);
+  layer(pan, 'admin-dashboard-lowstock', 5.5, 8.5);
+  layer(pan, 'employee-admin-forbidden', 8.2, null);
+  ring(pan, rect('order-vietqr', 'qr'), { at: 4.3, until: 5.6, label: { vi: 'VietQR: đúng số tiền + mã đơn', en: 'VietQR: exact amount + order code' }, tone: 'g', pos: 'l' });
+  ring(pan, rect('admin-dashboard-lowstock', 'row0'), { at: 6.9, until: 8.3, label: { vi: 'Tồn khả dụng theo từng SKU', en: 'Available stock per SKU' }, tone: 'g', pos: 'b' });
+  ring(pan, [104, 122, 1232, 156], { at: 9.9, until: 11.8, label: { vi: 'Nhân viên vào /admin: bị chặn', en: 'Staff opening /admin: blocked' }, tone: 'g', pos: 'b' });
+  const items = [
+    { pain: { vi: 'Khách chuyển khoản, phải dò tin nhắn mới biết đơn nào đã thu', en: 'Customers pay by transfer; you scroll chats to see who paid' },
+      ok: { vi: 'VietQR đúng số tiền + mã đơn', en: 'VietQR with exact amount + code' }, sub: { vi: 'Mỗi đơn có trạng thái thanh toán', en: 'Every order has a payment status' }, at: 2.6 },
+    { pain: { vi: 'Hai khách đặt món cuối, shop bán quá số tồn', en: 'Two buyers want the last item; stock oversold' },
+      ok: { vi: 'Tồn giữ chỗ theo từng biến thể', en: 'Stock reserved per variant' }, sub: { vi: 'Cập nhật có điều kiện, không âm kho', en: 'Conditional update, never below zero' }, at: 5.4 },
+    { pain: { vi: 'Nhân viên mới vào được cả khu quản trị', en: 'A new hire can open the whole admin area' },
+      ok: { vi: '3 vai trò, backend quyết định', en: '3 roles, enforced by the backend' }, sub: { vi: 'Nhân viên không hoàn ngược được thanh toán', en: 'Staff cannot reverse a payment' }, at: 8.2 },
+  ];
+  const SOLVE = 1.6;
+  items.forEach((it, i) => {
+    const ok = it.at + SOLVE;
+    const d = mk(`
+      <div class="pl"><div class="lb" style="color:var(--sale)">${tr({ vi: 'VẤN ĐỀ', en: 'PROBLEM' })} ${i + 1}</div><div class="t1">${tr(it.pain)}</div></div>
+      <div class="sv"><div class="lb" style="color:var(--forest)">${tr({ vi: 'GIẢI PHÁP', en: 'SOLUTION' })}</div><div class="t1" style="font-weight:700;font-size:27px">${tr(it.ok)}</div><div class="t2">${tr(it.sub)}</div></div>`, 'card', sc);
+    d.style.top = (400 + i * 196) + 'px';
+    rise(d, it.at, .5, 22);
+    A(d, [{ borderColor: '#e6c3b3', background: '#fdf6f2' }, { borderColor: '#9db98c', background: '#f2f7ec' }], { at: ok, dur: .4 });
+    hide(d.querySelector('.pl'), ok, .25);
+    show(d.querySelector('.sv'), ok + .1, .35);
+  });
+})();
+
+/* Thương hiệu (4 s cuối chương 1) */
+(function () {
+  const OFF = 12, hero = el('s1').querySelector('.hero');
+  el('s1-mark').innerHTML = MARK;
+  el('s1-h').textContent = BRAND.name;
+  el('s1-sub').textContent = tr(BRAND.tagline);
+  el('s1-chips').innerHTML = BRAND.stack.map(s => `<span class="chip">${s}</span>`).join('');
+  rise(el('s1-mark'), OFF + .1, .6, 20); rise(el('s1-h'), OFF + .3, .7, 28); rise(el('s1-sub'), OFF + .7, .6, 18); rise(el('s1-chips'), OFF + 1.0, .6, 18);
+  A(hero, [{ opacity: 0 }, { opacity: 1 }], { at: OFF, dur: .3 });
+  A(hero, [{ opacity: 1 }, { opacity: 0 }], { at: OFF + 3.75, dur: .25, fill: 'forwards', ease: 'linear' });
+})();
+
+/* ============================ CHƯƠNG 2: loại da -> biến thể -> giỏ ============================ */
+(function () {
+  const sc = el('s2');
+  frame(sc, { vi: 'Lọc theo loại da, chọn đúng dung tích', en: 'Filter by skin type, pick the size' },
+            { vi: 'Giá và tồn kho tính theo từng biến thể; biến thể hết hàng bị gắn nhãn, không thêm được vào giỏ.', en: 'Price and stock are kept per variant; sold-out variants are tagged and cannot be added to the cart.' });
+  const { pan } = browser(sc, [[0, '/products'], [3.2, '/products/serum-the-ordinary-niacinamide-10-zinc-1'], [5.8, '/products/serum-the-ordinary-niacinamide-10-zinc-1']]);
+  layer(pan, 'products-oily', 0, 3.5);
+  layer(pan, 'product-variant', 3.2, 6.1);
+  layer(pan, 'cart-drawer', 5.8, null);
+  ring(pan, rect('products-oily', 'chipOily'), { at: .8, until: 3.2, label: { vi: 'Lọc theo loại da', en: 'Filter by skin type' }, tone: 'g', pos: 'b' });
+  ring(pan, rect('product-variant', 'variants'), { at: 4.0, until: 5.3, label: { vi: 'Giá + tồn theo biến thể', en: 'Price + stock per variant' }, tone: 'g', pos: 'a' });
+  ring(pan, rect('product-variant', 'add'), { at: 5.3, until: 5.9, label: { vi: 'Thêm vào giỏ', en: 'Add to cart' }, tone: 'g', pos: 'l' });
+  ring(pan, rect('cart-drawer', 'drawer'), { at: 6.4, label: { vi: 'Giỏ trượt ra ngay', en: 'Cart slides in' }, tone: 'g', pos: 'l' });
+  cam(pan, [{ at: 0, box: [0, 0, 1440] }, { at: 3.4, box: [0, 0, 1440] }, { at: 3.8, box: [640, 260, 800] }, { at: 5.7, box: [0, 0, 1440] }]);
+})();
+
+/* ============================ CHƯƠNG 3: checkout khách vãng lai + VietQR ============================ */
+(function () {
+  const sc = el('s3');
+  frame(sc, { vi: 'Đặt hàng không cần tài khoản', en: 'Check out without an account' },
+            { vi: 'Khách vãng lai điền địa chỉ, dùng mã giảm giá rồi quét VietQR. Tổng tiền do server tính.', en: 'Guests enter an address, use a coupon and scan the VietQR. Totals are set by the server.' });
+  const { pan } = browser(sc, [[0, '/checkout'], [3.2, '/checkout'], [6.2, '/orders/lookup']]);
+  layer(pan, 'checkout-guest', 0, 3.5);
+  layer(pan, 'checkout-coupon', 3.2, 6.5);
+  layer(pan, 'order-vietqr', 6.2, null);
+  ring(pan, union(rect('checkout-guest', 'name'), rect('checkout-guest', 'phone')), { at: .8, until: 3.1, label: { vi: 'Khách vãng lai: không cần đăng nhập', en: 'Guest: no sign-in needed' }, tone: 'g', pos: 'b' });
+  ring(pan, union(rect('checkout-coupon', 'discount'), rect('checkout-coupon', 'total')), { at: 4.0, until: 6.2, label: { vi: 'Tổng tiền tính ở server', en: 'Totals computed on the server' }, tone: 'g', pos: 'b' });
+  ring(pan, rect('order-vietqr', 'qr'), { at: 7.0, label: { vi: 'VietQR: đúng số tiền + mã đơn', en: 'VietQR: exact amount + order code' }, tone: 'g', pos: 'b' });
+  cam(pan, [{ at: 0, box: [0, 0, 1440] }, { at: 3.5, box: [950, 250, 440] }, { at: 6.0, box: [0, 0, 1440] }, { at: 6.5, box: [900, 500, 480] }]);
+})();
+
+/* ============================ CHƯƠNG 4: thu tiền -> giao hàng -> khách tra cứu ============================ */
+(function () {
+  const sc = el('s4');
+  frame(sc, { vi: 'Từ xác nhận thu tiền đến mã vận đơn', en: 'From confirming payment to tracking' },
+            { vi: 'Nhân viên xác nhận thu tiền, nhập mã vận đơn; khách tra cứu bằng mã đơn và số điện thoại.', en: 'Staff confirm payment and enter the tracking code; customers look it up with order number and phone.' });
+  const { pan } = browser(sc, [[0, '/employee/orders/DRD-20261213-0001'], [4.8, '/employee/orders/DRD-20261213-0001'], [7.0, '/orders/lookup']]);
+  layer(pan, 'staff-payment-unpaid', 0, 2.9);
+  layer(pan, 'ship-dialog', 2.6, 5.1);
+  layer(pan, 'staff-payment-employee-paid', 4.8, 7.3);
+  layer(pan, 'lookup-tracking', 7.0, null);
+  ring(pan, rect('staff-payment-unpaid', 'pay'), { at: .8, until: 2.8, label: { vi: 'Xác nhận thu tiền thủ công', en: 'Payment confirmed by hand' }, tone: 'g', pos: 'l' });
+  ring(pan, union(rect('ship-dialog', 'carrier'), rect('ship-dialog', 'tracking')), { at: 3.3, until: 5.0, label: { vi: 'Đơn vị vận chuyển + mã vận đơn', en: 'Carrier + tracking code' }, tone: 'g', pos: 'l' });
+  ring(pan, rect('staff-payment-employee-paid', 'pay'), { at: 5.4, until: 7.2, label: { vi: 'Tồn: giữ chỗ → đã trừ kho', en: 'Stock: reserved → deducted' }, tone: 'g', pos: 'l' });
+  ring(pan, rect('lookup-tracking', 'track'), { at: 7.8, label: { vi: 'Khách tra cứu: thấy mã vận đơn', en: 'Customer lookup shows tracking' }, tone: 'g', pos: 'l' });
+  cam(pan, [{ at: 0, box: [700, 200, 740] }, { at: 2.6, box: [0, 0, 1440] }, { at: 4.8, box: [700, 200, 740] }, { at: 7.0, box: [620, 440, 820] }]);
+})();
+
+/* ============================ CHƯƠNG 5: phân quyền + audit ============================ */
+(function () {
+  const sc = el('s5');
+  frame(sc, { vi: 'Đúng người, đúng việc', en: 'Right person, right job' },
+            { vi: 'Chỉ admin được hoàn ngược thanh toán. Thao tác quản trị và xử lý đơn đều để lại nhật ký.', en: 'Only admins can reverse a payment. Admin and order actions leave an audit trail.' });
+  const { pan } = browser(sc, [[0, '/employee/orders/DRD-20261213-0001'], [4.0, '/admin/audit-logs']]);
+  const group = mk('', '', pan); group.style.cssText = 'position:absolute;inset:0';
+  const cards = [
+    { f: 'panel-pay-employee', x: 40, at: .7, r: { vi: 'Nhân viên', en: 'Employee' }, d: { vi: 'Chỉ có nút xác nhận thu tiền', en: 'Can only confirm payment' } },
+    { f: 'panel-pay-admin', x: 680, at: 1.3, r: { vi: 'Admin', en: 'Admin' }, d: { vi: 'Có thêm nút hoàn ngược thanh toán', en: 'Also gets the reverse-payment button' }, ring: M['staff-payment-admin-paid'] },
+  ];
+  cards.forEach(c => {
+    const d = mk(`<div class="im"><img src="${SHOTS}${c.f}.png"></div><div class="rl"><b>${tr(c.r)}</b><span>${tr(c.d)}</span></div>`, 'pc', group);
+    d.style.left = c.x + 'px';
+    if (c.ring) {
+      const s = 580 / 340, p = c.ring.pay, r = c.ring.revert;
+      const g = mk('', 'rg', d.querySelector('.im')); g.style.cssText = `left:${(r.x - p.x - 6) * s}px;top:${(r.y - p.y - 6) * s}px;width:${(r.w + 12) * s}px;height:${(r.h + 12) * s}px`;
+      show(g, 2.0, .35);
+    }
+    rise(d, c.at, .55, 26);
+  });
+  const note = mk(tr({ vi: '<b>Backend quyết định quyền</b>: nhân viên gửi yêu cầu hoàn ngược thì API trả 403.', en: '<b>The backend decides</b>: a reversal request from staff gets a 403.' }), 'pn', group);
+  rise(note, 2.6, .5, 16);
+  hide(group, 3.8, .35);
+  layer(pan, 'admin-audit', 3.9, null);
+  ring(pan, rect('admin-audit', 'row0'), { at: 4.8, label: { vi: 'Ai, làm gì, trước → sau', en: 'Who, what, before → after' }, tone: 'g', pos: 'l' });
+})();
+
+/* ============================ CHƯƠNG 6: kết ============================ */
+(function () {
+  const sc = el('s6');
+  frame(sc, { vi: 'Mã nguồn mở', en: 'Open source' }, { vi: '', en: '' });
+  ['.mark', '.cap', '.dots'].forEach(q => hide(sc.querySelector(q), .6, .4));
+  const end = mk(`${MARK}<h2>${BRAND.name}</h2>
+    <div class="u1"><div><b>$</b>npm install</div><div><b>$</b>npm run seed</div><div><b>$</b>npm run dev</div></div>
+    <div class="u2">${BRAND.repo}</div>
+    <div class="chips"><span class="chip">MIT</span><span class="chip">JWT 15m + HttpOnly</span><span class="chip">${tr({ vi: '322 unit/int + 4 E2E', en: '322 unit/int + 4 E2E' })}</span></div>
+    <div class="u3">${tr({ vi: '3tsmart.com/projects/drdo-vn · cần MongoDB replica set · chép apps/api/.env.example thành .env', en: '3tsmart.com/projects/drdo-vn · needs MongoDB replica set · copy apps/api/.env.example to .env' })}</div>
+    <div class="honest">${tr({ vi: 'Thanh toán hiện là thủ công, chưa có cổng tự động', en: 'Payments are manual today; no automatic gateway yet' })}</div>`, 'end', sc);
+  show(end, 1.0, .6);
+})();
+
+seek(0);
+</script>
+</body>
+</html>

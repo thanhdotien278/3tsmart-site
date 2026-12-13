@@ -1,0 +1,24 @@
+---
+// Ảnh chụp thật của DrDo.vn trong khung trình duyệt (ảnh webp 1440 px, chân trang placeholder đã cắt).
+import { shot } from '../../data/drdo-vn';
+
+interface Props {
+  name: string;
+  alt: string;
+  route?: string;
+  eager?: boolean;
+  fixed?: boolean; // true: khung luôn tỉ lệ 16:10 (dùng cho tab hero để không giật bố cục)
+}
+const { name, alt, route, eager = false, fixed = false } = Astro.props;
+const s = shot(name);
+---
+
+<figure class:list={['drdo-frame', { 'drdo-frame-fixed': fixed }]}>
+  <div class="drdo-frame-bar" aria-hidden="true">
+    <span class="drdo-dots"><i></i><i></i><i></i></span>
+    {route && <span class="drdo-url">{route}</span>}
+  </div>
+  <div class="drdo-frame-body">
+    <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+</figure>

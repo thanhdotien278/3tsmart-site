@@ -1,0 +1,659 @@
+---
+// Trang giới thiệu DrDo.vn (case study). Ảnh chụp và video lấy từ chính app chạy trên dữ liệu seed giả, xem video/drdo-vn-intro/README.md.
+import Base from '../../layouts/Base.astro';
+import '../../styles/drdo-vn.css';
+import Shot from '../../components/drdovn/Shot.astro';
+import VideoTour from '../../components/drdovn/VideoTour.astro';
+import Faq from '../../components/drdovn/Faq.astro';
+import { DRDO_COMMANDS, DRDO_REPO, DRDO_REPO_URL, DRDO_VIDEO, type Bilingual } from '../../data/drdo-vn';
+import { getRepoMeta } from '../../lib/github';
+
+const repoUrl = DRDO_REPO_URL;
+const repoMeta = await getRepoMeta(DRDO_REPO);
+const totalSec = Math.round(DRDO_VIDEO.duration);
+
+const heroTabs = [
+  { id: 'home', vi: 'Storefront', en: 'Storefront', shot: 'hero-home', route: '/', alt: 'Trang chủ DrDo.vn với banner và sản phẩm chăm sóc da' },
+  { id: 'vietqr', vi: 'Checkout + VietQR', en: 'Checkout + VietQR', shot: 'hero-vietqr', route: '/orders/…', alt: 'Trang đơn hàng của khách vãng lai với mã VietQR chuẩn Napas' },
+  { id: 'order', vi: 'Xử lý đơn', en: 'Order handling', shot: 'hero-order', route: '/employee/orders/…', alt: 'Nhân viên xem đơn chưa thanh toán và nút xác nhận đã thanh toán' },
+  { id: 'stock', vi: 'Tồn theo biến thể', en: 'Stock by variant', shot: 'hero-stock', route: '/admin', alt: 'Dashboard admin với bảng biến thể sắp hết hàng theo từng SKU' },
+];
+
+const stats = [
+  { value: '3', vi: 'vai trò RBAC: khách, nhân viên, admin', en: 'RBAC roles: customer, employee, admin' },
+  { value: '7', vi: 'trường tổng tiền tính tại server', en: 'server-computed order total fields' },
+  { value: '2', vi: 'phương thức đối soát thủ công: COD và VietQR', en: 'manual-reconciliation methods: COD and VietQR' },
+  { value: '322 + 4', vi: 'unit/integration test & hành trình E2E*', en: 'unit/integration tests & E2E journeys*' },
+];
+
+interface Feature {
+  flag: string;
+  title: Bilingual;
+  desc: Bilingual;
+  points: Bilingual[];
+  shots: { name: string; alt: string; route: string; half?: boolean; cap?: Bilingual }[];
+  rev?: boolean;
+  duo?: boolean; // ảnh có cờ half xếp cạnh nhau (từ 720 px)
+}
+
+const features: Feature[] = [
+  {
+    flag: 'catalog · variants',
+    title: { vi: 'Chọn đúng biến thể, thấy ngay còn hàng hay không', en: 'Pick the right size and see if it is in stock' },
+    desc: {
+      vi: 'Khách lọc theo loại da rồi chọn dung tích. Mỗi biến thể có giá, SKU và tồn kho riêng; biến thể hết hàng được gắn nhãn "Hết hàng" và nút thêm vào giỏ bị vô hiệu.',
+      en: 'Shoppers filter by skin type and then choose a size. Each variant has its own price, SKU and stock; a sold-out variant is tagged "Hết hàng" and its add-to-cart button is disabled.',
+    },
+    points: [
+      { vi: 'Lọc theo loại da, danh mục, thương hiệu, giá', en: 'Filter by skin type, category, brand and price' },
+      { vi: 'Giỏ hàng trượt ra ngay khi thêm, giữ nguyên biến thể đã chọn', en: 'The cart slides in on add and keeps the chosen variant' },
+    ],
+    shots: [
+      { name: 'products-oily', alt: 'Danh sách sản phẩm lọc theo loại da dầu', route: '/products' },
+      { name: 'product-variant', alt: 'Trang sản phẩm với lựa chọn dung tích 30ml, 60ml', route: '/products/serum-…' },
+    ],
+  },
+  {
+    flag: 'checkout · VietQR',
+    title: { vi: 'Đặt hàng không cần tài khoản, VietQR đúng số tiền', en: 'Check out without an account, VietQR with the exact amount' },
+    desc: {
+      vi: 'Khách vãng lai điền địa chỉ, áp một mã giảm giá và đặt đơn. Trang đơn hàng hiện ảnh VietQR chứa đúng số tiền và mã đơn. Trình duyệt chỉ gửi địa chỉ, phương thức và mã; server tự lấy giá, tính giảm giá và tổng tiền.',
+      en: 'A guest enters an address, applies one coupon and places the order. The order page shows a VietQR with the exact amount and order code. The browser only sends the address, method and code; the server reads prices and computes the discount and total.',
+    },
+    points: [
+      { vi: 'Mỗi đơn dùng tối đa một mã, kiểm tra ở backend', en: 'One coupon per order, validated on the backend' },
+      { vi: 'Tra cứu đơn bằng mã đơn + số điện thoại, có giới hạn số lần thử', en: 'Order lookup by order number + phone, rate-limited' },
+    ],
+    shots: [
+      { name: 'checkout-coupon', alt: 'Checkout của khách vãng lai đã áp mã DRDO10 với tổng tiền', route: '/checkout' },
+      { name: 'order-vietqr', alt: 'Trang đơn hàng hiển thị khối chuyển khoản VietQR theo mã đơn', route: '/orders/…' },
+    ],
+    rev: true,
+  },
+  {
+    flag: 'orders · shipping',
+    title: { vi: 'Từ xác nhận thu tiền đến mã vận đơn', en: 'From confirming payment to the tracking code' },
+    desc: {
+      vi: 'Đơn mới chờ thu tiền và đang giữ hàng. Nhân viên đối soát, bấm xác nhận thanh toán, rồi nhập đơn vị vận chuyển và mã vận đơn khi giao. Khách tra cứu sẽ thấy mã đó.',
+      en: 'A new order waits for payment and holds its stock. Staff reconcile, click confirm, and enter the carrier and tracking code on shipping. A customer looking the order up sees that code.',
+    },
+    points: [
+      { vi: 'Tồn kho đi theo đơn: đang giữ hàng, rồi đã trừ kho', en: 'Stock follows the order: reserved, then deducted' },
+      { vi: 'Hộp thoại giao hàng yêu cầu đơn vị vận chuyển và mã vận đơn', en: 'The shipping dialog asks for carrier and tracking code' },
+    ],
+    shots: [
+      { name: 'staff-payment-unpaid', alt: 'Khung thanh toán của đơn chưa thanh toán với nút xác nhận', route: '/employee/orders/…' },
+      { name: 'ship-dialog', alt: 'Hộp thoại giao hàng nhập đơn vị vận chuyển và mã vận đơn', route: '/employee/orders/…' },
+    ],
+  },
+  {
+    flag: 'RBAC · audit',
+    title: { vi: 'Đúng người, đúng việc: backend quyết định quyền', en: 'Right person, right job: the backend decides access' },
+    desc: {
+      vi: 'Nhân viên chỉ chuyển đơn từ chưa thanh toán sang đã thanh toán. Hoàn ngược chỉ admin làm được: nút không hiện cho nhân viên, và nếu gọi thẳng API thì nhận 403. Các thao tác quản trị và xử lý đơn đều để lại nhật ký kiểm toán.',
+      en: 'Employees can only move an order from unpaid to paid. Reversing is admin-only: the button is hidden for employees, and calling the API directly returns 403. Admin and order actions leave an audit-log entry.',
+    },
+    points: [
+      { vi: 'Nhân viên mở khu admin sẽ thấy "Không có quyền truy cập"', en: 'An employee opening the admin area sees "no access"' },
+      { vi: 'Nhật ký ghi ai, làm gì, giá trị trước và sau', en: 'The log records who, what, and the before and after values' },
+    ],
+    shots: [
+      { name: 'panel-pay-employee', alt: 'Khung thanh toán dưới góc nhìn nhân viên, chỉ có thông tin, không có nút hoàn ngược', route: '', half: true, cap: { vi: 'Nhân viên: không có nút hoàn ngược', en: 'Employee: no reverse button' } },
+      { name: 'panel-pay-admin', alt: 'Khung thanh toán dưới góc nhìn admin, có nút Đặt lại chưa thanh toán', route: '', half: true, cap: { vi: 'Admin: có nút "Đặt lại chưa thanh toán"', en: 'Admin: has "Reset to unpaid"' } },
+      { name: 'admin-audit', alt: 'Nhật ký kiểm toán với người thao tác, hành động và thay đổi', route: '/admin/audit-logs' },
+    ],
+    rev: true,
+    duo: true,
+  },
+];
+
+const extras = [
+  {
+    title: { vi: 'Điểm thưởng và 4 hạng', en: 'Points and 4 tiers' },
+    desc: {
+      vi: 'Điểm cộng khi đơn đạt trạng thái đã giao (1 điểm cho mỗi 1.000đ tiền hàng, trừ phí vận chuyển) và đổi lúc thanh toán, tối đa 20% tạm tính.',
+      en: 'Points accrue once an order is delivered (1 point per 1,000đ of goods, shipping excluded) and can be redeemed at checkout, up to 20% of the subtotal.',
+    },
+    shot: { name: 'loyalty-after', alt: 'Lịch sử điểm với dòng tích điểm và dòng đổi điểm', route: '/loyalty' },
+  },
+  {
+    title: { vi: 'Mã giảm giá có giới hạn', en: 'Coupons with limits' },
+    desc: {
+      vi: 'Admin tạo mã, đặt giới hạn tổng lượt và lượt mỗi khách, bật hoặc tắt từng mã. Đơn lưu bản chụp mã nên sửa mã sau này không đổi đơn cũ.',
+      en: 'Admins create codes, cap total and per-customer uses and switch each on or off. Orders keep a snapshot, so later edits never change old orders.',
+    },
+    shot: { name: 'admin-coupons', alt: 'Danh sách mã giảm giá với giới hạn lượt dùng', route: '/admin/coupons' },
+  },
+  {
+    title: { vi: 'Khách tự tra cứu đơn', en: 'Customers look up their own order' },
+    desc: {
+      vi: 'Nhập mã đơn và số điện thoại là thấy trạng thái, đơn vị vận chuyển và mã vận đơn, có nút sao chép. Ngoài ra có wishlist, đánh giá kiểm duyệt và banner trang chủ.',
+      en: 'Enter the order number and phone to see status, carrier and tracking code, with a copy button. There are also wishlists, moderated reviews and home banners.',
+    },
+    shot: { name: 'lookup-tracking', alt: 'Khách tra cứu đơn và thấy mã vận đơn', route: '/orders/lookup' },
+  },
+];
+
+const flow = [
+  { b: { vi: 'Khách đặt đơn', en: 'Customer places order' }, s: { vi: 'Đơn tạo ở trạng thái chưa thanh toán; tồn khả dụng được giữ chỗ trong một transaction.', en: 'The order is created unpaid; available stock is reserved inside a transaction.' } },
+  { b: { vi: 'Đối soát thủ công', en: 'Manual reconciliation' }, s: { vi: 'Nhân viên hoặc admin kiểm tra tiền COD hoặc chuyển khoản.', en: 'An employee or admin checks the COD or bank-transfer money.' } },
+  { b: { vi: 'Xác nhận đã thanh toán', en: 'Mark paid' }, s: { vi: 'Đổi trạng thái thanh toán và ghi nhật ký. Hoàn ngược chỉ admin.', en: 'The payment status changes and is logged. Reversal is admin-only.' } },
+  { b: { vi: 'Giao hàng', en: 'Ship' }, s: { vi: 'Nhập đơn vị vận chuyển và mã vận đơn; đơn đã giao thì cộng điểm thưởng.', en: 'Enter carrier and tracking code; once delivered, loyalty points are awarded.' } },
+];
+
+const trust = [
+  {
+    title: { vi: 'Quyền do backend quyết định', en: 'Access is decided by the backend' },
+    desc: { vi: 'Middleware kiểm tra vai trò trả 401 khi chưa đăng nhập và 403 khi sai vai trò, bất kể giao diện hiển thị gì.', en: 'Role middleware returns 401 when signed out and 403 for the wrong role, whatever the UI shows.' },
+  },
+  {
+    title: { vi: 'Giữ chỗ tồn kho không âm', en: 'Stock reservation never goes negative' },
+    desc: { vi: 'Giữ chỗ là một cập nhật có điều kiện chỉ chạy khi tồn khả dụng còn đủ, bên trong transaction MongoDB. Vì vậy cần replica set.', en: 'Reserving is a conditional update that only runs while enough stock is available, inside a MongoDB transaction. That is why a replica set is required.' },
+  },
+  {
+    title: { vi: 'Tổng tiền và mã giảm giá tính ở server', en: 'Totals and coupons are server-side' },
+    desc: { vi: 'Giá gửi từ trình duyệt không được tin; đơn lưu bản chụp mã giảm giá bất biến.', en: 'Prices sent by the browser are not trusted; the order stores an immutable coupon snapshot.' },
+  },
+  {
+    title: { vi: 'Thanh toán thủ công, nói thẳng', en: 'Manual payments, plainly' },
+    desc: { vi: 'VietQR chỉ là ảnh để khách chuyển khoản; tiền không tự khớp vào đơn. Webhook đối soát tự động nằm trong lộ trình, chưa có.', en: 'VietQR is only an image for the customer to transfer against; money does not match itself to the order. An automatic reconciliation webhook is on the roadmap, not built.' },
+  },
+];
+
+const quickstartTabs = [
+  {
+    id: 'install',
+    vi: 'Cài đặt',
+    en: 'Install',
+    code: `git clone ${repoUrl}.git
+cd drdo-vn
+npm install
+cp apps/api/.env.example apps/api/.env`,
+  },
+  {
+    id: 'mongo',
+    vi: 'MongoDB replica set',
+    en: 'MongoDB replica set',
+    code: `# một nút replica set bằng Docker (hoặc dùng MongoDB Atlas)
+docker run -d --name drdo-mongo -p 27017:27017 mongo:7 mongod --replSet rs0 --bind_ip_all
+docker exec drdo-mongo mongosh --eval "rs.initiate()"`,
+  },
+  {
+    id: 'run',
+    vi: 'Seed và chạy',
+    en: 'Seed and run',
+    code: `npm run seed
+npm run dev   # web http://localhost:5173, API http://localhost:4005`,
+  },
+  {
+    id: 'checks',
+    vi: 'Lệnh kiểm tra',
+    en: 'Checks',
+    code: `npm run lint
+npm run typecheck
+npm run build
+npm test   # test API cần MongoDB replica set`,
+  },
+];
+
+const stack = ['React', 'Vite', 'Tailwind', 'Express', 'Mongoose', 'MongoDB', 'TypeScript'];
+const issuesUrl = `${repoUrl}/issues`;
+---
+
+<Base
+  title="DrDo.vn: a skincare storefront, from cart to order operations"
+  titleVi="DrDo.vn: storefront mỹ phẩm, từ giỏ hàng đến vận hành đơn"
+  description="DrDo.vn is an open-source (MIT) React + Express + MongoDB skincare storefront with guest checkout, VietQR, per-variant stock, manual payment confirmation and role-based access."
+  ogImage={DRDO_VIDEO.poster}
+>
+  <div class="drdo-page">
+    <!-- 1. Hero -->
+    <section class="drdo-hero drdo-gutter" aria-labelledby="drdo-hero-title">
+      <div class="drdo-wrap">
+        <a href="/#projects" class="drdo-back">
+          <span data-lang-vi>← Tất cả project</span>
+          <span data-lang-en>← All projects</span>
+        </a>
+
+        <div class="drdo-hero-copy">
+          <div class="drdo-pills">
+            <span class="drdo-pill drdo-pill-hot">v0.1.0</span>
+            <span class="drdo-pill">MIT</span>
+            {stack.map((s) => <span class="drdo-pill">{s}</span>)}
+            <span class="drdo-pill">Node.js ≥ 20</span>
+            <span class="drdo-pill">
+              <span data-lang-vi>Cần MongoDB replica set</span>
+              <span data-lang-en>Needs a MongoDB replica set</span>
+            </span>
+          </div>
+
+          <h1 id="drdo-hero-title" class="drdo-hero-title">
+            <span data-lang-vi>Bán mỹ phẩm online, <em>từ giỏ hàng đến vận hành đơn</em></span>
+            <span data-lang-en>A skincare storefront, <em>from cart to order operations</em></span>
+          </h1>
+
+          <p class="drdo-hero-lede">
+            <span data-lang-vi>
+              DrDo.vn là storefront mỹ phẩm mã nguồn mở cho một cửa hàng nhỏ: khách vãng lai đặt hàng và chuyển khoản bằng VietQR, nhân viên xử lý đơn và tồn kho theo biến thể, admin quản trị. Thanh toán đối soát thủ công, chưa có cổng thanh toán.
+            </span>
+            <span data-lang-en>
+              DrDo.vn is an open-source skincare storefront for a small shop: guests order and pay by VietQR transfer, employees handle orders and per-variant stock, admins run the shop. Payments are reconciled by hand; there is no payment gateway yet.
+            </span>
+          </p>
+
+          <div class="drdo-hero-cta">
+            <a href="#video" class="drdo-btn drdo-btn-primary">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" /></svg>
+              <span data-lang-vi>Xem video {totalSec} giây</span>
+              <span data-lang-en>Watch the {totalSec}s tour</span>
+            </a>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="drdo-btn drdo-btn-ghost">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+              <span data-lang-vi>Mã nguồn trên GitHub</span>
+              <span data-lang-en>Source on GitHub</span>
+              {repoMeta && repoMeta.stars > 0 && <span class="drdo-btn-count">{repoMeta.stars} ★</span>}
+            </a>
+          </div>
+        </div>
+
+        <div class="drdo-stage" data-drdo-showcase>
+          <div role="tablist" aria-label="Màn hình DrDo.vn" class="drdo-tabs">
+            {heroTabs.map((tab, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`drdo-tab-${tab.id}`}
+                aria-controls={`drdo-panel-${tab.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="drdo-tab"
+                data-drdo-tab
+              >
+                <span data-lang-vi>{tab.vi}</span>
+                <span data-lang-en>{tab.en}</span>
+              </button>
+            ))}
+          </div>
+          <div>
+            {heroTabs.map((tab, i) => (
+              <div role="tabpanel" id={`drdo-panel-${tab.id}`} aria-labelledby={`drdo-tab-${tab.id}`} hidden={i !== 0} data-drdo-panel>
+                <Shot name={tab.shot} alt={tab.alt} route={tab.route} eager={i === 0} fixed />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Số liệu -->
+    <section class="drdo-gutter drdo-sec" aria-label="Tóm tắt">
+      <div class="drdo-wrap">
+        <dl class="drdo-stats drdo-reveal">
+          {stats.map((s) => (
+            <div class="drdo-stat">
+              <dt>
+                <span data-lang-vi>{s.vi}</span>
+                <span data-lang-en>{s.en}</span>
+              </dt>
+              <dd><b>{s.value}</b></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="drdo-stats-note">
+          <span data-lang-vi>* Đếm ngày 13/12/2026 các khối <code>it</code>/<code>test</code>: 270 ở API, 52 ở web; ngoài ra có 4 hành trình E2E Playwright. Đây là số khai báo trong mã nguồn, chưa chạy trong phiên này.</span>
+          <span data-lang-en>* <code>it</code>/<code>test</code> blocks counted 2026-12-13: 270 in the API, 52 in the web app, plus 4 Playwright end-to-end journeys. Declared in source, not executed in this session.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Video -->
+    <VideoTour />
+
+    <!-- 4. Tính năng -->
+    <section id="features" class="drdo-gutter drdo-sec" aria-labelledby="features-title">
+      <div class="drdo-wrap">
+        <div class="drdo-sec-head drdo-sec-head-center drdo-reveal">
+          <p class="drdo-eyebrow">
+            <span data-lang-vi>Tính năng</span>
+            <span data-lang-en>Features</span>
+          </p>
+          <h2 class="drdo-h2" id="features-title">
+            <span data-lang-vi>Một vòng bán hàng, từ khách đến người vận hành</span>
+            <span data-lang-en>One full sales loop, from shopper to operator</span>
+          </h2>
+        </div>
+
+        {features.map((f) => (
+          <article class:list={['drdo-feat', { 'drdo-feat-rev': f.rev }]}>
+            <div class="drdo-feat-copy drdo-reveal">
+              <span class="drdo-flag">{f.flag}</span>
+              <h3 class="drdo-h3">
+                <span data-lang-vi>{f.title.vi}</span>
+                <span data-lang-en>{f.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{f.desc.vi}</span>
+                <span data-lang-en>{f.desc.en}</span>
+              </p>
+              <ul class="drdo-points">
+                {f.points.map((p) => (
+                  <li>
+                    <span data-lang-vi>{p.vi}</span>
+                    <span data-lang-en>{p.en}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class:list={['drdo-feat-media', 'drdo-reveal', { 'drdo-feat-duo': f.duo }]}>
+              {f.shots.map((s) => (
+                <div class:list={{ 'drdo-half': s.half }}>
+                  <Shot name={s.name} alt={s.alt} route={s.route} />
+                  {s.cap && (
+                    <p class="drdo-shot-cap">
+                      <span data-lang-vi>{s.cap.vi}</span>
+                      <span data-lang-en>{s.cap.en}</span>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+
+        <div class="drdo-extras">
+          {extras.map((x) => (
+            <article class="drdo-card drdo-card-shot drdo-reveal">
+              <Shot name={x.shot.name} alt={x.shot.alt} route={x.shot.route} />
+              <h3>
+                <span data-lang-vi>{x.title.vi}</span>
+                <span data-lang-en>{x.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{x.desc.vi}</span>
+                <span data-lang-en>{x.desc.en}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tham chiếu lệnh -->
+    <section id="reference" class="drdo-gutter drdo-sec" aria-labelledby="reference-title">
+      <div class="drdo-wrap">
+        <div class="drdo-sec-head drdo-reveal">
+          <p class="drdo-eyebrow">
+            <span data-lang-vi>Tham chiếu</span>
+            <span data-lang-en>Reference</span>
+          </p>
+          <h2 class="drdo-h2" id="reference-title">
+            <span data-lang-vi>Các lệnh npm của dự án</span>
+            <span data-lang-en>The project's npm commands</span>
+          </h2>
+          <p class="drdo-lede">
+            <span data-lang-vi>Lấy từ <code>package.json</code> gốc và README.</span>
+            <span data-lang-en>Taken from the root <code>package.json</code> and the README.</span>
+          </p>
+        </div>
+        <div class="drdo-table-wrap drdo-reveal" role="region" aria-labelledby="reference-title" tabindex="0">
+          <table class="drdo-table">
+            <thead>
+              <tr>
+                <th scope="col"><span data-lang-vi>Lệnh</span><span data-lang-en>Command</span></th>
+                <th scope="col"><span data-lang-vi>Việc làm</span><span data-lang-en>What it does</span></th>
+                <th scope="col"><span data-lang-vi>Ghi chú</span><span data-lang-en>Note</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {DRDO_COMMANDS.map((c) => (
+                <tr>
+                  <th scope="row"><code>{c.cmd}</code></th>
+                  <td><span data-lang-vi>{c.what.vi}</span><span data-lang-en>{c.what.en}</span></td>
+                  <td><span data-lang-vi>{c.note.vi}</span><span data-lang-en>{c.note.en}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tin cậy -->
+    <section id="trust" class="drdo-gutter drdo-sec" aria-labelledby="trust-title">
+      <div class="drdo-wrap">
+        <div class="drdo-sec-head drdo-reveal">
+          <p class="drdo-eyebrow">
+            <span data-lang-vi>Độ tin cậy</span>
+            <span data-lang-en>Trust</span>
+          </p>
+          <h2 class="drdo-h2" id="trust-title">
+            <span data-lang-vi>Thanh toán thủ công, nhưng có quy trình và dấu vết</span>
+            <span data-lang-en>Manual payments, with a process and a trail</span>
+          </h2>
+          <p class="drdo-lede">
+            <span data-lang-vi>Vòng đời một đơn hàng, đúng như mã nguồn xử lý:</span>
+            <span data-lang-en>The life of one order, as the code handles it:</span>
+          </p>
+        </div>
+
+        <ol class="drdo-flow drdo-reveal" style="list-style:none;padding:0">
+          {flow.map((st) => (
+            <li class="drdo-step">
+              <b>
+                <span data-lang-vi>{st.b.vi}</span>
+                <span data-lang-en>{st.b.en}</span>
+              </b>
+              <span>
+                <span data-lang-vi>{st.s.vi}</span>
+                <span data-lang-en>{st.s.en}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div class="drdo-trust">
+          {trust.map((t) => (
+            <article class="drdo-card drdo-reveal">
+              <h3>
+                <span data-lang-vi>{t.title.vi}</span>
+                <span data-lang-en>{t.title.en}</span>
+              </h3>
+              <p>
+                <span data-lang-vi>{t.desc.vi}</span>
+                <span data-lang-en>{t.desc.en}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Chạy thử -->
+    <section id="quickstart" class="drdo-gutter drdo-sec" aria-labelledby="quickstart-title">
+      <div class="drdo-wrap">
+        <div class="drdo-sec-head drdo-reveal">
+          <p class="drdo-eyebrow">
+            <span data-lang-vi>Chạy thử</span>
+            <span data-lang-en>Run it</span>
+          </p>
+          <h2 class="drdo-h2" id="quickstart-title">
+            <span data-lang-vi>Chạy trên máy bạn</span>
+            <span data-lang-en>Run it on your machine</span>
+          </h2>
+          <p class="drdo-lede">
+            <span data-lang-vi>Lệnh lấy từ README của dự án. Tài khoản dev nằm trong README, không in ở đây.</span>
+            <span data-lang-en>Commands come from the project README. Dev accounts are listed there, not here.</span>
+          </p>
+        </div>
+
+        <div class="drdo-code drdo-reveal" data-drdo-quickstart>
+          <div class="drdo-code-tabs" role="tablist" aria-label="Lệnh chạy thử">
+            {quickstartTabs.map((t, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="drdo-code-tab"
+                id={`drdo-qs-tab-${t.id}`}
+                aria-controls="drdo-qs-panel"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-qs-tab
+                data-code={t.code}
+              >
+                <span data-lang-vi>{t.vi}</span>
+                <span data-lang-en>{t.en}</span>
+              </button>
+            ))}
+          </div>
+          <div class="drdo-code-panel" role="tabpanel" id="drdo-qs-panel" aria-live="polite">
+            <button type="button" class="drdo-copy" data-qs-copy>
+              <span data-qs-copy-vi>Sao chép</span>
+              <span data-qs-copy-en>Copy</span>
+            </button>
+            <pre><code data-qs-code>{quickstartTabs[0].code}</code></pre>
+          </div>
+        </div>
+
+        <div class="drdo-chips drdo-reveal">
+          {stack.map((s) => <span class="drdo-chip">{s}</span>)}
+        </div>
+        <p class="drdo-req">
+          <span data-lang-vi>Cần Node.js 20 trở lên và một MongoDB replica set đang chạy. Giấy phép MIT.</span>
+          <span data-lang-en>Requires Node.js 20 or newer and a running MongoDB replica set. MIT licence.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <Faq />
+
+    <!-- 9. Kết -->
+    <section class="drdo-gutter drdo-sec drdo-sec-end" aria-labelledby="drdo-end-title">
+      <div class="drdo-wrap">
+        <div class="drdo-end drdo-reveal">
+          <h2 id="drdo-end-title">
+            <span data-lang-vi>Xem mã nguồn hoặc góp ý</span>
+            <span data-lang-en>Read the code or send feedback</span>
+          </h2>
+          <div class="drdo-end-links">
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="drdo-btn drdo-btn-primary">
+              <span data-lang-vi>Mã nguồn trên GitHub</span>
+              <span data-lang-en>Source on GitHub</span>
+            </a>
+            <a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="drdo-btn drdo-btn-ghost">
+              <span data-lang-vi>Báo lỗi hoặc góp ý</span>
+              <span data-lang-en>Open an issue</span>
+            </a>
+            <a href="/#projects" class="drdo-btn drdo-btn-ghost">
+              <span data-lang-vi>Các project khác</span>
+              <span data-lang-en>More projects</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const page = document.querySelector<HTMLElement>('.drdo-page');
+    page?.classList.add('drdo-js');
+
+    // Hiện dần các khối khi cuộn tới
+    const reveals = document.querySelectorAll<HTMLElement>('.drdo-reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('drdo-in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('drdo-in'));
+    }
+
+    // Tab ở hero (WAI-ARIA tabs: mũi tên, Home, End)
+    document.querySelectorAll<HTMLElement>('[data-drdo-showcase]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-drdo-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-drdo-panel]'));
+      const select = (i: number, focus = false) => {
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+          t.tabIndex = k === i ? 0 : -1;
+        });
+        panels.forEach((p, k) => (p.hidden = k !== i));
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          const last = tabs.length - 1;
+          const next =
+            e.key === 'ArrowRight' ? (i === last ? 0 : i + 1) : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
+          if (next >= 0) {
+            e.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+    });
+
+    // Lệnh chạy thử: đổi tab (có phím mũi tên), sao chép
+    document.querySelectorAll<HTMLElement>('[data-drdo-quickstart]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-qs-tab]'));
+      const code = root.querySelector<HTMLElement>('[data-qs-code]');
+      const copy = root.querySelector<HTMLButtonElement>('[data-qs-copy]');
+      if (!code) return;
+      const select = (i: number, focus = false) => {
+        tabs.forEach((x, k) => {
+          x.setAttribute('aria-selected', k === i ? 'true' : 'false');
+          x.tabIndex = k === i ? 0 : -1;
+        });
+        code.textContent = tabs[i].dataset.code ?? '';
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          const last = tabs.length - 1;
+          const next =
+            e.key === 'ArrowRight' ? (i === last ? 0 : i + 1) : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
+          if (next >= 0) {
+            e.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+      const vi = copy?.querySelector<HTMLElement>('[data-qs-copy-vi]');
+      const en = copy?.querySelector<HTMLElement>('[data-qs-copy-en]');
+      let timer = 0;
+      copy?.addEventListener('click', async () => {
+        const text = code.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          // Dự phòng khi không có ngữ cảnh bảo mật: bôi đen đoạn mã để người dùng bấm Cmd/Ctrl+C
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+          return;
+        }
+        if (vi) vi.textContent = 'Đã chép';
+        if (en) en.textContent = 'Copied';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (vi) vi.textContent = 'Sao chép';
+          if (en) en.textContent = 'Copy';
+        }, 1800);
+      });
+    });
+  </script>
+</Base>

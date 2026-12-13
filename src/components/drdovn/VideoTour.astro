@@ -1,0 +1,150 @@
+---
+// Video giới thiệu DrDo.vn kèm danh sách chương: bấm chương để tua tới mốc đó.
+// Hai bản video (vi/en) cùng mốc chương; đổi ngôn ngữ trang thì đổi nguồn, giữ vị trí và trạng thái phát.
+import { DRDO_CHAPTERS, DRDO_VIDEO } from '../../data/drdo-vn';
+
+interface Props {
+  id?: string;
+}
+const { id = 'video' } = Astro.props;
+const total = Math.round(DRDO_VIDEO.duration);
+---
+
+<section id={id} class="drdo-gutter drdo-sec" aria-labelledby={`${id}-title`}>
+  <div class="drdo-wrap">
+    <div class="drdo-sec-head drdo-sec-head-center drdo-reveal">
+      <p class="drdo-eyebrow">
+        <span data-lang-vi>Video giới thiệu · {total} giây</span>
+        <span data-lang-en>Product tour · {total} seconds</span>
+      </p>
+      <h2 class="drdo-h2" id={`${id}-title`}>
+        <span data-lang-vi>Từ giỏ hàng đến vận hành đơn, trong {total} giây</span>
+        <span data-lang-en>From cart to order operations, in {total} seconds</span>
+      </h2>
+    </div>
+
+    <div class="drvt drdo-reveal" data-drdo-video-tour>
+      <div class="drvt-player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={DRDO_VIDEO.poster}
+          width="1920"
+          height="1080"
+          data-drdo-video
+          data-src-vi={DRDO_VIDEO.vi.src}
+          data-src-en={DRDO_VIDEO.en.src}
+          data-poster-vi={DRDO_VIDEO.vi.poster}
+          data-poster-en={DRDO_VIDEO.en.poster}
+        >
+          <source src={DRDO_VIDEO.src} type="video/mp4" />
+        </video>
+      </div>
+
+      <ol class="drvt-list">
+        {DRDO_CHAPTERS.map((c, i) => (
+          <li>
+            <button type="button" class="drvt-ch" data-drdo-start={c.start} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="drvt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="drvt-text">
+                <span class="drvt-title">
+                  <span data-lang-vi>{c.title.vi}</span>
+                  <span data-lang-en>{c.title.en}</span>
+                </span>
+                <span class="drvt-desc">
+                  <span data-lang-vi>{c.desc.vi}</span>
+                  <span data-lang-en>{c.desc.en}</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-drdo-video-tour]').forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>('[data-drdo-video]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-drdo-start]'));
+    if (!video || !buttons.length) return;
+    const starts = buttons.map((b) => Number(b.dataset.drdoStart));
+
+    const html = document.documentElement;
+    let current = '';
+    const applyLang = () => {
+      const lang = html.dataset.lang === 'vi' ? 'vi' : 'en';
+      if (lang === current) return;
+      const first = current === '';
+      const at = video.currentTime;
+      const wasPlaying = !first && !video.paused && !video.ended;
+      current = lang;
+      video.poster = (lang === 'vi' ? video.dataset.posterVi : video.dataset.posterEn) ?? video.poster;
+      video.src = (lang === 'vi' ? video.dataset.srcVi : video.dataset.srcEn) ?? '';
+      if (first) return;
+      video.addEventListener(
+        'loadedmetadata',
+        () => {
+          video.currentTime = at;
+          if (wasPlaying) video.play().catch(() => {});
+        },
+        { once: true },
+      );
+    };
+    applyLang();
+    new MutationObserver(applyLang).observe(html, { attributes: true, attributeFilter: ['data-lang'] });
+
+    const mark = (idx: number) =>
+      buttons.forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+
+    const seek = (t: number) => {
+      // play() phải gọi ngay trong cú bấm (iOS Safari chặn play() sau một sự kiện chờ)
+      video.play().catch(() => {});
+      if (video.readyState >= 1) video.currentTime = t;
+      else video.addEventListener('loadedmetadata', () => (video.currentTime = t), { once: true });
+    };
+
+    buttons.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        mark(i);
+        seek(starts[i]);
+      }),
+    );
+
+    video.addEventListener('timeupdate', () => {
+      let idx = 0;
+      for (let i = 0; i < starts.length; i++) if (video.currentTime >= starts[i] - 0.05) idx = i;
+      if (buttons[idx]?.getAttribute('aria-current') !== 'true') mark(idx);
+    });
+  });
+</script>
+
+<style>
+  .drvt {
+    margin-top: 40px; display: grid; gap: 20px; min-width: 0; padding: 12px; border-radius: 22px;
+    border: 1px solid var(--d-sep); background: var(--d-surface);
+  }
+  @media (min-width: 1024px) {
+    .drvt { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px; }
+  }
+  .drvt-player video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #1a2a1c; box-shadow: var(--d-shadow);
+  }
+  .drvt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .drvt-ch {
+    width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center;
+    padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--fg); text-align: left; font: inherit;
+    cursor: pointer; transition: background-color 150ms ease;
+  }
+  .drvt-ch:hover { background: var(--d-quiet); }
+  .drvt-ch:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; }
+  .drvt-ch[aria-current='true'] { background: var(--d-card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+  .drvt-num { font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--d-fg-3); }
+  .drvt-ch[aria-current='true'] .drvt-num { color: var(--d-accent); }
+  .drvt-text { display: grid; gap: 2px; min-width: 0; }
+  .drvt-title { font-weight: 600; font-size: 0.9375rem; line-height: 1.35; }
+  .drvt-desc { font-size: 0.8125rem; line-height: 1.45; color: var(--d-fg-2); text-wrap: pretty; }
+  @media (prefers-reduced-motion: reduce) { .drvt-ch { transition: none; } }
+</style>
